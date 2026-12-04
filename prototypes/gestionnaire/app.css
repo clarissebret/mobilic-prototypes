@@ -212,7 +212,7 @@
 
 /* Menu de l'espace connecté : composant DSFR du menu mobile, présenté en panneau latéral sur desktop */
 .entete-connecte .fr-header__menu.fr-modal {
-  display: block; position: fixed; top: 0; right: 0; bottom: 0; left: auto; width: min(24rem, 100vw); height: 100vh; overflow-y: auto;
+  display: block; position: fixed; top: 0; right: 0; bottom: 0; left: auto; width: min(22.5rem, 100vw); height: 100vh; overflow-y: auto;
   margin: 0; padding: 1rem 1.5rem 2rem; background-color: var(--background-lifted-grey); box-shadow: none; filter: drop-shadow(var(--lifted-shadow));
   visibility: hidden; transform: translateX(100%); transition: transform 250ms cubic-bezier(.23, 1, .32, 1), visibility 250ms; z-index: 1100;
 }
@@ -239,3 +239,8 @@
 .entete-connecte .fr-header__menu [aria-label="Actions rapides"] .fr-sidemenu__link { font-weight: 500; }
 /* Pas de filet sous la dernière rubrique (Déconnexion est le dernier item) */
 .entete-connecte .fr-header__menu .menu-espace:last-child { border-bottom: 0; }
+/* Voile des modales DSFR derrière le menu ouvert ; un clic dessus referme le menu */
+.entete-connecte .menu-voile { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1090; background-color: rgba(22, 22, 22, .64);
+  opacity: 0; visibility: hidden; transition: opacity 250ms ease, visibility 250ms; }
+.entete-connecte .fr-header__menu.fr-modal--opened + .menu-voile { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .entete-connecte .menu-voile { transition: none; } }
