@@ -50,18 +50,15 @@
   border-radius: .25rem; background-color: var(--background-overlap-grey); box-shadow: var(--overlap-shadow); }
 .outil-liste[hidden] { display: none; }
 .outil-liste__groupe { padding: 8px 8px 4px; }
-/* Arbre calqué sur le menu latéral du DSFR (fr-sidemenu), en taille SM : catégorie en gras avec la flèche à droite
-   (retournée et fond « open » quand elle est dépliée), séparée par des filets ; scénarios en retrait de 1rem, en graisse normale ;
+/* Arbre calqué sur le menu latéral du DSFR (fr-sidemenu), en taille SM : niveau 1 « déroulant » en gras, couleur titre, avec une petite
+   flèche à droite (retournée quand il est déplié), sans filet ; scénarios en retrait de 1rem, en graisse normale ;
    scénario en cours avec la barre bleue à gauche. Une catégorie ne se lance pas, elle déplie ses scénarios.
    Chaque libellé tient sur une ligne (points de suspension et info-bulle au-delà). */
 .outil-option { display: flex; align-items: center; gap: .5rem; padding: .75rem 1rem; position: relative; cursor: pointer;
   color: var(--text-action-high-blue-france); line-height: 1.5rem; }
 .outil-option:hover, .outil-liste--clavier .outil-option--active { background-color: var(--background-overlap-grey-hover); }
 .outil-option__libelle { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-[aria-level="1"] > .outil-option { font-weight: 700; }
-[aria-level="1"] + [aria-level="1"] { box-shadow: 0 -1px 0 0 var(--border-default-grey); }
-[aria-expanded="true"] > .outil-option { background-color: var(--background-open-blue-france); }
-[aria-expanded="true"] > .outil-option:hover, .outil-liste--clavier [aria-expanded="true"] > .outil-option--active { background-color: var(--background-open-blue-france-hover); }
+[aria-level="1"] > .outil-option { font-weight: 700; color: var(--text-title-grey); }
 .outil-deplier { flex: none; }
 /* Dépliage des scénarios : la hauteur (grille 0fr → 1fr) et le fondu suivent le clic ; la flèche se retourne */
 .outil-deplier { transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }

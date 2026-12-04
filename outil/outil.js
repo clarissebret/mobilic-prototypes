@@ -204,7 +204,7 @@ function rendreListe(garder) {
       const cle = cleCategorie(it, p);
       const ouvert = cas.length > 0 && (deplies.has(cle) || (q !== '' && cas.some(c => norm(c.libelle).includes(q))));
       /* Catégorie en accordéon : toute la ligne déplie ses scénarios, flèche à droite */
-      const chevron = cas.length ? `<span class="outil-deplier fr-icon-arrow-down-s-line fr-icon--sm" aria-hidden="true"></span>` : '';
+      const chevron = cas.length ? `<span class="outil-deplier fr-icon-arrow-down-s-line fr-icon--xs" aria-hidden="true"></span>` : '';
       bloc += elementParcours(it, p, 1, n++, { attr: cas.length ? ` aria-expanded="${ouvert}" data-cle="${esc(cle)}" data-deplier="${esc(cle)}"` : '', chevron });
       /* Les cas sont toujours dans la liste, repliés (inert) ou dépliés, pour que le dépliage s'anime sur place */
       if (cas.length) {
