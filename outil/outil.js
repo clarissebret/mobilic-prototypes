@@ -201,25 +201,28 @@ function rendreListe(garder) {
       if (!okP && !casOk.length) return;
       const cle = `${it.id}:${p.commande}`;
       const ouvert = cas.length > 0 && (deplies.has(cle) || (q !== '' && cas.some(c => norm(c.libelle).includes(q))));
-      const chevron = cas.length ? `<span class="outil-deplier fr-icon-arrow-${ouvert ? 'down' : 'right'}-s-line fr-icon--sm" data-deplier="${esc(cle)}" aria-hidden="true"></span>` : '<span class="outil-deplier" aria-hidden="true"></span>';
+      const chevron = cas.length ? `<span class="outil-deplier fr-icon-arrow-right-s-line fr-icon--sm" data-deplier="${esc(cle)}" aria-hidden="true"></span>` : '<span class="outil-deplier" aria-hidden="true"></span>';
       bloc += elementParcours(it, p, 1, n++, { attr: cas.length ? ` aria-expanded="${ouvert}" data-cle="${esc(cle)}"` : '', chevron });
-      if (ouvert) {
-        bloc += '<div role="group">';
+      /* Les cas sont toujours dans la liste, repliés (inert) ou dépliés, pour que le dépliage s'anime sur place */
+      if (cas.length) {
+        bloc += `<div role="group" class="outil-cas"${ouvert ? '' : ' inert'}><div class="outil-cas__contenu">`;
         casOk.forEach(c => { bloc += elementParcours(it, c, 2, n++, { attr: '', chevron: '' }) + '</div>'; });
-        bloc += '</div>';
+        bloc += '</div></div>';
       }
       bloc += '</div>';
     });
     if (bloc) html += `<div role="group" aria-labelledby="pg-${it.id}"><p class="outil-liste__groupe outil-mention fr-text--xs fr-text--bold fr-mb-0" id="pg-${it.id}">${esc(it.nom)}</p>${bloc}</div>`;
   });
   options.innerHTML = html;
+  n = elementsParcours().length;
   $('parcours-vide').hidden = n > 0;
   $('parcours-vide').textContent = n ? '' : 'Aucun parcours ne correspond à votre recherche';
   const items = elementsParcours();
   const i = garder ? items.findIndex(o => o.dataset.interface === garder.interface && o.dataset.commande === garder.commande) : -1;
   surligner(i >= 0 ? i : (n ? 0 : -1));
 }
-const elementsParcours = () => [...options.querySelectorAll('[role="treeitem"]')];
+/* Éléments visibles : les cas d'un parcours replié n'en font pas partie */
+const elementsParcours = () => [...options.querySelectorAll('[role="treeitem"]')].filter(o => !o.closest('[inert]'));
 function surligner(i) {
   const os = elementsParcours();
   actif = os.length ? (i + os.length) % os.length : -1;
@@ -227,12 +230,20 @@ function surligner(i) {
   if (actif >= 0) { recherche.setAttribute('aria-activedescendant', os[actif].id); os[actif].firstElementChild.scrollIntoView({ block: 'nearest' }); }
   else recherche.removeAttribute('aria-activedescendant');
 }
-/* Déplie ou replie les cas particuliers d'un parcours principal, en gardant l'élément surligné */
-function deplier(cle, ouvrir) {
+/* Déplie ou replie les cas particuliers d'un parcours principal, sur place, en gardant l'élément surligné.
+   Au clic, le groupe s'ouvre ou se referme en 200 ms (CSS) ; au clavier (flèches), sans animation. */
+function deplier(cle, ouvrir, clavier) {
   const o = elementsParcours()[actif];
   if (ouvrir === undefined) ouvrir = !deplies.has(cle);
   if (ouvrir) deplies.add(cle); else deplies.delete(cle);
-  rendreListe(o && { interface: o.dataset.interface, commande: o.dataset.commande });
+  const parent = elementsParcours().find(x => x.dataset.cle === cle);
+  const groupe = parent && parent.querySelector(':scope > .outil-cas');
+  if (!groupe) return rendreListe(o && { interface: o.dataset.interface, commande: o.dataset.commande });
+  if (clavier) groupe.classList.add('outil-cas--instant');
+  parent.setAttribute('aria-expanded', String(ouvrir));
+  groupe.inert = !ouvrir;
+  if (clavier) { groupe.offsetHeight; groupe.classList.remove('outil-cas--instant'); }
+  surligner(elementsParcours().indexOf(o));
 }
 /* La liste grandit depuis le bouton (97 % → 100 %, fondu) en 150 ms et repart de la même façon en 120 ms */
 const listeOuverte = () => $('parcours-bouton').getAttribute('aria-expanded') === 'true';
@@ -284,8 +295,8 @@ recherche.addEventListener('keydown', e => {
   else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && actif >= 0 && recherche.selectionStart === recherche.value.length) {
     /* Flèche droite : déplie les cas particuliers ; flèche gauche : les replie, ou remonte au parcours principal */
     const o = elementsParcours()[actif], ouvert = o.getAttribute('aria-expanded');
-    if (e.key === 'ArrowRight' && ouvert === 'false') { e.preventDefault(); deplier(o.dataset.cle, true); }
-    else if (e.key === 'ArrowLeft' && ouvert === 'true') { e.preventDefault(); deplier(o.dataset.cle, false); }
+    if (e.key === 'ArrowRight' && ouvert === 'false') { e.preventDefault(); deplier(o.dataset.cle, true, true); }
+    else if (e.key === 'ArrowLeft' && ouvert === 'true') { e.preventDefault(); deplier(o.dataset.cle, false, true); }
     else if (e.key === 'ArrowLeft' && o.getAttribute('aria-level') === '2') { e.preventDefault(); surligner(elementsParcours().indexOf(o.parentElement.closest('[role="treeitem"]'))); }
   }
   else if (e.key === 'Tab') fermerListe(false);

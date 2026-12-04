@@ -54,6 +54,18 @@
 .outil-option--cas { padding-left: 44px; }
 .outil-option__libelle { flex: 1; }
 .outil-deplier { flex: none; width: 1rem; color: var(--text-mention-grey); }
+/* Dépliage des cas particuliers : la hauteur (grille 0fr → 1fr) et le fondu suivent le clic ; le chevron pivote */
+.outil-deplier { transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }
+[aria-expanded="true"] > .outil-option .outil-deplier { transform: rotate(90deg); }
+.outil-cas { display: grid; grid-template-rows: 1fr; opacity: 1;
+  transition: grid-template-rows 200ms cubic-bezier(.23, 1, .32, 1), opacity 200ms cubic-bezier(.23, 1, .32, 1); }
+.outil-cas[inert] { grid-template-rows: 0fr; opacity: 0; }
+.outil-cas__contenu { min-height: 0; overflow: hidden; }
+.outil-cas--instant, :has(> .outil-cas--instant) > .outil-option .outil-deplier { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .outil-cas { transition: opacity 200ms ease; }
+  .outil-deplier { transition: none; }
+}
 [aria-selected="true"] > .outil-option { color: var(--text-action-high-blue-france); }
 [aria-selected="false"] > .outil-option .fr-icon-check-line { visibility: hidden; }
 
