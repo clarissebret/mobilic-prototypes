@@ -11,13 +11,13 @@ Un prototype par interface de Mobilic : contrôleur, gestionnaire, salarié. Cha
 | Interface | Dossier | Flux | Spec |
 |---|---|---|---|
 | Contrôleur (mobile) | `prototypes/controleur` | Contrôle LIC papier / feuille de route | [SPECS.md](prototypes/controleur/SPECS.md) |
-| Gestionnaire (web) | `prototypes/gestionnaire` | Inscription ; reprise à l'étape 2 ; reprise à l'étape 3 ; aucun webinaire programmé ; entreprise : salariés ; salariés sans invitation ni temporaire | [SPECS.md](prototypes/gestionnaire/SPECS.md) |
+| Gestionnaire (web) | `prototypes/gestionnaire` | Inscription (cas particuliers : reprise à l'étape 2, reprise à l'étape 3, aucun webinaire programmé) ; salariés de l'entreprise (cas particulier : sans invitation ni salarié temporaire) | [SPECS.md](prototypes/gestionnaire/SPECS.md) |
 
 Les prototypes publiés sont listés sur la page d'accueil GitHub Pages du dépôt.
 
 ## Utilisation du prototype
 
-- La barre sous le cadre permet de choisir un parcours, de passer du format Mobile (360 px) au format Desktop (1440 px) (M), de remplir le formulaire affiché (F), de recommencer le prototype (R), d'ouvrir l'inspecteur (I) et de masquer les outils (@). Choisir le parcours en cours le recommence.
+- La barre sous le cadre permet de choisir un parcours, de passer du format Mobile (360 px) au format Desktop (1440 px) (M), de remplir le formulaire affiché (F), de recommencer le prototype (R), d'ouvrir l'inspecteur (I) et de masquer les outils (@). Choisir le parcours en cours le recommence. Le parcours reste dans l'adresse : recharger la page le relance.
 - Le format et sa taille s'affichent au-dessus du cadre. Le cadre prend toute la hauteur disponible ; la poignée du bord droit règle sa largeur à la main. Le cadre est réduit si la fenêtre est trop étroite.
 - L'inspecteur, à droite, donne les propriétés, le code (React ou CSS), les tokens DSFR et les images et icônes à exporter de l'élément cliqué. Alt mesure les distances entre l'élément sélectionné et l'élément survolé. Voir [composants/outil-prototypage.md](composants/outil-prototypage.md).
 - SIREN de test : `110014016`. Dans l'inscription gestionnaire, il a deux établissements, dont celui de Lyon déjà inscrit ; `220000002` est une entreprise déjà inscrite ; tout autre SIREN de 9 chiffres (ex. `123456789`) a un seul établissement.
@@ -34,7 +34,8 @@ prototypes/<interface>/  sources d'un prototype (une interface, plusieurs flux)
   app.js               logique des écrans
   infractions.js       (contrôleur) relevé des infractions et composant « Accordéon d'infraction »
   *.html               fragments inclus dans app.html par {{FILE:nom.html}} (ex. en-têtes)
-  prototype.json       titre, nom court, description, parcours de la barre de contrôle,
+  prototype.json       titre, nom court, description, format d'ouverture (Mobile par défaut),
+                       parcours principaux de la barre de contrôle et leurs cas particuliers,
                        scripts à assembler et appel de démarrage (scripts, init)
   remplissage.json     données fictives de « Remplir le formulaire », par identifiant de champ
 composants/            documentation des composants Mobilic hors DSFR

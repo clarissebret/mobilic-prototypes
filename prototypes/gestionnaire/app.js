@@ -236,9 +236,9 @@ window.addEventListener('message', e => {
   if (m.type !== 'cmd') return;
   if (m.name === 'flow-inscription' || m.name === 'reset') resetAll();
   /* Reprise à la connexion : compte créé mais entreprise pas encore inscrite */
-  if (m.name === 'flow-reprise-entreprise') { resetAll(); demoCompte(); ouvrirInscriptionEntreprise(); }
+  if (m.name === 'flow-inscription-reprise-entreprise') { resetAll(); demoCompte(); ouvrirInscriptionEntreprise(); }
   /* Reprise à la connexion : entreprise inscrite, finalisation pas terminée */
-  if (m.name === 'flow-reprise-finalisation') { resetAll(); demoCompte(); state.repriseFinalisation = true; renderSources(); go('source'); }
-  if (m.name === 'flow-sans-webinaire') { resetAll(); state.sansWebinaire = true; }
+  if (m.name === 'flow-inscription-reprise-finalisation') { resetAll(); demoCompte(); state.repriseFinalisation = true; renderSources(); go('source'); }
+  if (m.name === 'flow-inscription-sans-webinaire') { resetAll(); state.sansWebinaire = true; }
   if (m.name === 'back') back();
 });

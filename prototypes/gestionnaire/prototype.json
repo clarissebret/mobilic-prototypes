@@ -2,30 +2,23 @@
   "titre": "Interface gestionnaire",
   "nom": "Gestionnaire",
   "description": "Application web des gestionnaires d'entreprise : inscription, gestion des salariés et des temps de travail.",
+  "format": "Desktop",
   "parcours": [
     {
       "libelle": "Inscription",
-      "commande": "flow-inscription"
+      "commande": "flow-inscription",
+      "cas": [
+        { "libelle": "Reprise à l'étape 2 (entreprise)", "commande": "flow-inscription-reprise-entreprise" },
+        { "libelle": "Reprise à l'étape 3 (finalisation)", "commande": "flow-inscription-reprise-finalisation" },
+        { "libelle": "Aucun webinaire programmé", "commande": "flow-inscription-sans-webinaire" }
+      ]
     },
     {
-      "libelle": "Inscription : reprise à l'étape 2 (entreprise)",
-      "commande": "flow-reprise-entreprise"
-    },
-    {
-      "libelle": "Inscription : reprise à l'étape 3 (finalisation)",
-      "commande": "flow-reprise-finalisation"
-    },
-    {
-      "libelle": "Inscription : aucun webinaire programmé",
-      "commande": "flow-sans-webinaire"
-    },
-    {
-      "libelle": "Entreprise : salariés",
-      "commande": "flow-salaries"
-    },
-    {
-      "libelle": "Entreprise : salariés, sans invitation ni temporaire",
-      "commande": "flow-salaries-sans-invitation"
+      "libelle": "Salariés de l'entreprise",
+      "commande": "flow-salaries",
+      "cas": [
+        { "libelle": "Sans invitation ni salarié temporaire", "commande": "flow-salaries-sans-invitation" }
+      ]
     }
   ],
   "scripts": ["app.js", "salaries.js"],
