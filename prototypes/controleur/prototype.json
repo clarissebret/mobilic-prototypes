@@ -5,7 +5,12 @@
   "parcours": [
     {
       "libelle": "Contrôle LIC papier / feuille de route",
-      "commande": "flow-lic"
+      "cas": [
+        {
+          "libelle": "Parcours nominal",
+          "commande": "flow-lic"
+        }
+      ]
     }
   ],
   "scripts": [
