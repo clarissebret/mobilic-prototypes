@@ -5,39 +5,45 @@
   "format": "Desktop",
   "parcours": [
     {
-      "libelle": "Inscription",
+      "libelle": "Inscription et connexion",
       "commande": "flow-inscription",
       "cas": [
         {
-          "libelle": "Reprise à l'étape 2 (entreprise)",
+          "libelle": "Entreprise avec un établissement déjà inscrit (SIREN 110014016)",
+          "commande": "flow-inscription-etab-inscrit"
+        },
+        {
+          "libelle": "Entreprise déjà inscrite (SIREN 220000002)",
+          "commande": "flow-inscription-entreprise-inscrite"
+        },
+        {
+          "libelle": "Compte Cerbère existant, entreprise pas encore inscrite",
           "commande": "flow-inscription-reprise-entreprise"
         },
         {
-          "libelle": "Reprise à l'étape 3 (finalisation)",
+          "libelle": "Entreprise inscrite, inscription pas terminée",
           "commande": "flow-inscription-reprise-finalisation"
         },
         {
           "libelle": "Aucun webinaire programmé",
           "commande": "flow-inscription-sans-webinaire"
-        }
-      ]
-    },
-    {
-      "libelle": "Migration : compte Mobilic vers Cerbère",
-      "commande": "flow-migration",
-      "cas": [
+        },
         {
-          "libelle": "Compte déjà migré : connexion avec l'ancien mot de passe",
+          "libelle": "Compte Mobilic pas encore migré vers Cerbère",
+          "commande": "flow-migration"
+        },
+        {
+          "libelle": "Compte déjà migré vers Cerbère",
           "commande": "flow-migration-deja-migre"
         }
       ]
     },
     {
-      "libelle": "Salariés de l'entreprise",
+      "libelle": "Entreprise",
       "commande": "flow-salaries",
       "cas": [
         {
-          "libelle": "Sans invitation ni salarié temporaire",
+          "libelle": "Aucune invitation ni salarié temporaire",
           "commande": "flow-salaries-sans-invitation"
         }
       ]

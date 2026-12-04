@@ -293,6 +293,9 @@ window.addEventListener('message', e => {
   /* Reprise à la connexion : entreprise inscrite, finalisation pas terminée */
   if (m.name === 'flow-inscription-reprise-finalisation') { resetAll(); demoCompte(); state.repriseFinalisation = true; renderSources(); go('source'); }
   if (m.name === 'flow-inscription-sans-webinaire') { resetAll(); state.sansWebinaire = true; }
+  /* Cas liés au SIREN : compte Cerbère existant, arrivée directe sur l'inscription de l'entreprise */
+  if (m.name === 'flow-inscription-etab-inscrit') { resetAll(); demoCompte(); state.siren = '110014016'; ouvrirInscriptionEntreprise(); }
+  if (m.name === 'flow-inscription-entreprise-inscrite') { resetAll(); demoCompte(); state.siren = '220000002'; ouvrirInscriptionEntreprise(); }
   /* Migration : compte Mobilic existant, connecté avec e-mail et mot de passe, à migrer vers Cerbère */
   if (m.name === 'flow-migration') { resetAll(); demoCompte(); state.migration = true; $('m-email').value = state.email; go('migration'); }
   /* Compte déjà migré : retour sur « Se connecter », la tentative avec l'ancien mot de passe affiche l'alerte (MIG-06) */
