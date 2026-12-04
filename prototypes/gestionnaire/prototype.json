@@ -8,7 +8,7 @@
       "libelle": "Inscription et connexion",
       "cas": [
         {
-          "libelle": "Parcours nominal",
+          "libelle": "Début du parcours",
           "commande": "flow-inscription"
         },
         {
@@ -45,7 +45,7 @@
       "libelle": "Entreprise",
       "cas": [
         {
-          "libelle": "Parcours nominal",
+          "libelle": "Début du parcours",
           "commande": "flow-salaries"
         },
         {

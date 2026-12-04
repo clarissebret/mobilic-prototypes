@@ -7,7 +7,7 @@
       "libelle": "Contrôle LIC papier / feuille de route",
       "cas": [
         {
-          "libelle": "Parcours nominal",
+          "libelle": "Début du parcours",
           "commande": "flow-lic"
         }
       ]
