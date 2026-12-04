@@ -66,7 +66,7 @@
   .outil-cas { transition: opacity 200ms ease; }
   .outil-deplier { transition: none; }
 }
-[aria-selected="true"] > .outil-option { color: var(--text-action-high-blue-france); }
+[aria-selected="true"] > .outil-option { color: var(--text-action-high-blue-france); font-weight: 500; }
 [aria-selected="false"] > .outil-option .fr-icon-check-line { visibility: hidden; }
 
 /* ---------- Calque d'inspection (au-dessus du cadre) ---------- */
