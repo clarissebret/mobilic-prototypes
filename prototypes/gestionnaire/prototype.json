@@ -6,8 +6,11 @@
   "parcours": [
     {
       "libelle": "Inscription et connexion",
-      "commande": "flow-inscription",
       "cas": [
+        {
+          "libelle": "Nouveau compte, entreprise pas encore inscrite",
+          "commande": "flow-inscription"
+        },
         {
           "libelle": "Établissement déjà inscrit (SIREN 110014016)",
           "commande": "flow-inscription-etab-inscrit"
@@ -40,8 +43,11 @@
     },
     {
       "libelle": "Entreprise",
-      "commande": "flow-salaries",
       "cas": [
+        {
+          "libelle": "Invitations en attente et salariés temporaires",
+          "commande": "flow-salaries"
+        },
         {
           "libelle": "Aucune invitation ni salarié temporaire",
           "commande": "flow-salaries-sans-invitation"

@@ -174,12 +174,14 @@ poignee.addEventListener('keydown', e => {
 /* ---------- Parcours ---------- */
 let enCours = null; // l'app repart de l'accueil à chaque chargement
 let actif = -1;
-/* Parcours principaux et leurs cas particuliers (« cas » : variante, reprise à une étape).
-   Choisir un parcours principal le lance depuis le début, dans son cas principal. */
-const tousParcours = it => it.parcours.flatMap(p => [p, ...(p.cas || []).map(c => ({ ...c, parent: p }))]);
+/* Parcours : un parcours seul se lance directement ; une catégorie (avec « cas ») ne se lance pas,
+   elle déplie ses scénarios (le scénario type, puis les cas limites), qui seuls se lancent. */
+const estCategorie = p => !!(p.cas && p.cas.length);
+const cleCategorie = (it, p) => `${it.id}:${p.libelle}`;
+const tousParcours = it => it.parcours.flatMap(p => estCategorie(p) ? p.cas.map(c => ({ ...c, parent: p })) : [p]);
 const trouverParcours = c => tousParcours(iface).find(x => x.commande === c);
 const nomParcours = p => p.parent ? `${p.parent.libelle} › ${p.libelle}` : p.libelle;
-const deplies = new Set(); // parcours principaux dépliés, « interface:commande »
+const deplies = new Set(); // catégories dépliées, « interface:libellé »
 function libelleParcours() {
   const p = trouverParcours(enCours);
   $('parcours-bouton').textContent = `Parcours : ${iface.nom} · ${p ? nomParcours(p) : 'Choisir un parcours'}`;
@@ -189,8 +191,6 @@ function elementParcours(it, p, niveau, n, extra) {
   return `<div role="treeitem" id="po-${n}" aria-level="${niveau}" aria-selected="${sel}"${extra.attr} data-interface="${it.id}" data-commande="${esc(p.commande)}">`
     + `<div class="outil-option${niveau > 1 ? ' outil-option--cas' : ''} fr-text--sm fr-mb-0"><span class="outil-option__libelle" title="${esc(p.libelle)}">${esc(p.libelle)}</span>`
     + `<span class="fr-icon-check-line fr-icon--sm" aria-hidden="true"></span>`
-    /* Parcours principal : bouton « Accéder au parcours » (le lance depuis le début), puis le menu de ses scénarios */
-    + (niveau === 1 ? `<span class="outil-acceder fr-btn fr-btn--sm fr-btn--tertiary-no-outline" aria-hidden="true">Accéder au parcours</span>` : '')
     + `${extra.chevron}</div>`;
 }
 function rendreListe(garder) {
@@ -202,11 +202,11 @@ function rendreListe(garder) {
       const cas = p.cas || [], okP = norm(p.libelle).includes(q);
       const casOk = cas.filter(c => okP || norm(c.libelle).includes(q));
       if (!okP && !casOk.length) return;
-      const cle = `${it.id}:${p.commande}`;
+      const cle = cleCategorie(it, p);
       const ouvert = cas.length > 0 && (deplies.has(cle) || (q !== '' && cas.some(c => norm(c.libelle).includes(q))));
-      /* Menu des scénarios : jeux de données qui font apparaître un cas limite (SIREN déjà connu, compte déjà migré…) */
-      const chevron = cas.length ? `<span class="outil-deplier fr-btn fr-btn--sm fr-btn--tertiary" data-deplier="${esc(cle)}" aria-hidden="true">${cas.length} scénario${cas.length > 1 ? 's' : ''}<span class="outil-deplier__icone fr-icon-arrow-down-s-line fr-icon--sm"></span></span>` : '';
-      bloc += elementParcours(it, p, 1, n++, { attr: cas.length ? ` aria-expanded="${ouvert}" data-cle="${esc(cle)}"` : '', chevron });
+      /* Catégorie en accordéon : toute la ligne déplie ses scénarios, flèche à droite */
+      const chevron = cas.length ? `<span class="outil-deplier fr-icon-arrow-down-s-line" aria-hidden="true"></span>` : '';
+      bloc += elementParcours(it, p, 1, n++, { attr: cas.length ? ` aria-expanded="${ouvert}" data-cle="${esc(cle)}" data-deplier="${esc(cle)}"` : '', chevron });
       /* Les cas sont toujours dans la liste, repliés (inert) ou dépliés, pour que le dépliage s'anime sur place */
       if (cas.length) {
         bloc += `<div role="group" class="outil-cas"${ouvert ? '' : ' inert'}><div class="outil-cas__contenu">`;
@@ -264,7 +264,7 @@ function animerListe(ouvrir) {
 function ouvrirListe() {
   ttParcours.cacher();
   const p = trouverParcours(enCours);
-  if (p && p.parent) deplies.add(`${DATA.interface}:${p.parent.commande}`);
+  if (p && p.parent) deplies.add(cleCategorie(iface, p.parent));
   recherche.value = ''; rendreListe(enCours && { interface: DATA.interface, commande: enCours }); liste.hidden = false;
   placerPopover(liste, $('parcours-bouton'));
   $('parcours-bouton').setAttribute('aria-expanded', 'true');
@@ -295,7 +295,10 @@ recherche.addEventListener('input', rendreListe);
 recherche.addEventListener('keydown', e => {
   if (e.key === 'ArrowDown') { e.preventDefault(); surligner(actif + 1); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); surligner(actif - 1); }
-  else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); const o = elementsParcours()[actif]; choisirParcours(o.dataset.interface, o.dataset.commande); }
+  else if (e.key === 'Enter' && actif >= 0) {
+    e.preventDefault(); const o = elementsParcours()[actif];
+    if (o.dataset.cle) deplier(o.dataset.cle, undefined, true); else choisirParcours(o.dataset.interface, o.dataset.commande);
+  }
   else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && actif >= 0 && recherche.selectionStart === recherche.value.length) {
     /* Flèche droite : déplie les cas particuliers ; flèche gauche : les replie, ou remonte au parcours principal */
     const o = elementsParcours()[actif], ouvert = o.getAttribute('aria-expanded');
@@ -307,7 +310,7 @@ recherche.addEventListener('keydown', e => {
 });
 options.addEventListener('click', e => {
   const d = e.target.closest('[data-deplier]');
-  if (d) { surligner(elementsParcours().indexOf(d.closest('[role="treeitem"]'))); deplier(d.dataset.deplier); recherche.focus(); return; }
+  if (d && !e.target.closest('.outil-cas')) { surligner(elementsParcours().indexOf(d)); deplier(d.dataset.deplier); recherche.focus(); return; }
   const o = e.target.closest('[role="treeitem"]'); if (o) choisirParcours(o.dataset.interface, o.dataset.commande);
 });
 document.addEventListener('mousedown', e => { if (listeOuverte() && !liste.contains(e.target) && !$('parcours-bouton').contains(e.target)) fermerListe(false); });
