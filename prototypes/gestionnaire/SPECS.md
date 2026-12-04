@@ -331,7 +331,7 @@ Ce qui apparaît dans plusieurs parcours. Les parcours y renvoient.
 
 **ESP-03** En bas du menu latéral, la carte « S'inscrire à un webinaire » ouvre l'inscription aux webinaires, qui ne fait pas partie de ce parcours.
 
-**ESP-05** Le bouton « Menu » de l'en-tête connecté ouvre une barre latérale qui glisse depuis la droite (250 ms, désactivée si le geste de réduction des animations est demandé). Elle contient le compte, l'entreprise en cours, les actions (« Nouvelle mission », « Historique », « Accès contrôleur »), les rubriques « Gestion entreprise », « Ressources » et « Mon compte ». « Déconnexion », sous « Mon compte », ramène à la page « Se connecter » (CNX-01). Le compte reste connu de Mobilic : une tentative avec l'adresse d'un compte migré affiche alors l'alerte de migration (MIG-06).
+**ESP-05** Le bouton « Menu » de l'en-tête connecté ouvre une barre latérale qui glisse depuis la droite (250 ms, sans animation si le système demande de réduire les mouvements). C'est le composant de menu mobile du DSFR, présenté en panneau latéral sur desktop. Elle contient le compte, l'entreprise en cours, les actions (« Nouvelle mission », « Historique », « Accès contrôleur »), les rubriques « Gestion entreprise », « Ressources » et « Mon compte ». « Déconnexion », sous « Mon compte », ramène à la page « Se connecter » (CNX-01). Le compte reste connu de Mobilic : une tentative avec l'adresse d'un compte migré affiche alors l'alerte de migration (MIG-06).
 
 </details>
 

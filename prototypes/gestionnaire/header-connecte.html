@@ -22,41 +22,45 @@
     <div class="fr-header__menu fr-modal" aria-label="Menu principal">
       <div class="fr-container">
         <button type="button" class="fr-btn--close fr-btn" title="Fermer" onclick="closeMenu()">Fermer</button>
-        <div class="menu-compte">
+        <div class="fr-mb-3w">
           <p class="fr-text--bold fr-mb-0">Martin Dupont</p>
-          <p class="fr-text--xs mention fr-mb-2w">martin.dupont@example.fr</p>
-          <button type="button" class="fr-btn fr-btn--tertiary fr-btn--icon-right fr-icon-arrow-down-s-line menu-compte__entreprise" onclick="toast('Choix de l\'entreprise&nbsp;: hors scope')"><span class="fr-icon-building-line fr-mr-1v" aria-hidden="true"></span>DUPONT TRANSPORT SARL</button>
+          <p class="fr-text--xs fr-mb-2w mention">martin.dupont@example.fr</p>
+          <div class="fr-btns-group">
+            <button type="button" class="fr-btn fr-btn--tertiary fr-btn--icon-left fr-icon-building-line" onclick="toast('Choix de l\'entreprise&nbsp;: hors scope')">DUPONT TRANSPORT SARL</button>
+          </div>
         </div>
-        <ul class="menu-liste menu-liste--actions">
-          <li><a class="menu-lien fr-icon-add-line" href="#" onclick="closeMenu();toast('Nouvelle mission&nbsp;: hors scope');return false">Nouvelle mission</a></li>
-          <li><a class="menu-lien fr-icon-time-line" href="#" onclick="closeMenu();toast('Historique&nbsp;: hors scope');return false">Historique</a></li>
-          <li><a class="menu-lien fr-icon-qr-code-line" href="#" onclick="closeMenu();toast('Accès contrôleur&nbsp;: hors scope');return false">Accès contrôleur</a></li>
-        </ul>
-        <div class="menu-section">
-          <p class="menu-titre">Gestion entreprise</p>
-          <ul class="menu-liste">
-            <li><a class="menu-lien" href="#" onclick="closeMenu();ouvrirSalaries();return false">Entreprise(s)</a></li>
-            <li><a class="menu-lien" href="#" onclick="closeMenu();toast('Activités&nbsp;: hors scope');return false">Activités</a></li>
-            <li><a class="menu-lien" href="#" onclick="closeMenu();toast('Saisies à valider&nbsp;: hors scope');return false">Saisies à valider</a></li>
-            <li><a class="menu-lien" href="#" onclick="closeMenu();toast('Respect des seuils&nbsp;: hors scope');return false">Respect des seuils</a></li>
-            <li><a class="menu-lien" href="#" onclick="closeMenu();toast('Certificat&nbsp;: hors scope');return false">Certificat</a></li>
+        <nav class="fr-nav" role="navigation" aria-label="Actions rapides">
+          <ul class="fr-nav__list">
+            <li class="fr-nav__item"><a class="fr-nav__link fr-icon-add-line" href="#" onclick="closeMenu();toast('Nouvelle mission&nbsp;: hors scope');return false">Nouvelle mission</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link fr-icon-time-line" href="#" onclick="closeMenu();toast('Historique&nbsp;: hors scope');return false">Historique</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link fr-icon-qr-code-line" href="#" onclick="closeMenu();toast('Accès contrôleur&nbsp;: hors scope');return false">Accès contrôleur</a></li>
           </ul>
-        </div>
-        <div class="menu-section">
-          <p class="menu-titre">Ressources</p>
-          <ul class="menu-liste">
-            <li><a class="menu-lien" href="#" onclick="closeMenu();toast('Documentation&nbsp;: hors scope');return false">Documentation</a></li>
-            <li><a class="menu-lien" href="#" onclick="closeMenu();toast('Partenaires et logiciels&nbsp;: hors scope');return false">Partenaires et logiciels</a></li>
-            <li><a class="menu-lien" href="#" onclick="closeMenu();toast('Centre d\'aide&nbsp;: hors scope');return false">Centre d'aide</a></li>
+        </nav>
+        <p class="fr-text--bold fr-mt-3w fr-mb-0">Gestion entreprise</p>
+        <nav class="fr-nav" role="navigation" aria-label="Gestion entreprise">
+          <ul class="fr-nav__list">
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();ouvrirSalaries();return false">Entreprise(s)</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Activités&nbsp;: hors scope');return false">Activités</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Saisies à valider&nbsp;: hors scope');return false">Saisies à valider</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Respect des seuils&nbsp;: hors scope');return false">Respect des seuils</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Certificat&nbsp;: hors scope');return false">Certificat</a></li>
           </ul>
-        </div>
-        <div class="menu-section">
-          <p class="menu-titre">Mon compte</p>
-          <ul class="menu-liste">
-            <li><a class="menu-lien" href="#" onclick="closeMenu();toast('Mes informations&nbsp;: hors scope');return false">Mes informations</a></li>
-            <li><a class="menu-lien" href="#" onclick="deconnecter();return false">Déconnexion</a></li>
+        </nav>
+        <p class="fr-text--bold fr-mt-3w fr-mb-0">Ressources</p>
+        <nav class="fr-nav" role="navigation" aria-label="Ressources">
+          <ul class="fr-nav__list">
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Documentation&nbsp;: hors scope');return false">Documentation</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Partenaires et logiciels&nbsp;: hors scope');return false">Partenaires et logiciels</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Centre d\'aide&nbsp;: hors scope');return false">Centre d'aide</a></li>
           </ul>
-        </div>
+        </nav>
+        <p class="fr-text--bold fr-mt-3w fr-mb-0">Mon compte</p>
+        <nav class="fr-nav" role="navigation" aria-label="Mon compte">
+          <ul class="fr-nav__list">
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Mes informations&nbsp;: hors scope');return false">Mes informations</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();deconnecter();return false">Déconnexion</a></li>
+          </ul>
+        </nav>
       </div>
     </div>
   </header>
