@@ -247,6 +247,15 @@ function deplier(cle, ouvrir, clavier) {
   groupe.inert = !ouvrir;
   if (clavier) { groupe.offsetHeight; groupe.classList.remove('outil-cas--instant'); }
   surligner(elementsParcours().indexOf(o));
+  /* Dépliée en bas de la liste : on fait défiler pour montrer ses scénarios, sans perdre de vue la catégorie */
+  if (ouvrir) {
+    const lr = liste.getBoundingClientRect(), tete = parent.firstElementChild;
+    const haut = tete.getBoundingClientRect().top - lr.top + liste.scrollTop;
+    const bas = haut + tete.offsetHeight + groupe.firstElementChild.scrollHeight;
+    if (bas > liste.scrollTop + liste.clientHeight) {
+      liste.scrollTo({ top: Math.min(haut - 8, bas - liste.clientHeight), behavior: clavier || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  }
 }
 /* La liste grandit depuis le bouton (97 % → 100 %, fondu) en 150 ms et repart de la même façon en 120 ms */
 const listeOuverte = () => $('parcours-bouton').getAttribute('aria-expanded') === 'true';
@@ -264,6 +273,7 @@ function ouvrirListe() {
   ttParcours.cacher();
   const p = trouverParcours(enCours);
   if (p && p.parent) deplies.add(cleCategorie(iface, p.parent));
+  liste.classList.remove('outil-liste--clavier');
   recherche.value = ''; rendreListe(enCours && { interface: DATA.interface, commande: enCours }); liste.hidden = false;
   placerPopover(liste, $('parcours-bouton'));
   $('parcours-bouton').setAttribute('aria-expanded', 'true');
@@ -291,7 +301,10 @@ function choisirParcours(ifaceId, commande) {
 }
 $('parcours-bouton').addEventListener('click', () => listeOuverte() ? fermerListe(true) : ouvrirListe());
 recherche.addEventListener('input', rendreListe);
+/* Le surlignage de l'élément actif ne se voit qu'au clavier ; à la souris, seul le survol compte */
+options.addEventListener('pointermove', () => liste.classList.remove('outil-liste--clavier'));
 recherche.addEventListener('keydown', e => {
+  if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(e.key)) liste.classList.add('outil-liste--clavier');
   if (e.key === 'ArrowDown') { e.preventDefault(); surligner(actif + 1); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); surligner(actif - 1); }
   else if (e.key === 'Enter' && actif >= 0) {
