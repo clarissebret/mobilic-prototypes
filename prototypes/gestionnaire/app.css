@@ -236,3 +236,6 @@
 .entete-connecte .fr-header__menu .fr-sidemenu__link[aria-current]:not([aria-current=false]) { font-weight: 700; color: var(--text-active-blue-france); }
 .entete-connecte .fr-header__menu .menu-espace,
 .entete-connecte .fr-header__menu .fr-container > div.fr-mb-3w { margin-left: -1.5rem; margin-right: -1.5rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+.entete-connecte .fr-header__menu [aria-label="Actions rapides"] .fr-sidemenu__link { font-weight: 500; }
+/* Pas de filet sous la dernière rubrique (Déconnexion est le dernier item) */
+.entete-connecte .fr-header__menu .menu-espace:last-child { border-bottom: 0; }
