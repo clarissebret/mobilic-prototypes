@@ -251,4 +251,4 @@
 .entete-connecte .fr-header__menu .selecteur-entreprise .fr-translate__btn { display: flex; }
 .entete-connecte .fr-header__menu .selecteur-entreprise .fr-translate__btn::after { margin-left: auto; }
 /* Sous un titre de rubrique, les items suivent le titre de près ; l'espace se fait au-dessus du titre et sous la liste */
-.entete-connecte .fr-header__menu p.fr-text--bold + .menu-espace { padding-top: .25rem; }
+.entete-connecte .fr-header__menu p.fr-text--bold + .menu-espace { padding-top: .75rem; }

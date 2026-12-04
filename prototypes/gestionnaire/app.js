@@ -126,6 +126,8 @@ function cxValidate() { $('cx-submit').disabled = !(v('cx-email') && $('cx-mdp')
 /* Déconnexion : retour à la page « Se connecter ». Le compte migré reste connu, donc la tentative avec l'ancien mot de passe déclenche l'alerte (MIG-06). */
 function deconnecter() {
   closeMenu(); $('cx-migre').hidden = true;
+  /* Page de connexion vierge après déconnexion */
+  $('cx-email').value = ''; $('cx-mdp').value = ''; cxValidate();
   go('connexion');
 }
 function cxSubmit() {
