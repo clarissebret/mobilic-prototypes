@@ -44,19 +44,18 @@
 .outil-raccourci { color: var(--text-disabled-grey); }
 
 /* Liste des parcours (au-dessus de la barre) */
-.outil-liste { transform-origin: bottom center; position: fixed; z-index: 1000; width: 28rem; max-width: calc(100vw - 32px); max-height: 60vh; overflow-y: auto; padding: 8px;
+.outil-liste { transform-origin: bottom center; position: fixed; z-index: 1000; width: 32rem; max-width: calc(100vw - 32px); max-height: 60vh; overflow-y: auto; padding: 8px;
   border-radius: .25rem; background-color: var(--background-overlap-grey); box-shadow: var(--overlap-shadow); }
 .outil-liste[hidden] { display: none; }
 .outil-liste__groupe { padding: 8px 8px 4px; }
-/* Arbre, en taille SM. La ligne d'un parcours le lance depuis le début ; le bouton « N cas », à droite, déplie ses cas limites,
-   en retrait sous un filet. Chaque libellé tient sur une ligne (points de suspension et info-bulle au-delà). */
+/* Arbre, en taille SM. Un parcours principal porte le bouton « Accéder au parcours » (il le lance depuis le début ; la ligne entière aussi)
+   et le menu « N scénarios », qui déplie ses scénarios en retrait sous un filet. Chaque libellé tient sur une ligne (points de suspension et info-bulle au-delà). */
 .outil-option { display: flex; align-items: center; gap: 4px; min-height: 2rem; padding: 4px 4px 4px 8px; border-radius: .25rem; cursor: pointer; }
 .outil-option:hover, .outil-option--active { background-color: var(--background-overlap-grey-hover); }
 .outil-option__libelle { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.outil-deplier { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px 2px 8px; border-radius: .25rem;
-  color: var(--text-action-high-blue-france); font-weight: 400; }
-.outil-deplier:hover, [aria-expanded="true"] > .outil-option .outil-deplier { background-color: var(--background-action-low-blue-france); }
-[aria-expanded="true"] > .outil-option .outil-deplier:hover { background-color: var(--background-action-low-blue-france-hover); }
+.outil-acceder, .outil-deplier { flex: none; font-weight: 500; }
+.outil-deplier { gap: 4px; padding-right: .5rem; }
+[aria-expanded="true"] > .outil-option .outil-deplier { background-color: var(--background-action-low-blue-france); }
 /* Dépliage des cas limites : la hauteur (grille 0fr → 1fr) et le fondu suivent le clic ; le chevron se retourne */
 .outil-deplier__icone { transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }
 [aria-expanded="true"] > .outil-option .outil-deplier__icone { transform: rotate(180deg); }
