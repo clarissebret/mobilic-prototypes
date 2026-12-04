@@ -190,7 +190,6 @@ function elementParcours(it, p, niveau, n, extra) {
   const sel = it.id === DATA.interface && p.commande === enCours;
   return `<div role="treeitem" id="po-${n}" aria-level="${niveau}" aria-selected="${sel}"${extra.attr} data-interface="${it.id}" data-commande="${esc(p.commande)}">`
     + `<div class="outil-option${niveau > 1 ? ' outil-option--cas' : ''} fr-text--sm fr-mb-0"><span class="outil-option__libelle" title="${esc(p.libelle)}">${esc(p.libelle)}</span>`
-    + `<span class="fr-icon-check-line fr-icon--sm" aria-hidden="true"></span>`
     + `${extra.chevron}</div>`;
 }
 function rendreListe(garder) {
@@ -205,7 +204,7 @@ function rendreListe(garder) {
       const cle = cleCategorie(it, p);
       const ouvert = cas.length > 0 && (deplies.has(cle) || (q !== '' && cas.some(c => norm(c.libelle).includes(q))));
       /* Catégorie en accordéon : toute la ligne déplie ses scénarios, flèche à droite */
-      const chevron = cas.length ? `<span class="outil-deplier fr-icon-arrow-down-s-line" aria-hidden="true"></span>` : '';
+      const chevron = cas.length ? `<span class="outil-deplier fr-icon-arrow-down-s-line fr-icon--sm" aria-hidden="true"></span>` : '';
       bloc += elementParcours(it, p, 1, n++, { attr: cas.length ? ` aria-expanded="${ouvert}" data-cle="${esc(cle)}" data-deplier="${esc(cle)}"` : '', chevron });
       /* Les cas sont toujours dans la liste, repliés (inert) ou dépliés, pour que le dépliage s'anime sur place */
       if (cas.length) {
