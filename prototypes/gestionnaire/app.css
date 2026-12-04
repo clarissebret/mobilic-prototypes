@@ -209,3 +209,23 @@
 /* Lien étendu à toute la carte (fr-enlarge-link) : pas de soulignement, comme le lien d'une carte DSFR */
 .carte-webinaire__lien.fr-link { background-image: none; }
 .carte-webinaire:hover { background-color: var(--background-default-grey-hover); }
+
+/* Barre latérale de l'espace connecté : glisse depuis la droite au clic sur Menu */
+.entete-connecte .fr-header__menu.fr-modal {
+  display: block; position: fixed; top: 0; right: 0; bottom: 0; left: auto; width: min(22.5rem, 100vw); height: 100vh; overflow-y: auto;
+  margin: 0; padding: 1rem 1.5rem 2rem; background-color: var(--background-default-grey); box-shadow: -4px 0 16px rgba(0, 0, 0, .15);
+  visibility: hidden; transform: translateX(100%); transition: transform 250ms cubic-bezier(.23, 1, .32, 1), visibility 250ms; z-index: 1100;
+}
+.entete-connecte .fr-header__menu.fr-modal.fr-modal--opened { visibility: visible; transform: none; }
+.entete-connecte .fr-header__menu .fr-container { padding: 0; max-width: none; }
+@media (prefers-reduced-motion: reduce) { .entete-connecte .fr-header__menu.fr-modal { transition: none; } }
+.menu-compte { padding: 1rem 0 1.5rem; border-bottom: 1px solid var(--border-default-grey); }
+.menu-compte__entreprise { width: 100%; justify-content: flex-start; }
+.menu-section, .menu-liste { border-bottom: 1px solid var(--border-default-grey); }
+.menu-liste { list-style: none; margin: 0; padding: 0; }
+.menu-liste--actions { padding: .5rem 0; }
+.menu-section { padding: .75rem 0; }
+.menu-titre { margin: 0 0 .25rem; font-weight: 700; font-size: 1rem; }
+.menu-lien { display: block; padding: .5rem 0; color: var(--text-default-grey); text-decoration: none; }
+.menu-lien:hover { text-decoration: underline; }
+.menu-liste--actions .menu-lien { color: var(--text-action-high-blue-france); }

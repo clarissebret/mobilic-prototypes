@@ -325,13 +325,13 @@ Ce qui apparaît dans plusieurs parcours. Les parcours y renvoient.
 
 **ESP-01** L'en-tête et le menu latéral (« Accueil », « Entreprise », « Activités », « Respect des seuils », « Certificat ») restent fixes : seul le contenu de la page défile.
 
-**ESP-04** À droite de l'en-tête connecté : le nom du gestionnaire, le bouton de l'entreprise en cours (son nom, pour en changer) et le bouton « Menu ». Sur petit écran, le nom et l'entreprise passent dans le menu.
+**ESP-04** À droite de l'en-tête connecté : le nom du gestionnaire, le bouton de l'entreprise en cours (son nom, pour en changer) et le bouton « Menu ». Le bouton « Menu » ouvre la barre latérale (ESP-05). Sur petit écran, le nom et l'entreprise passent dans cette barre.
 
 **ESP-02** Un lien du menu latéral peut porter une pastille de notification avec un nombre (ex. les activités).
 
 **ESP-03** En bas du menu latéral, la carte « S'inscrire à un webinaire » ouvre l'inscription aux webinaires, qui ne fait pas partie de ce parcours.
 
-**ESP-05** Le bouton « Se déconnecter » de l'en-tête connecté, à droite, ramène à la page « Se connecter » (CNX-01). Le compte reste connu de Mobilic : une tentative avec l'adresse d'un compte migré affiche alors l'alerte de migration (MIG-06).
+**ESP-05** Le bouton « Menu » de l'en-tête connecté ouvre une barre latérale qui glisse depuis la droite (250 ms, désactivée si le geste de réduction des animations est demandé). Elle contient le compte, l'entreprise en cours, les actions (« Nouvelle mission », « Historique », « Accès contrôleur »), les rubriques « Gestion entreprise », « Ressources » et « Mon compte ». « Déconnexion », sous « Mon compte », ramène à la page « Se connecter » (CNX-01). Le compte reste connu de Mobilic : une tentative avec l'adresse d'un compte migré affiche alors l'alerte de migration (MIG-06).
 
 </details>
 
