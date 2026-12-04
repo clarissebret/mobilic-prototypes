@@ -39,8 +39,9 @@
           <button type="button" class="fr-btn fr-btn--lg" onclick="go('cerbere-1')">Continuer</button>
           <a class="fr-link fr-link--sm" href="https://identite.din.developpement-durable.gouv.fr/aide/" target="_blank" rel="noopener" title="Qu'est-ce que Cerbère&nbsp;? - nouvelle fenêtre">Qu'est-ce que Cerbère&nbsp;?</a>
         </div>
+        <p class="fr-mt-3w fr-mb-0"><a class="fr-link" href="#" onclick="ouvrirCerbereLogin('compte');return false">J'ai déjà un compte Cerbère</a></p>
         <hr class="fr-hr fr-mt-4w fr-pb-3w">
-        <p class="fr-mb-0 center"><a class="fr-link" href="#" onclick="ouvrirConnexion();return false">J'ai déjà un compte</a></p>
+        <p class="fr-mb-0 center"><a class="fr-link" href="#" onclick="ouvrirConnexion();return false">J'ai déjà un compte Mobilic</a></p>
       </div>
     </div>
   </div>
@@ -80,7 +81,7 @@
       <div class="encadre">
         <p class="fr-mb-3w">Cerbère est le service de connexion sécurisée des ministères chargés des transports.</p>
         <div class="cerbere-cta">
-          <button type="button" class="fr-btn fr-btn--lg" onclick="go('cerbere-login')">Continuer avec Cerbère</button>
+          <button type="button" class="fr-btn fr-btn--lg" onclick="ouvrirCerbereLogin('connexion')">Continuer avec Cerbère</button>
           <a class="fr-link fr-link--sm" href="https://identite.din.developpement-durable.gouv.fr/aide/" target="_blank" rel="noopener" title="Qu'est-ce que Cerbère&nbsp;? - nouvelle fenêtre">Qu'est-ce que Cerbère&nbsp;?</a>
         </div>
         <p class="fr-hr-or fr-my-4w">ou</p>
@@ -197,7 +198,7 @@
         <div class="fr-input-group"><label class="fr-label" for="cl-mdp">Mot de passe</label><input class="fr-input" id="cl-mdp" type="password" autocomplete="current-password" required></div>
         <ul class="fr-btns-group fr-btns-group--icon-left fr-mt-2w">
           <li><button type="button" class="fr-btn fr-icon-check-line" id="cl-submit" disabled onclick="clSubmit()">Valider</button></li>
-          <li><button type="button" class="fr-btn fr-btn--secondary fr-icon-close-line" onclick="go('connexion')">Annuler</button></li>
+          <li><button type="button" class="fr-btn fr-btn--secondary fr-icon-close-line" onclick="go(state.loginDepuis)">Annuler</button></li>
         </ul>
       </form>
     </div>

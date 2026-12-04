@@ -63,7 +63,7 @@ function back() {
   if (current === 'cerbere-2') return go('cerbere-1');
   if (current === 'connexion') return go('profil');
   if (current === 'profil') return go(state.avantConnexion && !state.avantConnexion.startsWith('cerbere') ? state.avantConnexion : 'metier');
-  if (current === 'cerbere-login') return go('connexion');
+  if (current === 'cerbere-login') return go(state.loginDepuis);
   /* Migration : Retour ne fait rien sur l'écran « Passez à Cerbère » (MIG-04) */
   if (current === 'cerbere-migration') return go('migration');
   /* Inscription de l'entreprise : le compte Cerbère existe, Retour ne fait rien */
@@ -169,6 +169,9 @@ const estMigre = email => comptesMigres().includes(normEmail(email));
 function mMigrer() { state.migre = true; marquerMigre(state.email); $('migre-email').textContent = state.email || ''; go('migre'); }
 
 /* ---------- 2c. Cerbère : connexion à un compte existant ---------- */
+/* Ouverte depuis « Se connecter » (Continuer avec Cerbère) ou depuis la création de compte (J'ai déjà un compte Cerbère) :
+   Annuler et Retour ramènent à la page de départ */
+function ouvrirCerbereLogin(depuis) { state.loginDepuis = depuis; go('cerbere-login'); }
 function clValidate() { $('cl-submit').disabled = !(v('cl-email') && $('cl-mdp').value); }
 function clSubmit() {
   /* Compte existant fictif : SIREN de test, sans téléphone */
@@ -290,6 +293,8 @@ window.addEventListener('message', e => {
   if (m.name === 'flow-inscription' || m.name === 'reset') resetAll();
   /* Reprise à la connexion : compte créé mais entreprise pas encore inscrite */
   if (m.name === 'flow-inscription-reprise-entreprise') { resetAll(); demoCompte(); ouvrirInscriptionEntreprise(); }
+  /* Compte Cerbère existant : départ de la création de compte, où « J'ai déjà un compte Cerbère » mène à la connexion Cerbère */
+  if (m.name === 'flow-inscription-compte-cerbere') { resetAll(); go('compte'); }
   /* Reprise à la connexion : entreprise inscrite, finalisation pas terminée */
   if (m.name === 'flow-inscription-reprise-finalisation') { resetAll(); demoCompte(); state.repriseFinalisation = true; renderSources(); go('source'); }
   /* Aucun webinaire programmé : arrivée directe sur la confirmation, sans l'encart webinaire */

@@ -21,7 +21,7 @@
         },
         {
           "libelle": "Compte Cerbère existant, entreprise pas encore inscrite",
-          "commande": "flow-inscription-reprise-entreprise"
+          "commande": "flow-inscription-compte-cerbere"
         },
         {
           "libelle": "Compte Mobilic pas encore migré vers Cerbère",
