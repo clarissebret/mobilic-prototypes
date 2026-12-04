@@ -117,6 +117,11 @@ function ouvrirInscriptionEntreprise() {
 function ouvrirConnexion() { if (!['profil', 'connexion'].includes(current)) state.avantConnexion = current; go('profil'); }
 function cxValidate() { $('cx-submit').disabled = !(v('cx-email') && $('cx-mdp').value); }
 /* Connexion avec un compte Mobilic : le compte n'est pas encore migré vers Cerbère, Mobilic propose la migration */
+/* Déconnexion : retour à la page « Se connecter ». Le compte migré reste connu, donc la tentative avec l'ancien mot de passe déclenche l'alerte (MIG-06). */
+function deconnecter() {
+  closeMenu(); $('cx-migre').hidden = true;
+  go('connexion');
+}
 function cxSubmit() {
   /* Mobilic ne sait qu'un compte est migré qu'à la tentative : seule une adresse migrée déclenche l'alerte */
   if (state.migre && v('cx-email') === state.email) { $('cx-migre').hidden = false; return; }

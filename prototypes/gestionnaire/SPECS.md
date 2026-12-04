@@ -331,6 +331,8 @@ Ce qui apparaît dans plusieurs parcours. Les parcours y renvoient.
 
 **ESP-03** En bas du menu latéral, la carte « S'inscrire à un webinaire » ouvre l'inscription aux webinaires, qui ne fait pas partie de ce parcours.
 
+**ESP-05** Le bouton « Se déconnecter » de l'en-tête connecté, à droite, ramène à la page « Se connecter » (CNX-01). Le compte reste connu de Mobilic : une tentative avec l'adresse d'un compte migré affiche alors l'alerte de migration (MIG-06).
+
 </details>
 
 <details>
