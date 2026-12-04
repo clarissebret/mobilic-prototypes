@@ -231,3 +231,8 @@
 .entete-connecte .fr-header__menu .fr-sidemenu__link[class*="fr-icon-"]::before { --icon-size: 1rem; margin-right: .5rem; }
 .entete-connecte .fr-header__menu p.fr-text--bold { margin: 1.25rem 0 .25rem; font-size: 1rem; line-height: 1.5rem; }
 .entete-connecte .fr-header__menu .fr-btns-group .fr-btn--tertiary { width: 100%; justify-content: space-between; border: 1px solid var(--border-default-grey); }
+/* Version actuelle de Mobilic : items en regular, seul l'élément actif en gras ; filets d'un bord à l'autre du panneau */
+.entete-connecte .fr-header__menu .fr-sidemenu__link { font-weight: 400; color: var(--text-default-grey); }
+.entete-connecte .fr-header__menu .fr-sidemenu__link[aria-current]:not([aria-current=false]) { font-weight: 700; color: var(--text-active-blue-france); }
+.entete-connecte .fr-header__menu .menu-espace,
+.entete-connecte .fr-header__menu .fr-container > div.fr-mb-3w { margin-left: -1.5rem; margin-right: -1.5rem; padding-left: 1.5rem; padding-right: 1.5rem; }
