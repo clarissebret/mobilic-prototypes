@@ -325,7 +325,7 @@ Ce qui apparaît dans plusieurs parcours. Les parcours y renvoient.
 
 **ESP-01** L'en-tête et le menu latéral (« Accueil », « Entreprise », « Activités », « Respect des seuils », « Certificat ») restent fixes : seul le contenu de la page défile.
 
-**ESP-04** À droite de l'en-tête connecté : le nom du gestionnaire, le bouton de l'entreprise en cours (son nom, pour en changer) et le bouton « Menu ». Le bouton « Menu » ouvre la barre latérale (ESP-05). Sur petit écran, le nom et l'entreprise passent dans cette barre.
+**ESP-04** À droite de l'en-tête connecté : le nom du gestionnaire, le sélecteur de l'entreprise en cours (composant « Sélecteur de langue » du DSFR : son nom, puis la liste des entreprises du gestionnaire) et le bouton « Menu ». Le bouton « Menu » ouvre la barre latérale (ESP-05). Sur petit écran, le nom et l'entreprise passent dans cette barre.
 
 **ESP-02** Un lien du menu latéral peut porter une pastille de notification avec un nombre (ex. les activités).
 

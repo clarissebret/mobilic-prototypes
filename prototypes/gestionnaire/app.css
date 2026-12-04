@@ -212,7 +212,7 @@
 
 /* Menu de l'espace connecté : composant DSFR du menu mobile, présenté en panneau latéral sur desktop */
 .entete-connecte .fr-header__menu.fr-modal {
-  display: block; position: fixed; top: 0; right: 0; bottom: 0; left: auto; width: min(22.5rem, 100vw); height: 100vh; overflow-y: auto;
+  display: block; position: fixed; top: 0; right: 0; bottom: 0; left: auto; width: min(20rem, 100vw); height: 100vh; overflow-y: auto;
   margin: 0; padding: 1rem 1.5rem 2rem; background-color: var(--background-lifted-grey); box-shadow: none; filter: drop-shadow(var(--lifted-shadow));
   visibility: hidden; transform: translateX(100%); transition: transform 250ms cubic-bezier(.23, 1, .32, 1), visibility 250ms; z-index: 1100;
 }
@@ -220,17 +220,15 @@
 .entete-connecte .fr-header__menu .fr-container { padding: 0; max-width: none; }
 @media (prefers-reduced-motion: reduce) { .entete-connecte .fr-header__menu.fr-modal { transition: none; } }
 /* Le DSFR desktop décale la navigation (marges négatives) et masque « Fermer » : on reprend le comportement mobile */
-.entete-connecte .fr-header__menu .fr-container { display: flex; flex-direction: column; }
+.entete-connecte .fr-header__menu .fr-container { display: flex; flex-direction: column; overflow: visible; }
 .entete-connecte .fr-header__menu .fr-btn--close { display: inline-flex; align-self: flex-end; margin: 0 0 1rem; }
 .entete-connecte .fr-header__menu .fr-container > div.fr-mb-3w { margin-bottom: 0 !important; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-default-grey); }
-.entete-connecte .fr-header__menu .fr-container > div.fr-mb-3w .fr-btns-group { margin-bottom: 0; }
 /* Rubriques du menu : mêmes items que le menu latéral (fond au survol, barre à gauche sur l'élément actif) */
 .entete-connecte .fr-header__menu .menu-espace { margin: 0; padding: .5rem 0; border-bottom: 1px solid var(--border-default-grey); }
 .entete-connecte .fr-header__menu .menu-espace .fr-sidemenu__list { display: block; margin: 0; padding: 0; }
 .entete-connecte .fr-header__menu [aria-label="Actions rapides"] .fr-sidemenu__link { color: var(--text-action-high-blue-france); }
 .entete-connecte .fr-header__menu .fr-sidemenu__link[class*="fr-icon-"]::before { --icon-size: 1rem; margin-right: .5rem; }
 .entete-connecte .fr-header__menu p.fr-text--bold { margin: 1.25rem 0 .25rem; font-size: 1rem; line-height: 1.5rem; }
-.entete-connecte .fr-header__menu .fr-btns-group .fr-btn--tertiary { width: 100%; justify-content: space-between; border: 1px solid var(--border-default-grey); }
 /* Version actuelle de Mobilic : items en regular, seul l'élément actif en gras ; filets d'un bord à l'autre du panneau */
 .entete-connecte .fr-header__menu .fr-sidemenu__link { font-weight: 400; color: var(--text-default-grey); }
 .entete-connecte .fr-header__menu .fr-sidemenu__link[aria-current]:not([aria-current=false]) { font-weight: 700; color: var(--text-active-blue-france); }
@@ -244,3 +242,13 @@
   opacity: 0; visibility: hidden; transition: opacity 250ms ease, visibility 250ms; }
 .entete-connecte .fr-header__menu.fr-modal--opened + .menu-voile { opacity: 1; visibility: visible; }
 @media (prefers-reduced-motion: reduce) { .entete-connecte .menu-voile { transition: none; } }
+/* Sélecteur d'entreprise : composant « Sélecteur de langue » du DSFR, avec l'icône entreprise à la place de celle de traduction */
+.selecteur-entreprise .fr-translate__btn::before { content: none; }
+.selecteur-entreprise .fr-translate__btn { white-space: nowrap; }
+.entete-connecte__outils .selecteur-entreprise .fr-translate__menu { right: 0; left: auto; }
+.entete-connecte .fr-header__menu .selecteur-entreprise .fr-translate__btn { width: 100%; }
+.entete-connecte .fr-header__menu .selecteur-entreprise .fr-translate__menu { width: 100%; }
+.entete-connecte .fr-header__menu .selecteur-entreprise, .entete-connecte .fr-header__menu .selecteur-entreprise .fr-nav__item { display: block; width: 100%; margin: 0; }
+.entete-connecte .fr-header__menu .selecteur-entreprise .fr-translate__btn { justify-content: flex-start; }
+.entete-connecte .fr-header__menu .selecteur-entreprise .fr-translate__btn { display: flex; }
+.entete-connecte .fr-header__menu .selecteur-entreprise .fr-translate__btn::after { margin-left: auto; }
