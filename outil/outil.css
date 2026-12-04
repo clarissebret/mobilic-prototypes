@@ -58,7 +58,7 @@
   color: var(--text-action-high-blue-france); line-height: 1.5rem; }
 .outil-option:hover, .outil-liste--clavier .outil-option--active { background-color: var(--background-overlap-grey-hover); }
 .outil-option__libelle { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-[aria-level="1"] > .outil-option { font-weight: 700; color: var(--text-title-grey); }
+[aria-level="1"] > .outil-option { font-weight: 700; color: var(--text-title-grey); padding-top: .5rem; padding-bottom: .5rem; }
 .outil-deplier { flex: none; }
 /* Dépliage des scénarios : la hauteur (grille 0fr → 1fr) et le fondu suivent le clic ; la flèche se retourne */
 .outil-deplier { transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }
