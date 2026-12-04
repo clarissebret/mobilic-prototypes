@@ -48,10 +48,14 @@
   border-radius: .25rem; background-color: var(--background-overlap-grey); box-shadow: var(--overlap-shadow); }
 .outil-liste[hidden] { display: none; }
 .outil-liste__groupe { padding: 8px 8px 4px; }
-.outil-option { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; border-radius: .25rem; cursor: pointer; }
+/* Arbre : parcours principal (chevron pour déplier ses cas particuliers), cas particuliers en retrait */
+.outil-option { display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 4px; border-radius: .25rem; cursor: pointer; }
 .outil-option:hover, .outil-option--active { background-color: var(--background-overlap-grey-hover); }
-.outil-option[aria-selected="true"] { color: var(--text-action-high-blue-france); }
-.outil-option:not([aria-selected="true"]) .fr-icon-check-line { visibility: hidden; }
+.outil-option--cas { padding-left: 44px; }
+.outil-option__libelle { flex: 1; }
+.outil-deplier { flex: none; width: 1rem; color: var(--text-mention-grey); }
+[aria-selected="true"] > .outil-option { color: var(--text-action-high-blue-france); }
+[aria-selected="false"] > .outil-option .fr-icon-check-line { visibility: hidden; }
 
 /* ---------- Calque d'inspection (au-dessus du cadre) ---------- */
 .outil-calque { position: absolute; inset: 0; pointer-events: none; }
