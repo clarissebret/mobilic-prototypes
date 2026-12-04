@@ -35,9 +35,7 @@ Avant de l'envoyer sur Cerbère, Mobilic explique au gestionnaire ce qui va se p
 
 **CPT-04** Sous le bouton, le lien « Qu'est-ce que Cerbère ? » ouvre l'aide de Cerbère (https://identite.din.developpement-durable.gouv.fr/aide/) dans une nouvelle fenêtre.
 
-**CPT-06** Sous le bouton, le lien « J'ai déjà un compte Cerbère » est pour le gestionnaire qui a déjà un compte Cerbère (pour un autre service des ministères) mais pas encore de compte Mobilic. Il l'envoie se connecter sur Cerbère (CER-11), puis il revient sur l'inscription de l'entreprise, sans alerte de création de compte (CER-12).
-
-**CPT-05** En bas de l'encadré, sous un trait de séparation et centré, le lien « J'ai déjà un compte Mobilic » ouvre « Se connecter en tant que » (voir « Connexion »). Il est pour le gestionnaire dont l'entreprise est déjà inscrite sur Mobilic, y compris un compte à migrer vers Cerbère. Les deux liens nomment le compte dont ils parlent, pour qu'un compte Cerbère ne soit pas pris pour un compte Mobilic.
+**CPT-05** En bas de l'encadré, sous un trait de séparation et centré, le lien « J'ai déjà un compte Cerbère » est pour le gestionnaire qui a déjà un compte Cerbère (pour un autre service des ministères) mais pas encore de compte Mobilic. Il l'envoie se connecter sur Cerbère (CER-11), puis il revient sur l'inscription de l'entreprise, sans alerte de création de compte (CER-12). Le lien nomme Cerbère pour qu'on ne le prenne pas pour un compte Mobilic : le gestionnaire qui a encore un compte Mobilic passe par « Se connecter » dans l'en-tête.
 
 ### 2. Passage par Cerbère
 
@@ -50,7 +48,7 @@ Cerbère est le service de connexion sécurisée des ministères chargés des tr
 | Depuis | Action | Sur Cerbère |
 |---|---|---|
 | Création de compte (1b) | « Continuer » (CPT-03) | Création d'un compte professionnel |
-| Création de compte (1b) | « J'ai déjà un compte Cerbère » (CPT-06) | Connexion à un compte professionnel existant |
+| Création de compte (1b) | « J'ai déjà un compte Cerbère » (CPT-05) | Connexion à un compte professionnel existant |
 | Page « Se connecter » | « Continuer avec Cerbère » (CNX-02) | Connexion à un compte professionnel existant |
 
 #### Revenir de Cerbère
@@ -175,7 +173,7 @@ Le gestionnaire qui a déjà un compte se connecte à Mobilic.
 
 ### 1. Se connecter en tant que
 
-**CNX-06** « J'ai déjà un compte Mobilic » (CPT-05) et « Se connecter » dans l'en-tête ouvrent d'abord la page « Se connecter en tant que ». Elle propose deux tuiles :
+**CNX-06** « Se connecter » dans l'en-tête ouvre d'abord la page « Se connecter en tant que ». Elle propose deux tuiles :
 - « Entreprise ou salarié » : « Je suis travailleur mobile ou gestionnaire d'une entreprise de transport » ;
 - « Contrôleur » : « Je suis agent public de l'État et je me connecte à mon espace dédié ».
 
