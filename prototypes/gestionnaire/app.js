@@ -55,7 +55,6 @@ function closeMenu() {
 }
 /* Retour Android / Échap. Le compte est créé à la sortie de Cerbère : pas de retour vers Cerbère depuis Mobilic. */
 function back() {
-  if (document.querySelector('.selecteur-entreprise .fr-translate__btn[aria-expanded="true"]')) return fermerEntreprises();
   if (document.querySelector('.fr-header__menu.fr-modal--opened')) return closeMenu();
   /* Infobulle ouverte (onglet Salariés) : Échap la referme */
   if (document.querySelector('#screen-salaries .fr-tooltip--shown')) return cacherInfobulles();
@@ -124,25 +123,6 @@ function ouvrirInscriptionEntreprise() {
 function ouvrirConnexion() { if (!['profil', 'connexion'].includes(current)) state.avantConnexion = current; go('profil'); }
 function cxValidate() { $('cx-submit').disabled = !(v('cx-email') && $('cx-mdp').value); }
 /* Connexion avec un compte Mobilic : le compte n'est pas encore migré vers Cerbère, Mobilic propose la migration */
-/* Sélecteur d'entreprise (composant DSFR « Sélecteur de langue ») : un seul ouvert à la fois */
-function fermerEntreprises() {
-  document.querySelectorAll('.selecteur-entreprise .fr-translate__btn[aria-expanded="true"]').forEach(b => {
-    b.setAttribute('aria-expanded', 'false'); b.nextElementSibling.classList.remove('fr-collapse--expanded');
-  });
-}
-function basculerEntreprise(btn) {
-  const ouvrir = btn.getAttribute('aria-expanded') !== 'true';
-  fermerEntreprises();
-  btn.setAttribute('aria-expanded', String(ouvrir)); btn.nextElementSibling.classList.toggle('fr-collapse--expanded', ouvrir);
-}
-/* Le choix change le nom affiché ; les données de l'espace restent celles de l'entreprise fictive */
-function choisirEntreprise(lien) {
-  const nom = lien.textContent;
-  document.querySelectorAll('.selecteur-entreprise .entreprise-nom').forEach(s => s.textContent = nom);
-  document.querySelectorAll('.selecteur-entreprise .fr-translate__language').forEach(l => { if (l.textContent === nom) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
-  fermerEntreprises(); toast('Entreprise sélectionnée : ' + nom);
-}
-document.addEventListener('click', e => { if (!e.target.closest('.selecteur-entreprise')) fermerEntreprises(); });
 /* Déconnexion : retour à la page « Se connecter ». Le compte migré reste connu, donc la tentative avec l'ancien mot de passe déclenche l'alerte (MIG-06). */
 function deconnecter() {
   closeMenu(); $('cx-migre').hidden = true;
