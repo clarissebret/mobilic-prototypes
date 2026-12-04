@@ -24,10 +24,6 @@
           "commande": "flow-inscription-reprise-entreprise"
         },
         {
-          "libelle": "Aucun webinaire programmé",
-          "commande": "flow-inscription-sans-webinaire"
-        },
-        {
           "libelle": "Compte Mobilic pas encore migré vers Cerbère",
           "commande": "flow-migration"
         },
