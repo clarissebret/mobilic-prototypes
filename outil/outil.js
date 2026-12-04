@@ -281,7 +281,9 @@ function generique(el, rang) {
   if (el.type === 'number' || el.type === 'range') return el.min || '1';
   if (el.type === 'email') return 'contact@entreprise.fr';
   if (el.type === 'url') return 'https://www.example.fr';
-  if (el.type === 'tel' || el.type === 'search' || el.type === 'password' || el.type === 'color') return null;
+  /* Mot de passe fictif, qui respecte les critères de création (12 caractères, majuscule, minuscule, chiffre, spécial) */
+  if (el.type === 'password') return 'Mobilic2026!Test';
+  if (el.type === 'tel' || el.type === 'search' || el.type === 'color') return null;
   if (indice.includes('immat')) return 'AB-123-CD';
   if (el.inputMode === 'numeric' || el.inputMode === 'decimal') return '1';
   const t = 'Texte fictif';

@@ -84,17 +84,78 @@
           <a class="fr-link fr-link--sm" href="https://identite.din.developpement-durable.gouv.fr/aide/" target="_blank" rel="noopener" title="Qu'est-ce que Cerbère&nbsp;? - nouvelle fenêtre">Qu'est-ce que Cerbère&nbsp;?</a>
         </div>
         <p class="fr-hr-or fr-my-4w">ou</p>
-        <div id="cx-form" oninput="cxValidate()">
-          <div class="fr-input-group"><label class="fr-label" for="cx-email">Adresse e-mail<span class="fr-hint-text">Format attendu&nbsp;: nom@domaine.fr</span></label><input class="fr-input" id="cx-email" type="email" autocomplete="email" required></div>
+        <div class="fr-alert fr-alert--error fr-mb-3w" id="cx-migre" hidden><p>Votre compte a été migré vers Cerbère. Connectez-vous avec le bouton « Continuer avec Cerbère ».</p></div>
+        <form id="cx-form" oninput="cxValidate()" onsubmit="return false">
+          <div class="fr-input-group"><label class="fr-label" for="cx-email">Adresse e-mail<span class="fr-hint-text">Format attendu&nbsp;: nom@domaine.fr</span></label><input class="fr-input" id="cx-email" type="email" autocomplete="username" required></div>
           <div class="fr-input-group fr-mb-1w"><label class="fr-label" for="cx-mdp">Mot de passe</label><input class="fr-input" id="cx-mdp" type="password" autocomplete="current-password" required></div>
           <p class="fr-mb-4w"><a class="fr-link fr-link--sm" href="#" onclick="toast('Mot de passe oublié&nbsp;: hors scope');return false">Mot de passe oublié&nbsp;?</a></p>
           <ul class="fr-btns-group">
-            <li><button type="button" class="fr-btn fr-btn--lg" id="cx-submit" disabled onclick="toast('Espace gestionnaire&nbsp;: hors scope')">Se connecter</button></li>
+            <li><button type="button" class="fr-btn fr-btn--lg" id="cx-submit" disabled onclick="cxSubmit()">Se connecter</button></li>
           </ul>
-        </div>
+        </form>
         <hr class="fr-hr fr-mt-1w fr-pb-3w">
         <p class="fr-mb-0 center"><a class="fr-link" href="#" onclick="resetAll();return false">Je n'ai pas de compte</a></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- MIGRATION : PASSER DU COMPTE MOBILIC A CERBERE (Mobilic) -->
+<section class="screen" id="screen-migration">
+  {{FILE:header.html}}
+  <div class="fr-container fr-pt-5w fr-pb-5w">
+    <div class="page-col page-col--etroite">
+      <h1 class="fr-h3 fr-mt-3w fr-mb-5w center">Passez à Cerbère</h1>
+      <div class="encadre">
+        <p class="fr-mb-3w">Mobilic se connecte désormais avec Cerbère, le service de connexion sécurisée des ministères chargés des transports. Pour accéder à votre compte, créez votre mot de passe Cerbère. Vos données et vos établissements sont conservés.</p>
+        <div class="cerbere-cta">
+          <button type="button" class="fr-btn fr-btn--lg" onclick="go('cerbere-migration')">Créer mon mot de passe Cerbère</button>
+          <a class="fr-link fr-link--sm" href="https://identite.din.developpement-durable.gouv.fr/aide/" target="_blank" rel="noopener" title="Qu'est-ce que Cerbère&nbsp;? - nouvelle fenêtre">Qu'est-ce que Cerbère&nbsp;?</a>
+        </div>
+        <hr class="fr-hr fr-mt-4w fr-pb-3w">
+        <p class="fr-mb-0 center"><a class="fr-link" href="#" onclick="resetAll();go('profil');return false">Se déconnecter</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MIGRATION : CREATION DU MOT DE PASSE CERBERE (page simulée, hors Mobilic) -->
+<section class="screen cerbere" id="screen-cerbere-migration">
+  {{FILE:header-cerbere.html}}
+  <div class="cerbere__body">
+    <div class="cerbere__card">
+      <h1 class="fr-h5 fr-mb-3w">Création de votre mot de passe</h1>
+      <form id="m-form" oninput="mValidate()" onchange="mValidate()" onsubmit="return false">
+        <div class="fr-input-group"><label class="fr-label" for="m-email">E-mail</label><input class="fr-input" id="m-email" type="email" autocomplete="username"></div>
+        <div class="fr-input-group"><label class="fr-label" for="m-mdp">Mot de passe</label><input class="fr-input" id="m-mdp" type="password" autocomplete="new-password" required></div>
+        <div class="fr-input-group" id="m-mdp2-group"><label class="fr-label" for="m-mdp2">Confirmation du mot de passe</label><input class="fr-input" id="m-mdp2" type="password" autocomplete="new-password" required>
+          <p class="fr-error-text" id="m-mdp2-error" style="display:none">Les deux mots de passe ne sont pas identiques.</p></div>
+        <div class="fr-messages-group fr-mb-3w" aria-live="polite">
+          <p class="fr-message fr-mb-1v">Votre mot de passe doit respecter les critères suivants&nbsp;:</p>
+          <p class="fr-message fr-message--info" data-regle="longueur">Être constitué de 12 caractères minimum</p>
+          <p class="fr-message fr-message--info" data-regle="maj">au moins 1 caractère(s) majuscule(s)</p>
+          <p class="fr-message fr-message--info" data-regle="min">au moins 1 caractère(s) minuscule(s)</p>
+          <p class="fr-message fr-message--info" data-regle="chiffre">au moins 1 chiffre(s)</p>
+          <p class="fr-message fr-message--info" data-regle="special">au moins 1 caractère(s) spécial(aux)</p>
+        </div>
+        <ul class="fr-btns-group fr-btns-group--icon-left fr-mt-2w">
+          <li><button type="button" class="fr-btn fr-icon-check-line" id="m-submit" disabled onclick="mMigrer()">Valider</button></li>
+          <li><button type="button" class="fr-btn fr-btn--secondary fr-icon-close-line" onclick="go('migration')">Annuler</button></li>
+        </ul>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- MIGRATION : COMPTE MIGRE (Mobilic) -->
+<section class="screen" id="screen-migre">
+  {{FILE:header.html}}
+  <div class="fr-container fr-pt-5w fr-pb-5w">
+    <div class="page-col">
+      <div class="fr-alert fr-alert--success fr-mb-4w"><h1 class="fr-alert__title fr-h5">Votre compte Mobilic est migré vers Cerbère</h1><p>Vous êtes connecté. Pour vous reconnecter plus tard, utilisez le bouton « Continuer avec Cerbère » avec l'adresse e-mail <span class="fr-text--bold" id="migre-email"></span>.</p></div>
+      <ul class="fr-btns-group fr-btns-group--inline-md fr-btns-group--center">
+        <li><button type="button" class="fr-btn" onclick="toast('Espace gestionnaire&nbsp;: hors scope')">Aller dans mon espace</button></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -131,14 +192,14 @@
   <div class="cerbere__body">
     <div class="cerbere__card">
       <h1 class="fr-h5 fr-mb-3w">Connexion à votre compte professionnel</h1>
-      <div id="cl-form" oninput="clValidate()">
-        <div class="fr-input-group"><label class="fr-label" for="cl-email">E-mail</label><input class="fr-input" id="cl-email" type="email" autocomplete="email" required></div>
+      <form id="cl-form" oninput="clValidate()" onsubmit="return false">
+        <div class="fr-input-group"><label class="fr-label" for="cl-email">E-mail</label><input class="fr-input" id="cl-email" type="email" autocomplete="username" required></div>
         <div class="fr-input-group"><label class="fr-label" for="cl-mdp">Mot de passe</label><input class="fr-input" id="cl-mdp" type="password" autocomplete="current-password" required></div>
         <ul class="fr-btns-group fr-btns-group--icon-left fr-mt-2w">
           <li><button type="button" class="fr-btn fr-icon-check-line" id="cl-submit" disabled onclick="clSubmit()">Valider</button></li>
           <li><button type="button" class="fr-btn fr-btn--secondary fr-icon-close-line" onclick="go('connexion')">Annuler</button></li>
         </ul>
-      </div>
+      </form>
     </div>
   </div>
 </section>
@@ -149,7 +210,7 @@
   <div class="cerbere__body">
     <div class="cerbere__card">
       <h1 class="fr-h5 fr-mb-3w">Création d'un compte professionnel</h1>
-      <div id="c2-form" oninput="c2Validate()" onchange="c2Validate()">
+      <form id="c2-form" oninput="c2Validate()" onchange="c2Validate()" onsubmit="return false">
         <p class="fr-text--sm fr-mb-0">SIREN</p>
         <p class="fr-mb-3w" id="c2-siren"></p>
         <fieldset class="fr-fieldset">
@@ -160,7 +221,7 @@
         </fieldset>
         <div class="fr-input-group"><label class="fr-label" for="c2-prenom">Prénom</label><input class="fr-input" id="c2-prenom" autocomplete="given-name" required></div>
         <div class="fr-input-group"><label class="fr-label" for="c2-nom">Nom</label><input class="fr-input" id="c2-nom" autocomplete="family-name" required></div>
-        <div class="fr-input-group"><label class="fr-label" for="c2-email">E-mail</label><input class="fr-input" id="c2-email" type="email" autocomplete="email" required></div>
+        <div class="fr-input-group"><label class="fr-label" for="c2-email">E-mail</label><input class="fr-input" id="c2-email" type="email" autocomplete="username" required></div>
         <div class="fr-input-group"><label class="fr-label" for="c2-adresse">Adresse</label><input class="fr-input" id="c2-adresse" autocomplete="street-address"></div>
         <div class="fr-input-group"><label class="fr-label" for="c2-cp">Code postal</label><input class="fr-input" id="c2-cp" autocomplete="postal-code"></div>
         <div class="fr-input-group"><label class="fr-label" for="c2-ville">Ville</label><input class="fr-input" id="c2-ville" autocomplete="address-level2"></div>
@@ -183,7 +244,7 @@
           <li><button type="button" class="fr-btn fr-icon-check-line" id="c2-submit" disabled onclick="c2Submit()">Valider</button></li>
           <li><button type="button" class="fr-btn fr-btn--secondary fr-icon-close-line" onclick="go('cerbere-1')">Annuler</button></li>
         </ul>
-      </div>
+      </form>
     </div>
   </div>
 </section>

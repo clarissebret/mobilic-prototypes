@@ -195,6 +195,48 @@ Dessous, le texte « Pas encore de compte ? » et le lien « Je m'inscris »
 </details>
 
 <details>
+<summary><h2 id="parcours--migration">Parcours : migration des comptes existants</h2></summary>
+
+Le gestionnaire a déjà un compte Mobilic avec une adresse e-mail et un mot de passe Mobilic (CNX-03). Il doit désormais se connecter par Cerbère : il crée son mot de passe Cerbère, et son compte Mobilic existant est relié à Cerbère. Il garde ainsi ses données, son espace et ses établissements.
+
+### 1. Proposition de migration
+
+**MIG-01** Après une connexion réussie avec e-mail et mot de passe Mobilic (CNX-03) à un compte pas encore migré, Mobilic n'ouvre pas l'espace gestionnaire tout de suite. Il affiche l'écran « Passez à Cerbère ».
+
+**MIG-02** L'écran explique le changement : « Mobilic se connecte désormais avec Cerbère, le service de connexion sécurisée des ministères chargés des transports. Pour accéder à votre compte, créez votre mot de passe Cerbère. Vos données et vos établissements sont conservés. »
+
+**MIG-03** Le bouton « Créer mon mot de passe Cerbère » envoie le gestionnaire sur Cerbère (CER-14). Le lien « Qu'est-ce que Cerbère ? » ouvre l'aide de Cerbère dans une nouvelle fenêtre, comme CNX-02.
+
+**MIG-04** Le gestionnaire ne peut pas passer cette étape en ignorant la migration : Mobilic ne lui donne accès à son espace qu'une fois la migration faite. Le bouton Retour (Android ou Échap) ne fait rien sur cet écran.
+
+**MIG-05** Le gestionnaire peut se déconnecter depuis cet écran, ce qui ramène à « Se connecter en tant que » (CNX-06).
+
+### 2. Passage par Cerbère
+
+**CER-14** Mobilic envoie le gestionnaire sur Cerbère pour créer son mot de passe depuis la proposition de migration (MIG-03). Cerbère reconnaît le compte grâce à l'adresse e-mail du compte Mobilic.
+
+**CER-15** Quand le gestionnaire revient sur Mobilic après avoir créé son mot de passe Cerbère, Mobilic relie le compte Cerbère au compte Mobilic existant, puis :
+
+| Sur Cerbère, il a… | Il arrive sur |
+|---|---|
+| créé son mot de passe Cerbère | Un écran de confirmation avec l'alerte de succès « Votre compte Mobilic est migré vers Cerbère », le texte « Vous êtes connecté. Pour vous reconnecter plus tard, utilisez le bouton « Continuer avec Cerbère » avec l'adresse e-mail [adresse]. » et le bouton « Aller dans mon espace » (espace gestionnaire, hors de ce prototype) |
+| annulé la création du mot de passe | L'écran « Passez à Cerbère » (MIG-01) |
+
+**CER-16** Si l'adresse e-mail renvoyée par Cerbère (CER-13) ne correspond pas à celle du compte Mobilic, la migration n'a pas lieu. Mobilic affiche « Cette adresse ne correspond pas à votre compte Mobilic. » et reste sur l'écran « Passez à Cerbère ». Le gestionnaire ne peut pas relier un compte Cerbère qui ne correspond pas.
+
+### 3. Connexion après migration
+
+**MIG-06** Une fois le compte migré, la connexion se fait uniquement par Cerbère (CNX-02). L'option e-mail et mot de passe Mobilic (CNX-03) reste sur la page « Se connecter » (CNX-01), mais elle ne connecte plus le compte. Mobilic ne sait qu'un compte est migré qu'à la tentative : l'alerte d'erreur « Votre compte a été migré vers Cerbère. Connectez-vous avec le bouton « Continuer avec Cerbère ». » n'apparaît donc qu'après un clic sur « Se connecter », et seulement si l'adresse saisie correspond à un compte migré. Elle s'affiche au-dessus du formulaire.
+
+**MIG-07** Un compte pas encore migré et qui se reconnecte garde l'écran « Passez à Cerbère » (MIG-01) à chaque connexion, tant qu'il n'a pas créé son mot de passe Cerbère.
+
+### Cas particuliers
+
+**MIG-08** Le gestionnaire qui a créé son mot de passe Cerbère mais n'a pas fini son inscription (ETA-16, SRC-07) reprend à l'étape où il s'était arrêté, comme dans l'inscription.
+
+</details>
+
+<details>
 <summary><h2 id="éléments-communs">Éléments communs</h2></summary>
 
 Ce qui apparaît dans plusieurs parcours. Les parcours y renvoient.

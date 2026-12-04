@@ -56,6 +56,8 @@ function back() {
   if (current === 'connexion') return go('profil');
   if (current === 'profil') return go(state.avantConnexion && !state.avantConnexion.startsWith('cerbere') ? state.avantConnexion : 'metier');
   if (current === 'cerbere-login') return go('connexion');
+  /* Migration : Retour ne fait rien sur l'écran « Passez à Cerbère » (MIG-04) */
+  if (current === 'cerbere-migration') return go('migration');
   /* Inscription de l'entreprise : le compte Cerbère existe, Retour ne fait rien */
   if (current === 'source' && !state.repriseFinalisation) return go('etab');
   if (current === 'fin') return go('source');
@@ -84,7 +86,7 @@ const REGLES = { longueur: s => s.length >= 12, maj: s => /[A-Z]/.test(s), min: 
 function c2Validate() {
   const mdp = $('c2-mdp').value, mdp2 = $('c2-mdp2').value;
   let regles = true;
-  document.querySelectorAll('[data-regle]').forEach(p => {
+  document.querySelectorAll('#c2-form [data-regle]').forEach(p => {
     const ok = REGLES[p.dataset.regle](mdp); regles = regles && ok;
     p.classList.toggle('fr-message--valid', mdp !== '' && ok);
     p.classList.toggle('fr-message--info', mdp === '' || !ok);
@@ -111,6 +113,31 @@ function ouvrirInscriptionEntreprise() {
 /* Choix du profil (entreprise ou salarié, contrôleur), puis page de connexion */
 function ouvrirConnexion() { if (!['profil', 'connexion'].includes(current)) state.avantConnexion = current; go('profil'); }
 function cxValidate() { $('cx-submit').disabled = !(v('cx-email') && $('cx-mdp').value); }
+/* Connexion avec un compte Mobilic : le compte n'est pas encore migré vers Cerbère, Mobilic propose la migration */
+function cxSubmit() {
+  /* Mobilic ne sait qu'un compte est migré qu'à la tentative : seule une adresse migrée déclenche l'alerte */
+  if (state.migre && v('cx-email') === state.email) { $('cx-migre').hidden = false; return; }
+  state.email = v('cx-email');
+  state.migration = true;
+  $('m-email').value = state.email;
+  go('migration');
+}
+
+/* ---------- Migration d'un compte Mobilic vers Cerbère ---------- */
+function mValidate() {
+  const mdp = $('m-mdp').value, mdp2 = $('m-mdp2').value;
+  let regles = true;
+  document.querySelectorAll('#m-form [data-regle]').forEach(p => {
+    const ok = REGLES[p.dataset.regle](mdp); regles = regles && ok;
+    p.classList.toggle('fr-message--valid', mdp !== '' && ok);
+    p.classList.toggle('fr-message--info', mdp === '' || !ok);
+  });
+  const diff = mdp2 !== '' && mdp !== mdp2;
+  $('m-mdp2-group').classList.toggle('fr-input-group--error', diff); $('m-mdp2-error').style.display = diff ? '' : 'none';
+  $('m-submit').disabled = !(regles && mdp === mdp2);
+}
+/* Le mot de passe Cerbère relie le compte existant : les autres informations sont transmises par Cerbère */
+function mMigrer() { state.migre = true; $('migre-email').textContent = state.email || ''; go('migre'); }
 
 /* ---------- 2c. Cerbère : connexion à un compte existant ---------- */
 function clValidate() { $('cl-submit').disabled = !(v('cl-email') && $('cl-mdp').value); }
@@ -237,5 +264,7 @@ window.addEventListener('message', e => {
   /* Reprise à la connexion : entreprise inscrite, finalisation pas terminée */
   if (m.name === 'flow-reprise-finalisation') { resetAll(); demoCompte(); state.repriseFinalisation = true; renderSources(); go('source'); }
   if (m.name === 'flow-sans-webinaire') { resetAll(); state.sansWebinaire = true; }
+  /* Migration : compte Mobilic existant, connecté avec e-mail et mot de passe, à migrer vers Cerbère */
+  if (m.name === 'flow-migration') { resetAll(); demoCompte(); state.migration = true; $('m-email').value = state.email; go('migration'); }
   if (m.name === 'back') back();
 });

@@ -18,6 +18,10 @@
     {
       "libelle": "Inscription : aucun webinaire programmé",
       "commande": "flow-sans-webinaire"
+    },
+    {
+      "libelle": "Migration : compte Mobilic vers Cerbère",
+      "commande": "flow-migration"
     }
   ],
   "init": "go('metier');"
