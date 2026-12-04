@@ -219,7 +219,7 @@ Le gestionnaire a déjà un compte Mobilic avec une adresse e-mail et un mot de 
 
 | Sur Cerbère, il a… | Il arrive sur |
 |---|---|
-| créé son mot de passe Cerbère | Un écran de confirmation avec l'alerte de succès « Votre compte Mobilic est migré vers Cerbère », le texte « Vous êtes connecté. Pour vous reconnecter plus tard, utilisez le bouton « Continuer avec Cerbère » avec l'adresse e-mail [adresse]. » et le bouton « Aller dans mon espace » (espace gestionnaire, hors de ce prototype) |
+| créé son mot de passe Cerbère | Un écran de confirmation avec l'alerte de succès « Votre compte Mobilic est migré vers Cerbère », le texte « Vous êtes connecté. Pour vous reconnecter plus tard, utilisez le bouton « Continuer avec Cerbère » avec l'adresse e-mail [adresse]. » et le bouton « Aller dans mon espace ». L'écran affiche l'en-tête connecté (espace gestionnaire), et le bouton ouvre la page Entreprise, onglet « Salariés » |
 | annulé la création du mot de passe | L'écran « Passez à Cerbère » (MIG-01) |
 
 **CER-16** Si l'adresse e-mail renvoyée par Cerbère (CER-13) ne correspond pas à celle du compte Mobilic, la migration n'a pas lieu. Mobilic affiche « Cette adresse ne correspond pas à votre compte Mobilic. » et reste sur l'écran « Passez à Cerbère ». Le gestionnaire ne peut pas relier un compte Cerbère qui ne correspond pas.
