@@ -50,15 +50,15 @@
   border-radius: .25rem; background-color: var(--background-overlap-grey); box-shadow: var(--overlap-shadow); }
 .outil-liste[hidden] { display: none; }
 .outil-liste__groupe { padding: 8px 8px 4px; }
-/* Arbre calqué sur le menu latéral du DSFR (fr-sidemenu), en taille SM : niveau 1 « déroulant » en gras, couleur titre, avec une petite
-   flèche à droite (retournée quand il est déplié), sans filet ; scénarios en retrait de 1rem, en graisse normale ;
-   scénario en cours avec la barre bleue à gauche. Une catégorie ne se lance pas, elle déplie ses scénarios.
+/* Arbre au style du menu latéral (fr-sidemenu, comme le menu de l'espace gestionnaire), resserré, en taille SM :
+   niveau 1 « déroulant » en gras couleur titre, flèche DSFR arrow-down-s-line à droite (retournée quand il est déplié), sans filet ;
+   scénarios en retrait de 1rem, en gris et graisse normale ; scénario en cours en bleu et en gras, avec la barre bleue à gauche. Une catégorie ne se lance pas, elle déplie ses scénarios.
    Chaque libellé tient sur une ligne (points de suspension et info-bulle au-delà). */
-.outil-option { display: flex; align-items: center; gap: .5rem; padding: .75rem 1rem; position: relative; cursor: pointer;
-  color: var(--text-action-high-blue-france); line-height: 1.5rem; }
+.outil-option { display: flex; align-items: center; gap: .5rem; padding: .5rem 1rem; position: relative; cursor: pointer;
+  color: var(--text-default-grey); line-height: 1.5rem; }
 .outil-option:hover, .outil-liste--clavier .outil-option--active { background-color: var(--background-overlap-grey-hover); }
 .outil-option__libelle { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-[aria-level="1"] > .outil-option { font-weight: 700; color: var(--text-title-grey); padding-top: .5rem; padding-bottom: .5rem; }
+[aria-level="1"] > .outil-option { font-weight: 700; color: var(--text-title-grey); }
 .outil-deplier { flex: none; }
 /* Dépliage des scénarios : la hauteur (grille 0fr → 1fr) et le fondu suivent le clic ; la flèche se retourne */
 .outil-deplier { transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }
@@ -66,14 +66,14 @@
 .outil-cas { display: grid; grid-template-rows: 1fr; opacity: 1;
   transition: grid-template-rows 200ms cubic-bezier(.23, 1, .32, 1), opacity 200ms cubic-bezier(.23, 1, .32, 1); }
 .outil-cas[inert] { grid-template-rows: 0fr; opacity: 0; }
-.outil-cas__contenu { min-height: 0; overflow: hidden; padding: 0 0 .5rem 1rem; }
+.outil-cas__contenu { min-height: 0; overflow: hidden; padding: 0 0 .25rem 1rem; }
 .outil-cas--instant, :has(> .outil-cas--instant) > .outil-option .outil-deplier { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .outil-cas { transition: opacity 200ms ease; }
   .outil-deplier { transition: none; }
 }
-[aria-selected="true"] > .outil-option { color: var(--text-active-blue-france); font-weight: 500; }
-[aria-selected="true"] > .outil-option::before { content: ""; position: absolute; left: 0; top: .75rem; bottom: .75rem; width: 2px; background-color: var(--border-active-blue-france); }
+[aria-selected="true"] > .outil-option { color: var(--text-active-blue-france); font-weight: 700; }
+[aria-selected="true"] > .outil-option::before { content: ""; position: absolute; left: 0; top: .5rem; bottom: .5rem; width: 2px; background-color: var(--border-active-blue-france); }
 
 /* ---------- Calque d'inspection (au-dessus du cadre) ---------- */
 .outil-calque { position: absolute; inset: 0; pointer-events: none; }
