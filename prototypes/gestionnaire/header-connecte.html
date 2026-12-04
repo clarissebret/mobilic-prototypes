@@ -29,36 +29,36 @@
             <button type="button" class="fr-btn fr-btn--tertiary fr-btn--icon-left fr-icon-building-line" onclick="toast('Choix de l\'entreprise&nbsp;: hors scope')">DUPONT TRANSPORT SARL<span class="fr-icon-arrow-down-s-line fr-icon--sm fr-ml-auto" aria-hidden="true"></span></button>
           </div>
         </div>
-        <nav class="fr-nav" role="navigation" aria-label="Actions rapides">
-          <ul class="fr-nav__list">
-            <li class="fr-nav__item"><a class="fr-nav__link fr-icon-add-line" href="#" onclick="closeMenu();toast('Nouvelle mission&nbsp;: hors scope');return false">Nouvelle mission</a></li>
-            <li class="fr-nav__item"><a class="fr-nav__link fr-icon-time-line" href="#" onclick="closeMenu();toast('Historique&nbsp;: hors scope');return false">Historique</a></li>
-            <li class="fr-nav__item"><a class="fr-nav__link fr-icon-qr-code-line" href="#" onclick="closeMenu();toast('Accès contrôleur&nbsp;: hors scope');return false">Accès contrôleur</a></li>
+        <nav class="fr-sidemenu menu-espace" role="navigation" aria-label="Actions rapides">
+          <ul class="fr-sidemenu__list">
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link fr-icon-add-line" href="#" onclick="closeMenu();toast('Nouvelle mission&nbsp;: hors scope');return false">Nouvelle mission</a></li>
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link fr-icon-time-line" href="#" onclick="closeMenu();toast('Historique&nbsp;: hors scope');return false">Historique</a></li>
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link fr-icon-qr-code-line" href="#" onclick="closeMenu();toast('Accès contrôleur&nbsp;: hors scope');return false">Accès contrôleur</a></li>
           </ul>
         </nav>
         <p class="fr-text--bold fr-mt-3w fr-mb-0">Gestion entreprise</p>
-        <nav class="fr-nav" role="navigation" aria-label="Gestion entreprise">
-          <ul class="fr-nav__list">
-            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();ouvrirSalaries();return false">Entreprise(s)</a></li>
-            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Activités&nbsp;: hors scope');return false">Activités</a></li>
-            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Saisies à valider&nbsp;: hors scope');return false">Saisies à valider</a></li>
-            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Respect des seuils&nbsp;: hors scope');return false">Respect des seuils</a></li>
-            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Certificat&nbsp;: hors scope');return false">Certificat</a></li>
+        <nav class="fr-sidemenu menu-espace" role="navigation" aria-label="Gestion entreprise">
+          <ul class="fr-sidemenu__list">
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#" data-page="salaries" onclick="closeMenu();ouvrirSalaries();return false">Entreprise(s)</a></li>
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#" onclick="closeMenu();toast('Activités&nbsp;: hors scope');return false">Activités</a></li>
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#" onclick="closeMenu();toast('Saisies à valider&nbsp;: hors scope');return false">Saisies à valider</a></li>
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#" onclick="closeMenu();toast('Respect des seuils&nbsp;: hors scope');return false">Respect des seuils</a></li>
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#" onclick="closeMenu();toast('Certificat&nbsp;: hors scope');return false">Certificat</a></li>
           </ul>
         </nav>
         <p class="fr-text--bold fr-mt-3w fr-mb-0">Ressources</p>
-        <nav class="fr-nav" role="navigation" aria-label="Ressources">
-          <ul class="fr-nav__list">
-            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Documentation&nbsp;: hors scope');return false">Documentation</a></li>
-            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Partenaires et logiciels&nbsp;: hors scope');return false">Partenaires et logiciels</a></li>
-            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Centre d\'aide&nbsp;: hors scope');return false">Centre d'aide</a></li>
+        <nav class="fr-sidemenu menu-espace" role="navigation" aria-label="Ressources">
+          <ul class="fr-sidemenu__list">
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#" onclick="closeMenu();toast('Documentation&nbsp;: hors scope');return false">Documentation</a></li>
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#" onclick="closeMenu();toast('Partenaires et logiciels&nbsp;: hors scope');return false">Partenaires et logiciels</a></li>
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#" onclick="closeMenu();toast('Centre d\'aide&nbsp;: hors scope');return false">Centre d'aide</a></li>
           </ul>
         </nav>
         <p class="fr-text--bold fr-mt-3w fr-mb-0">Mon compte</p>
-        <nav class="fr-nav" role="navigation" aria-label="Mon compte">
-          <ul class="fr-nav__list">
-            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();toast('Mes informations&nbsp;: hors scope');return false">Mes informations</a></li>
-            <li class="fr-nav__item"><a class="fr-nav__link" href="#" onclick="closeMenu();deconnecter();return false">Déconnexion</a></li>
+        <nav class="fr-sidemenu menu-espace" role="navigation" aria-label="Mon compte">
+          <ul class="fr-sidemenu__list">
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#" onclick="closeMenu();toast('Mes informations&nbsp;: hors scope');return false">Mes informations</a></li>
+            <li class="fr-sidemenu__item"><a class="fr-sidemenu__link" href="#" onclick="closeMenu();deconnecter();return false">Déconnexion</a></li>
           </ul>
         </nav>
       </div>

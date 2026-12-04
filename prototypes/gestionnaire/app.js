@@ -32,6 +32,12 @@ function go(name) {
   if (name === 'fin' && current === 'source') renderFin();
   current = name;
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+  /* Menu de l'espace connecté : l'élément de l'écran affiché est actif, comme dans le menu latéral */
+  document.querySelectorAll('[data-page]').forEach(a => {
+    const actif = a.dataset.page === name;
+    if (actif) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    a.parentElement.classList.toggle('fr-sidemenu__item--active', actif);
+  });
   window.scrollTo(0, 0);
   parent.postMessage({ type: 'screen', name, form: !['metier', 'compte', 'profil', 'fin', 'salaries'].includes(name) }, '*');
 }
