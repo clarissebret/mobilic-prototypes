@@ -18,7 +18,8 @@ Le ticket est une introduction au prototype, pas une copie de la spec. Il dit qu
    Si rien n'a changé dans les specs, le dire et demander quelle partie de quelle spec résumer.
 2. Lire en entier les sections touchées dans le `SPECS.md` actuel, pas seulement le diff : un ticket se comprend avec le parcours complet.
 3. Déterminer l'existant : ce que faisait le produit avant, d'après la version de `main` (`git show main:prototypes/<interface>/SPECS.md`). C'est ce qui permet d'écrire le problème et de décrire les changements.
-4. Si la branche couvre deux changements indépendants, proposer deux tickets.
+4. Repérer les cas particuliers qui dépendent des données (SIREN déjà connu, établissement déjà inscrit…) et la valeur de test qui les déclenche dans le prototype : « SIREN de test » du `README.md`, `prototypes/<interface>/remplissage.json`, données de démo dans le code de l'interface. Repérer aussi les cas particuliers listés dans `cas` du `prototype.json`.
+5. Si la branche couvre deux changements indépendants, proposer deux tickets.
 
 ## 2. Ce que la spec ne dit pas : demander
 
@@ -40,12 +41,13 @@ Le ticket est une introduction au prototype, pas une copie de la spec. Il dit qu
 <Une phrase qui résume, puis le parcours en étapes numérotées. Sous-puces pour les variantes d'une étape (« s'il a déjà un compte… », « s'il n'y a qu'un établissement… »).>
 
 ## 🎨 Design
-Prototype : [<libellé du parcours>](<lien direct vers le parcours>)<, puis un lien par variante utile.>
+Prototype : [<libellé du parcours>](<lien direct vers le parcours>)<, puis un lien par cas particulier utile.>
+<Pour chaque cas particulier qui dépend des données, une phrase qui dit comment le tester : « Pour voir un établissement déjà inscrit, saisir le SIREN 110014016. »>
 Spec détaillée : [<nom de la section>](<lien GitHub vers la section de SPECS.md>)<, un lien par section concernée.>
 
 ## 🤖 Dev
-- **<Cas particulier en gras>** : <règle métier, de gestion ou technique à ne pas rater>
-  - <sous-cas, un par puce>
+- **<Cas particulier en gras>** : <une ou deux phrases : la situation, ce qui s'affiche ou se bloque, et la valeur de test qui la déclenche.>
+  - <sous-cas, un par puce, en phrase complète>
 
 ## 💬 Questions ouvertes
 <Seulement s'il y en a.>
@@ -66,7 +68,10 @@ Spec détaillée : [<nom de la section>](<lien GitHub vers la section de SPECS.m
   - ce qui varie selon l'activité ou le type de contrôle ;
   - les données échangées avec un service tiers, et ce qui ne doit pas être développé (pages d'un tiers simulées dans le prototype) ;
   - les champs conditionnels, préremplis ou vidés.
-  Chaque puce commence par le sujet en gras. Un sous-cas par sous-puce, au format « situation → résultat » quand il y a plusieurs issues.
+  Chaque puce commence par le sujet en gras. Un sous-cas par sous-puce.
+- **Des phrases, pas du télégraphique** : chaque puce est une phrase complète, avec sujet et verbe, qui se lit d'une traite. Pas de flèches (`→`), pas d'enchaînements de mots-clés, pas de phrases coupées. Écrire « Si le SIRET est déjà connu, l'établissement affiche un bandeau d'information et le bouton Continuer est bloqué », pas « SIRET connu → bandeau + Continuer bloqué ».
+- **Cas particuliers : dire ce qui change à l'écran.** Pour chaque cas particulier, dire ce qui s'affiche alors et ne s'affiche pas d'habitude (un bandeau, un message, un tag), et ce qui est bloqué, masqué ou prérempli. Sans aller plus loin : pas les textes exacts, pas les couleurs, pas le détail des composants, que la spec donne.
+- **Données de test** : quand un cas particulier dépend des données (SIREN ou SIRET déjà connu en base, entreprise déjà inscrite…), donner la valeur de test qui le reproduit dans le prototype, dans 🎨 Design et dans la puce 🤖 Dev du cas. Ne jamais inventer une valeur : prendre celle du dépôt, sinon le signaler sous le ticket.
 - **Pas d'évidence** : n'écrire que les vraies règles et exceptions.
   - Pas de négation redondante : quand le périmètre est donné (« dans les tableaux des salariés temporaires et longue durée »), ne pas ajouter ce qui n'est pas concerné (« pas dans le tableau des invitations »).
   - Pas d'absence de règle : ne pas écrire qu'un élément est « toujours disponible », « quel que soit… », ou qu'il n'y a pas de condition. Sans règle écrite, le comportement par défaut va de soi.
@@ -78,7 +83,7 @@ Spec détaillée : [<nom de la section>](<lien GitHub vers la section de SPECS.m
 
 Toujours de vrais liens cliquables, jamais un chemin de fichier seul.
 
-- **Prototype** : un lien direct vers chaque parcours concerné. Adresse GitHub Pages (`gh api repos/{owner}/{repo}/pages -q .html_url`), puis `<interface>/#parcours=<commande>`, la commande étant celle du parcours dans `prototypes/<interface>/prototype.json`. Le texte du lien est le libellé du parcours dans ce même fichier. Exemple : `https://<compte>.github.io/mobilic-prototypes/gestionnaire/#parcours=flow-salaries`.
+- **Prototype** : un lien direct vers chaque parcours concerné. Adresse GitHub Pages (`gh api repos/{owner}/{repo}/pages -q .html_url`), puis `<interface>/#parcours=<commande>`, la commande étant celle du parcours, ou de son cas particulier (`cas`), dans `prototypes/<interface>/prototype.json`. Le texte du lien est le libellé du parcours dans ce même fichier, suivi de celui du cas s'il y en a un (« Inscription › Reprise à l'étape 2 (entreprise) »). Exemple : `https://<compte>.github.io/mobilic-prototypes/gestionnaire/#parcours=flow-salaries`.
 - **Spec** : un lien vers chaque section concernée de `SPECS.md` sur GitHub : `<adresse du dépôt>/blob/main/prototypes/<interface>/SPECS.md#<ancre>` (adresse du dépôt : `gh repo view --json url -q .url`). Ancre GitHub d'un titre : en minuscules, espaces remplacées par des tirets, ponctuation retirée sauf `-` et `_`, accents gardés (« 6. Onglet Salariés » → `#6-onglet-salariés`).
 - Les deux liens pointent vers `main`. Si la branche n'est pas encore fusionnée, le dire sous le ticket : les liens fonctionneront après la fusion.
 

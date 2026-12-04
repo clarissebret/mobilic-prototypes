@@ -235,6 +235,7 @@ Le gestionnaire a déjà un compte Mobilic avec une adresse e-mail et un mot de 
 **MIG-08** Le gestionnaire qui a créé son mot de passe Cerbère mais n'a pas fini son inscription (ETA-16, SRC-07) reprend à l'étape où il s'était arrêté, comme dans l'inscription.
 </details>
 
+<details>
 <summary><h2 id="parcours--salariés-de-lentreprise">Parcours : salariés de l'entreprise</h2></summary>
 
 Le gestionnaire suit les salariés rattachés à son entreprise et les invitations qu'il a envoyées, depuis l'onglet « Salariés » de la page « Entreprise » de son espace (connecté). Les autres onglets et les fenêtres ouvertes depuis cet onglet (inviter, modifier ou prolonger un rattachement, détacher, rattacher) ne font pas partie de ce parcours.

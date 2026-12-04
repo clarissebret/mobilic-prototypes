@@ -60,8 +60,11 @@ barre.addEventListener('focusin', e => { const i = controles().indexOf(e.target)
 /* ---------- Format d'écran : Mobile ou Desktop, hauteur de la vue, largeur réglable à la poignée ---------- */
 const FORMATS = { Mobile: 360, Desktop: 1440 };
 const LIMITES = { wMin: 280, wMax: 2560, hMin: 320 };
-let format = local.lire('format', null);
-if (!format || !(format.w > 0)) format = { w: FORMATS.Mobile };
+/* Chaque interface garde son propre format ; au premier passage, celui de son prototype.json (Mobile par défaut) */
+const iface = DATA.interfaces.find(i => i.id === DATA.interface);
+const cleFormat = 'format.' + DATA.interface;
+let format = local.lire(cleFormat, null);
+if (!format || !(format.w > 0)) format = { w: FORMATS[iface.format] || FORMATS.Mobile };
 format = { w: format.w };
 let echelle = 1, hauteur = 740, glisse = false;
 const nomFormat = w => Object.keys(FORMATS).find(k => FORMATS[k] === w) || 'Personnalisé';
@@ -131,7 +134,7 @@ function ajuster() {
 }
 function changerFormat(w, annonce) {
   format = { w: Math.round(clamp(LIMITES.wMin, w, LIMITES.wMax)) };
-  local.ecrire('format', format);
+  local.ecrire(cleFormat, format);
   ajuster();
   if (annonce) annoncer(libelleFormat());
 }
@@ -169,39 +172,67 @@ poignee.addEventListener('keydown', e => {
 });
 
 /* ---------- Parcours ---------- */
-const iface = DATA.interfaces.find(i => i.id === DATA.interface);
 let enCours = null; // l'app repart de l'accueil à chaque chargement
 let actif = -1;
+/* Parcours principaux et leurs cas particuliers (« cas » : variante, reprise à une étape).
+   Choisir un parcours principal le lance depuis le début, dans son cas principal. */
+const tousParcours = it => it.parcours.flatMap(p => [p, ...(p.cas || []).map(c => ({ ...c, parent: p }))]);
+const trouverParcours = c => tousParcours(iface).find(x => x.commande === c);
+const nomParcours = p => p.parent ? `${p.parent.libelle} › ${p.libelle}` : p.libelle;
+const deplies = new Set(); // parcours principaux dépliés, « interface:commande »
 function libelleParcours() {
-  const p = iface.parcours.find(x => x.commande === enCours);
-  $('parcours-bouton').textContent = `Parcours : ${iface.nom} · ${p ? p.libelle : 'Choisir un parcours'}`;
+  const p = trouverParcours(enCours);
+  $('parcours-bouton').textContent = `Parcours : ${iface.nom} · ${p ? nomParcours(p) : 'Choisir un parcours'}`;
 }
-function rendreListe() {
+function elementParcours(it, p, niveau, n, extra) {
+  const sel = it.id === DATA.interface && p.commande === enCours;
+  return `<div role="treeitem" id="po-${n}" aria-level="${niveau}" aria-selected="${sel}"${extra.attr} data-interface="${it.id}" data-commande="${esc(p.commande)}">`
+    + `<div class="outil-option${niveau > 1 ? ' outil-option--cas' : ''} fr-text--sm fr-mb-0">${extra.chevron}<span class="outil-option__libelle">${esc(p.libelle)}</span>`
+    + `<span class="fr-icon-check-line fr-icon--sm" aria-hidden="true"></span></div>`;
+}
+function rendreListe(garder) {
   const q = norm(recherche.value.trim());
   let html = '', n = 0;
   DATA.interfaces.forEach(it => {
-    const ps = it.parcours.filter(p => norm(p.libelle).includes(q));
-    if (!ps.length) return;
-    html += `<div role="group" aria-labelledby="pg-${it.id}"><p class="outil-liste__groupe outil-mention fr-text--xs fr-text--bold fr-mb-0" id="pg-${it.id}">${esc(it.nom)}</p>`;
-    ps.forEach(p => {
-      const sel = it.id === DATA.interface && p.commande === enCours;
-      html += `<div class="outil-option fr-text--sm fr-mb-0" role="option" id="po-${n}" data-interface="${it.id}" data-commande="${esc(p.commande)}" aria-selected="${sel}">`
-        + `<span>${esc(p.libelle)}</span><span class="fr-icon-check-line fr-icon--sm" aria-hidden="true"></span></div>`;
-      n++;
+    let bloc = '';
+    it.parcours.forEach(p => {
+      const cas = p.cas || [], okP = norm(p.libelle).includes(q);
+      const casOk = cas.filter(c => okP || norm(c.libelle).includes(q));
+      if (!okP && !casOk.length) return;
+      const cle = `${it.id}:${p.commande}`;
+      const ouvert = cas.length > 0 && (deplies.has(cle) || (q !== '' && cas.some(c => norm(c.libelle).includes(q))));
+      const chevron = cas.length ? `<span class="outil-deplier fr-icon-arrow-${ouvert ? 'down' : 'right'}-s-line fr-icon--sm" data-deplier="${esc(cle)}" aria-hidden="true"></span>` : '<span class="outil-deplier" aria-hidden="true"></span>';
+      bloc += elementParcours(it, p, 1, n++, { attr: cas.length ? ` aria-expanded="${ouvert}" data-cle="${esc(cle)}"` : '', chevron });
+      if (ouvert) {
+        bloc += '<div role="group">';
+        casOk.forEach(c => { bloc += elementParcours(it, c, 2, n++, { attr: '', chevron: '' }) + '</div>'; });
+        bloc += '</div>';
+      }
+      bloc += '</div>';
     });
-    html += '</div>';
+    if (bloc) html += `<div role="group" aria-labelledby="pg-${it.id}"><p class="outil-liste__groupe outil-mention fr-text--xs fr-text--bold fr-mb-0" id="pg-${it.id}">${esc(it.nom)}</p>${bloc}</div>`;
   });
   options.innerHTML = html;
   $('parcours-vide').hidden = n > 0;
   $('parcours-vide').textContent = n ? '' : 'Aucun parcours ne correspond à votre recherche';
-  surligner(n ? 0 : -1);
+  const items = elementsParcours();
+  const i = garder ? items.findIndex(o => o.dataset.interface === garder.interface && o.dataset.commande === garder.commande) : -1;
+  surligner(i >= 0 ? i : (n ? 0 : -1));
 }
+const elementsParcours = () => [...options.querySelectorAll('[role="treeitem"]')];
 function surligner(i) {
-  const os = [...options.querySelectorAll('[role="option"]')];
+  const os = elementsParcours();
   actif = os.length ? (i + os.length) % os.length : -1;
-  os.forEach((o, k) => o.classList.toggle('outil-option--active', k === actif));
-  if (actif >= 0) { recherche.setAttribute('aria-activedescendant', os[actif].id); os[actif].scrollIntoView({ block: 'nearest' }); }
+  os.forEach((o, k) => o.firstElementChild.classList.toggle('outil-option--active', k === actif));
+  if (actif >= 0) { recherche.setAttribute('aria-activedescendant', os[actif].id); os[actif].firstElementChild.scrollIntoView({ block: 'nearest' }); }
   else recherche.removeAttribute('aria-activedescendant');
+}
+/* Déplie ou replie les cas particuliers d'un parcours principal, en gardant l'élément surligné */
+function deplier(cle, ouvrir) {
+  const o = elementsParcours()[actif];
+  if (ouvrir === undefined) ouvrir = !deplies.has(cle);
+  if (ouvrir) deplies.add(cle); else deplies.delete(cle);
+  rendreListe(o && { interface: o.dataset.interface, commande: o.dataset.commande });
 }
 /* La liste grandit depuis le bouton (97 % → 100 %, fondu) en 150 ms et repart de la même façon en 120 ms */
 const listeOuverte = () => $('parcours-bouton').getAttribute('aria-expanded') === 'true';
@@ -217,7 +248,9 @@ function animerListe(ouvrir) {
 }
 function ouvrirListe() {
   ttParcours.cacher();
-  recherche.value = ''; rendreListe(); liste.hidden = false;
+  const p = trouverParcours(enCours);
+  if (p && p.parent) deplies.add(`${DATA.interface}:${p.parent.commande}`);
+  recherche.value = ''; rendreListe(enCours && { interface: DATA.interface, commande: enCours }); liste.hidden = false;
   placerPopover(liste, $('parcours-bouton'));
   $('parcours-bouton').setAttribute('aria-expanded', 'true');
   animerListe(true);
@@ -233,22 +266,35 @@ function fermerListe(rendreFocus) {
 function choisirParcours(ifaceId, commande) {
   fermerListe(true);
   if (ifaceId !== DATA.interface) { location.href = `../${ifaceId}/#parcours=${encodeURIComponent(commande)}`; return; }
-  const p = iface.parcours.find(x => x.commande === commande);
+  const p = trouverParcours(commande);
   const recommencer = commande === enCours;
   deselectionner();
   cmd(commande);
   enCours = commande; libelleParcours();
-  annoncer(`${recommencer ? 'Parcours recommencé' : 'Parcours'} : ${p.libelle}. Premier écran affiché.`);
+  /* Le parcours reste dans l'adresse : recharger la page le relance */
+  history.replaceState(null, '', `${location.pathname}${location.search}#parcours=${encodeURIComponent(commande)}`);
+  annoncer(`${recommencer ? 'Parcours recommencé' : 'Parcours'} : ${nomParcours(p)}. Premier écran affiché.`);
 }
 $('parcours-bouton').addEventListener('click', () => listeOuverte() ? fermerListe(true) : ouvrirListe());
 recherche.addEventListener('input', rendreListe);
 recherche.addEventListener('keydown', e => {
   if (e.key === 'ArrowDown') { e.preventDefault(); surligner(actif + 1); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); surligner(actif - 1); }
-  else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); const o = options.querySelectorAll('[role="option"]')[actif]; choisirParcours(o.dataset.interface, o.dataset.commande); }
+  else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); const o = elementsParcours()[actif]; choisirParcours(o.dataset.interface, o.dataset.commande); }
+  else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && actif >= 0 && recherche.selectionStart === recherche.value.length) {
+    /* Flèche droite : déplie les cas particuliers ; flèche gauche : les replie, ou remonte au parcours principal */
+    const o = elementsParcours()[actif], ouvert = o.getAttribute('aria-expanded');
+    if (e.key === 'ArrowRight' && ouvert === 'false') { e.preventDefault(); deplier(o.dataset.cle, true); }
+    else if (e.key === 'ArrowLeft' && ouvert === 'true') { e.preventDefault(); deplier(o.dataset.cle, false); }
+    else if (e.key === 'ArrowLeft' && o.getAttribute('aria-level') === '2') { e.preventDefault(); surligner(elementsParcours().indexOf(o.parentElement.closest('[role="treeitem"]'))); }
+  }
   else if (e.key === 'Tab') fermerListe(false);
 });
-options.addEventListener('click', e => { const o = e.target.closest('[role="option"]'); if (o) choisirParcours(o.dataset.interface, o.dataset.commande); });
+options.addEventListener('click', e => {
+  const d = e.target.closest('[data-deplier]');
+  if (d) { surligner(elementsParcours().indexOf(d.closest('[role="treeitem"]'))); deplier(d.dataset.deplier); recherche.focus(); return; }
+  const o = e.target.closest('[role="treeitem"]'); if (o) choisirParcours(o.dataset.interface, o.dataset.commande);
+});
 document.addEventListener('mousedown', e => { if (listeOuverte() && !liste.contains(e.target) && !$('parcours-bouton').contains(e.target)) fermerListe(false); });
 
 /* ---------- Remplissage des formulaires ---------- */
@@ -335,6 +381,7 @@ $('remplir').addEventListener('click', remplir);
 function recommencer() {
   fermerListe(false); deselectionner();
   enCours = null; libelleParcours();
+  history.replaceState(null, '', location.pathname + location.search);
   recharge = true;
   frame.srcdoc = frame.srcdoc;
   annoncer('Prototype recommencé');
@@ -638,12 +685,17 @@ function installer() {
     .observe(d.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   majRemplir();
   formApp = false; majRemplir();
-  /* Lien direct vers un parcours (#parcours=…) : seulement une fois l'application chargée dans le cadre,
-     pas sur la page vide qui la précède (la commande serait perdue et le lien effacé) */
+  /* Lien direct vers un parcours (#parcours=…), ou page rechargée pendant un parcours : lu une seule fois,
+     quand l'application est chargée dans le cadre (pas sur la page vide qui la précède, la commande serait perdue) */
   const h = location.hash.match(/^#parcours=(.+)$/);
-  if (h && d.querySelector('.screen')) { history.replaceState(null, '', location.pathname); const c = decodeURIComponent(h[1]); if (iface.parcours.some(p => p.commande === c)) setTimeout(() => choisirParcours(DATA.interface, c), 0); }
+  if (!lienLu && d.querySelector('.screen')) {
+    lienLu = true;
+    const c = h && decodeURIComponent(h[1]);
+    if (c && trouverParcours(c)) setTimeout(() => choisirParcours(DATA.interface, c), 0);
+    else if (h) history.replaceState(null, '', location.pathname + location.search);
+  }
 }
-let recharge = false;
+let recharge = false, lienLu = false;
 frame.addEventListener('load', () => { if (recharge) { recharge = false; fonduCadre(); } installer(); });
 if (doc() && doc().readyState === 'complete') installer();
 

@@ -67,7 +67,7 @@ for d in sorted(os.listdir(os.path.join(ROOT, 'prototypes'))):
     pj = os.path.join(ROOT, 'prototypes', d, 'prototype.json')
     if os.path.exists(pj):
         c = json.load(open(pj))
-        INTERFACES.append({'id': d, 'nom': c['nom'], 'parcours': c['parcours']})
+        INTERFACES.append({'id': d, 'nom': c['nom'], 'parcours': c['parcours'], 'format': c.get('format', 'Mobile')})
 REMPLISSAGE = json.load(open(B + 'remplissage.json')) if os.path.exists(B + 'remplissage.json') else {}
 OUTIL_DATA = json.dumps({'interface': PROTO, 'interfaces': INTERFACES, 'remplissage': REMPLISSAGE}, ensure_ascii=False).replace('</', '<\\/')
 OUTIL_CSS = open(os.path.join(ROOT, 'outil/outil.css')).read()

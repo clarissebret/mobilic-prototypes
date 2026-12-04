@@ -33,7 +33,8 @@
 
 - Un dossier par interface dans `prototypes/` (`controleur`, plus tard `gestionnaire`, `salarie`). Plusieurs flux par interface, un seul `SPECS.md` par interface.
 - Le cadre des prototypes (téléphone ou cadre desktop au centre, aperçu PDF) est commun : `shared/shell-mobile.html`. L'outil de prototypage qui l'entoure (barre de contrôle : parcours, format, remplissage, recommencer, inspecteur ; inspecteur à droite) est dans `outil/`, documenté dans `composants/outil-prototypage.md`. Ne pas les dupliquer dans un prototype, et ne pas modifier un prototype pour les besoins de l'outil.
-- Chaque prototype a un `prototype.json` : titre, nom court (affiché dans le sélecteur de parcours), description, parcours listés dans la barre. Un nouveau parcours s'ajoute là, et dans la table du `README.md`.
+- Chaque prototype a un `prototype.json` : titre, nom court (affiché dans le sélecteur de parcours), description, format d'ouverture (`"format": "Desktop"` pour une interface web, Mobile sinon), parcours listés dans la barre. Un nouveau parcours s'ajoute là, et dans la table du `README.md`.
+- Nommer les parcours sur trois niveaux : l'interface, le parcours principal (ce que l'utilisateur cherche à faire : « Inscription », « Salariés de l'entreprise »), puis ses cas particuliers dans `cas` (une variante des données, une reprise à une étape : « Reprise à l'étape 2 (entreprise) »). Le libellé d'un cas ne répète pas celui de son parcours. La commande d'un cas commence par celle de son parcours : `flow-inscription` puis `flow-inscription-reprise-entreprise`.
 - Les valeurs fictives de « Remplir le formulaire » se déclarent par identifiant de champ dans `prototypes/<interface>/remplissage.json` ; sans valeur déclarée, l'outil en choisit une selon le type du champ.
 - Une nouvelle interface s'ajoute dans `scripts/build-index.mjs` et dans le script `build` de `package.json`.
 
