@@ -9,7 +9,7 @@
       "commande": "flow-inscription",
       "cas": [
         {
-          "libelle": "Entreprise avec un établissement déjà inscrit (SIREN 110014016)",
+          "libelle": "Établissement déjà inscrit (SIREN 110014016)",
           "commande": "flow-inscription-etab-inscrit"
         },
         {

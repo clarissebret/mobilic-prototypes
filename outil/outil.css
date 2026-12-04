@@ -44,27 +44,30 @@
 .outil-raccourci { color: var(--text-disabled-grey); }
 
 /* Liste des parcours (au-dessus de la barre) */
-.outil-liste { transform-origin: bottom center; position: fixed; z-index: 1000; width: 24rem; max-width: calc(100vw - 32px); max-height: 60vh; overflow-y: auto; padding: 8px;
+.outil-liste { transform-origin: bottom center; position: fixed; z-index: 1000; width: 28rem; max-width: calc(100vw - 32px); max-height: 60vh; overflow-y: auto; padding: 8px;
   border-radius: .25rem; background-color: var(--background-overlap-grey); box-shadow: var(--overlap-shadow); }
 .outil-liste[hidden] { display: none; }
 .outil-liste__groupe { padding: 8px 8px 4px; }
-/* Arbre : parcours principal (chevron pour déplier ses cas particuliers), cas particuliers en retrait */
-.outil-option { display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 4px; border-radius: .25rem; cursor: pointer; }
+/* Arbre, en taille SM. La ligne d'un parcours le lance depuis le début ; le bouton « N cas », à droite, déplie ses cas limites,
+   en retrait sous un filet. Chaque libellé tient sur une ligne (points de suspension et info-bulle au-delà). */
+.outil-option { display: flex; align-items: center; gap: 4px; min-height: 2rem; padding: 4px 4px 4px 8px; border-radius: .25rem; cursor: pointer; }
 .outil-option:hover, .outil-option--active { background-color: var(--background-overlap-grey-hover); }
-.outil-option--cas { padding-left: 44px; }
-.outil-option__libelle { flex: 1; }
-.outil-deplier { flex: none; width: 1rem; color: var(--text-mention-grey); }
-/* Dépliage des cas particuliers : la hauteur (grille 0fr → 1fr) et le fondu suivent le clic ; le chevron pivote */
-.outil-deplier { transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }
-[aria-expanded="true"] > .outil-option .outil-deplier { transform: rotate(90deg); }
+.outil-option__libelle { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.outil-deplier { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px 2px 8px; border-radius: .25rem;
+  color: var(--text-action-high-blue-france); font-weight: 400; }
+.outil-deplier:hover, [aria-expanded="true"] > .outil-option .outil-deplier { background-color: var(--background-action-low-blue-france); }
+[aria-expanded="true"] > .outil-option .outil-deplier:hover { background-color: var(--background-action-low-blue-france-hover); }
+/* Dépliage des cas limites : la hauteur (grille 0fr → 1fr) et le fondu suivent le clic ; le chevron se retourne */
+.outil-deplier__icone { transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }
+[aria-expanded="true"] > .outil-option .outil-deplier__icone { transform: rotate(180deg); }
 .outil-cas { display: grid; grid-template-rows: 1fr; opacity: 1;
   transition: grid-template-rows 200ms cubic-bezier(.23, 1, .32, 1), opacity 200ms cubic-bezier(.23, 1, .32, 1); }
 .outil-cas[inert] { grid-template-rows: 0fr; opacity: 0; }
-.outil-cas__contenu { min-height: 0; overflow: hidden; }
-.outil-cas--instant, :has(> .outil-cas--instant) > .outil-option .outil-deplier { transition: none; }
+.outil-cas__contenu { min-height: 0; overflow: hidden; margin-left: 12px; padding-left: 4px; border-left: 1px solid var(--border-default-grey); }
+.outil-cas--instant, :has(> .outil-cas--instant) > .outil-option .outil-deplier__icone { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .outil-cas { transition: opacity 200ms ease; }
-  .outil-deplier { transition: none; }
+  .outil-deplier__icone { transition: none; }
 }
 [aria-selected="true"] > .outil-option { color: var(--text-action-high-blue-france); font-weight: 500; }
 [aria-selected="false"] > .outil-option .fr-icon-check-line { visibility: hidden; }

@@ -187,8 +187,8 @@ function libelleParcours() {
 function elementParcours(it, p, niveau, n, extra) {
   const sel = it.id === DATA.interface && p.commande === enCours;
   return `<div role="treeitem" id="po-${n}" aria-level="${niveau}" aria-selected="${sel}"${extra.attr} data-interface="${it.id}" data-commande="${esc(p.commande)}">`
-    + `<div class="outil-option${niveau > 1 ? ' outil-option--cas' : ''} fr-text--sm fr-mb-0">${extra.chevron}<span class="outil-option__libelle">${esc(p.libelle)}</span>`
-    + `<span class="fr-icon-check-line fr-icon--sm" aria-hidden="true"></span></div>`;
+    + `<div class="outil-option${niveau > 1 ? ' outil-option--cas' : ''} fr-text--sm fr-mb-0"><span class="outil-option__libelle" title="${niveau > 1 ? esc(p.libelle) : `Lancer « ${esc(p.libelle)} » depuis le début`}">${esc(p.libelle)}</span>`
+    + `<span class="fr-icon-check-line fr-icon--sm" aria-hidden="true"></span>${extra.chevron}</div>`;
 }
 function rendreListe(garder) {
   const q = norm(recherche.value.trim());
@@ -201,7 +201,8 @@ function rendreListe(garder) {
       if (!okP && !casOk.length) return;
       const cle = `${it.id}:${p.commande}`;
       const ouvert = cas.length > 0 && (deplies.has(cle) || (q !== '' && cas.some(c => norm(c.libelle).includes(q))));
-      const chevron = cas.length ? `<span class="outil-deplier fr-icon-arrow-right-s-line fr-icon--sm" data-deplier="${esc(cle)}" aria-hidden="true"></span>` : '<span class="outil-deplier" aria-hidden="true"></span>';
+      /* La ligne lance le parcours depuis le début ; le bouton « N cas », à droite, déplie ses cas limites */
+      const chevron = cas.length ? `<span class="outil-deplier fr-text--xs fr-mb-0" data-deplier="${esc(cle)}" title="Afficher les cas limites" aria-hidden="true">${cas.length} cas<span class="outil-deplier__icone fr-icon-arrow-down-s-line fr-icon--sm"></span></span>` : '';
       bloc += elementParcours(it, p, 1, n++, { attr: cas.length ? ` aria-expanded="${ouvert}" data-cle="${esc(cle)}"` : '', chevron });
       /* Les cas sont toujours dans la liste, repliés (inert) ou dépliés, pour que le dépliage s'anime sur place */
       if (cas.length) {
