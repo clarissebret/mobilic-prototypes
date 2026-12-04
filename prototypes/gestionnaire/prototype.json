@@ -12,20 +12,16 @@
           "commande": "flow-inscription"
         },
         {
-          "libelle": "Établissement déjà inscrit (SIREN 110014016)",
+          "libelle": "Établissement déjà inscrit",
           "commande": "flow-inscription-etab-inscrit"
         },
         {
-          "libelle": "Entreprise déjà inscrite (SIREN 220000002)",
+          "libelle": "Entreprise déjà inscrite",
           "commande": "flow-inscription-entreprise-inscrite"
         },
         {
           "libelle": "Compte Cerbère existant, entreprise pas encore inscrite",
           "commande": "flow-inscription-reprise-entreprise"
-        },
-        {
-          "libelle": "Entreprise inscrite, inscription pas terminée",
-          "commande": "flow-inscription-reprise-finalisation"
         },
         {
           "libelle": "Aucun webinaire programmé",
