@@ -24,7 +24,13 @@
     },
     {
       "libelle": "Migration : compte Mobilic vers Cerbère",
-      "commande": "flow-migration"
+      "commande": "flow-migration",
+      "cas": [
+        {
+          "libelle": "Compte déjà migré : connexion avec l'ancien mot de passe",
+          "commande": "flow-migration-deja-migre"
+        }
+      ]
     },
     {
       "libelle": "Salariés de l'entreprise",

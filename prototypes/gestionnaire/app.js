@@ -132,7 +132,7 @@ function deconnecter() {
 }
 function cxSubmit() {
   /* Mobilic ne sait qu'un compte est migré qu'à la tentative : seule une adresse migrée déclenche l'alerte */
-  if (state.migre && v('cx-email') === state.email) { $('cx-migre').hidden = false; return; }
+  if (estMigre(v('cx-email'))) { $('cx-migre').hidden = false; return; }
   state.email = v('cx-email');
   state.migration = true;
   $('m-email').value = state.email;
@@ -153,7 +153,20 @@ function mValidate() {
   $('m-submit').disabled = !(regles && mdp === mdp2);
 }
 /* Le mot de passe Cerbère relie le compte existant : les autres informations sont transmises par Cerbère */
-function mMigrer() { state.migre = true; $('migre-email').textContent = state.email || ''; go('migre'); }
+/* Comptes migrés : gardés pendant la session du navigateur, pour survivre à un rechargement ou à un changement de parcours.
+   Mobilic ne sait qu'un compte est migré qu'à la tentative de connexion (MIG-06) : on compare l'adresse saisie, sans tenir compte de la casse. */
+const CLE_MIGRES = 'mobilic-gestionnaire-comptes-migres';
+let migresMemoire = [];
+const normEmail = e => String(e || '').trim().toLowerCase();
+function comptesMigres() { try { return JSON.parse(sessionStorage.getItem(CLE_MIGRES) || '[]'); } catch (e) { return migresMemoire; } }
+function marquerMigre(email) {
+  const liste = comptesMigres(), e = normEmail(email);
+  if (!e || liste.includes(e)) return;
+  liste.push(e); migresMemoire = liste;
+  try { sessionStorage.setItem(CLE_MIGRES, JSON.stringify(liste)); } catch (err) { /* stockage indisponible : mémoire de la page */ }
+}
+const estMigre = email => comptesMigres().includes(normEmail(email));
+function mMigrer() { state.migre = true; marquerMigre(state.email); $('migre-email').textContent = state.email || ''; go('migre'); }
 
 /* ---------- 2c. Cerbère : connexion à un compte existant ---------- */
 function clValidate() { $('cl-submit').disabled = !(v('cl-email') && $('cl-mdp').value); }
@@ -282,5 +295,7 @@ window.addEventListener('message', e => {
   if (m.name === 'flow-inscription-sans-webinaire') { resetAll(); state.sansWebinaire = true; }
   /* Migration : compte Mobilic existant, connecté avec e-mail et mot de passe, à migrer vers Cerbère */
   if (m.name === 'flow-migration') { resetAll(); demoCompte(); state.migration = true; $('m-email').value = state.email; go('migration'); }
+  /* Compte déjà migré : retour sur « Se connecter », la tentative avec l'ancien mot de passe affiche l'alerte (MIG-06) */
+  if (m.name === 'flow-migration-deja-migre') { resetAll(); demoCompte(); marquerMigre(state.email); deconnecter(); }
   if (m.name === 'back') back();
 });
