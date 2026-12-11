@@ -107,7 +107,7 @@ Dessous : « Mission [nom] démarrée depuis [durée] ».
 
 **MIS-03** Les trois boutons d'activité restent sous le bandeau. Celui de l'activité en cours est plus grand, de sa couleur ; un accompagnement est rattaché au bouton « Conduite ». Choisir une autre activité termine l'activité en cours et démarre la nouvelle à la même heure ; « Conduite » passe par « Démarrer la conduite » (ACT-03).
 
-**MIS-15** Une mission en délégation SAMU (DEB-06) affiche, sous l'en-tête de l'écran de la mission, le bandeau d'information « Mission en délégation SAMU », avec à droite le lien « Annuler » du bandeau. Celui-ci ouvre la fenêtre « Annuler la délégation SAMU » : « La mission ne sera plus une délégation SAMU : ses pauses seront décomptées normalement. », avec « Annuler la délégation » et « Garder la délégation ». Une fois l'annulation confirmée, le bandeau disparaît et le message « Délégation SAMU annulée » le confirme.
+**MIS-15** Une mission en délégation SAMU (DEB-06) affiche, sous l'en-tête de l'écran de la mission, le bandeau d'information « Mission en délégation SAMU », avec à droite le lien « Annuler » du bandeau. Celui-ci ouvre la fenêtre « Annuler la délégation SAMU » : « La mission ne sera plus une délégation SAMU : ses pauses seront décomptées comme pour toute mission. », avec « Annuler la délégation » et « Garder la délégation ». Une fois l'annulation confirmée, le bandeau disparaît et le message « Délégation SAMU annulée » le confirme.
 
 **MIS-04** Le bouton « Terminer la mission » ouvre la fin de mission (6).
 
