@@ -98,6 +98,8 @@ html, body { background-color: var(--background-default-grey); }
 .carte-activite__rond [class*="fr-icon-"]::before { --icon-size: 1.75rem; }
 .carte-activite__texte { flex: 1; min-width: 0; }
 .carte-activite__duree { color: var(--text-action-high-blue-france); }
+/* Durée et « En cours » en semi-gras : Marianne Medium (500), Marianne n'ayant pas de SemiBold */
+.carte-activite__duree--texte { font-weight: 500; }
 
 /* Observation */
 .observation { padding: .75rem 1rem; background-color: var(--background-alt-grey); }
