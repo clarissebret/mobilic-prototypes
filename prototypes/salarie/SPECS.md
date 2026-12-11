@@ -34,7 +34,7 @@ Le salarié nomme la mission et indique où il prend son service.
 | Véhicule utilisé | Non | « Nom ou immatriculation du véhicule » |
 | Relevé kilométrique (en km) | Non | — |
 
-**DEB-06** Dans une entreprise de transport sanitaire, un ambulancier peut travailler en délégation SAMU, souvent pour un après-midi. Mobilic doit le savoir, parce que les pauses y sont décomptées différemment. Une délégation SAMU est une mission à part entière : un ambulancier en délégation l'après-midi termine sa mission du matin et en commence une nouvelle. Le type de mission est une propriété de la mission, pas une activité : pendant la délégation, il conduit, accompagne, fait d'autres tâches et prend des pauses comme d'habitude.
+**DEB-06** Dans une entreprise de transport sanitaire, un ambulancier peut travailler en délégation SAMU, souvent pour un après-midi. Mobilic doit le savoir, parce que le temps de travail y est calculé différemment : d'après l'accord-cadre du 4 mai 2000 et le décret n° 2009-32, l'amplitude de la journée compterait pour 75 % en service de permanence, contre 90 % en dehors (règle à confirmer avec l'équipe produit). Une délégation SAMU est une mission à part entière : un ambulancier en délégation l'après-midi termine sa mission du matin et en commence une nouvelle. Le type de mission est une propriété de la mission, pas une activité : pendant la délégation, il conduit, accompagne, fait d'autres tâches et prend des pauses comme d'habitude.
 
 Selon l'activité :
 
@@ -107,7 +107,7 @@ Dessous : « Mission [nom] démarrée depuis [durée] ».
 
 **MIS-03** Les trois boutons d'activité restent sous le bandeau. Celui de l'activité en cours est plus grand, de sa couleur ; un accompagnement est rattaché au bouton « Conduite ». Choisir une autre activité termine l'activité en cours et démarre la nouvelle à la même heure ; « Conduite » passe par « Démarrer la conduite » (ACT-03).
 
-**MIS-15** Une mission en délégation SAMU (DEB-06) affiche, sous l'en-tête de l'écran de la mission, le bandeau d'information « Mission en délégation SAMU », avec à droite le lien « Annuler » du bandeau. Celui-ci ouvre la fenêtre « Annuler la délégation SAMU » : « La mission deviendra une mission classique : ses pauses seront décomptées comme pour toute mission. », avec « Annuler la délégation » et « Garder la délégation ». Une fois l'annulation confirmée, le bandeau disparaît et le message « Délégation SAMU annulée » le confirme.
+**MIS-15** Une mission en délégation SAMU (DEB-06) affiche, sous l'en-tête de l'écran de la mission, le bandeau d'information « Mission en délégation SAMU », avec à droite le lien « Annuler » du bandeau. Celui-ci ouvre la fenêtre « Annuler la délégation SAMU » : « Le temps de travail de cette mission ne sera plus calculé comme une délégation SAMU. », avec « Annuler la délégation » et « Garder la délégation ». Une fois l'annulation confirmée, le bandeau disparaît et le message « Délégation SAMU annulée » le confirme.
 
 **MIS-04** Le bouton « Terminer la mission » ouvre la fin de mission (6).
 
