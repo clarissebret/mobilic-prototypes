@@ -121,6 +121,19 @@ function ouvrirInscriptionEntreprise() {
 /* ---------- Connexion (Mobilic) : via Cerbère ou avec un compte Mobilic ---------- */
 /* Choix du profil (entreprise ou salarié, contrôleur), puis page de connexion */
 function ouvrirConnexion() { if (!['profil', 'connexion'].includes(current)) state.avantConnexion = current; go('profil'); }
+/* Page « Se connecter » : les salariés se connectent sur mobile, les gestionnaires plutôt sur ordinateur.
+   Sous 48em (point de rupture md du DSFR), le bloc salarié passe en premier et « Continuer avec Cerbère » devient secondaire.
+   Les blocs sont déplacés dans la page (pas réordonnés en CSS) pour que lecture et tabulation suivent l'ordre affiché. */
+const ECRAN_MOBILE = matchMedia('(max-width: 47.98em)');
+function ordonnerConnexion() {
+  const mobile = ECRAN_MOBILE.matches, ou = $('cx-ou');
+  ou.before(mobile ? $('cx-bloc-salarie') : $('cx-bloc-gestionnaire'));
+  ou.after(mobile ? $('cx-bloc-gestionnaire') : $('cx-bloc-salarie'));
+  $('cx-cerbere').classList.toggle('fr-btn--secondary', mobile);
+  $('cx-sens').textContent = mobile ? 'ci-dessus' : 'ci-dessous';
+}
+ECRAN_MOBILE.addEventListener('change', ordonnerConnexion);
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ordonnerConnexion); else ordonnerConnexion();
 function cxValidate() { $('cx-submit').disabled = !(v('cx-email') && $('cx-mdp').value); }
 /* Connexion avec un compte Mobilic : le compte n'est pas encore migré vers Cerbère, Mobilic propose la migration */
 /* Déconnexion : retour à la page « Se connecter ». Le compte migré reste connu, donc la tentative avec l'ancien mot de passe déclenche l'alerte (MIG-06). */

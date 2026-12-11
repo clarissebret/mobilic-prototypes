@@ -78,14 +78,18 @@
     <div class="page-col page-col--etroite">
       <h1 class="fr-h3 fr-mt-3w fr-mb-5w center">Se connecter</h1>
       <div class="encadre">
+        <!-- Ordre selon la largeur d'écran (ordonnerConnexion) : gestionnaire d'abord sur ordinateur, salarié d'abord sur mobile -->
+        <div id="cx-bloc-gestionnaire">
         <h2 class="fr-h6 fr-mb-1w">Vous êtes gestionnaire</h2>
         <p class="fr-mb-3w">Cerbère est le service de connexion sécurisée du ministère de la Transition écologique.</p>
         <div class="cerbere-cta">
-          <button type="button" class="fr-btn fr-btn--lg" onclick="ouvrirCerbereLogin('connexion')">Continuer avec Cerbère</button>
+          <button type="button" class="fr-btn fr-btn--lg" id="cx-cerbere" onclick="ouvrirCerbereLogin('connexion')">Continuer avec Cerbère</button>
           <a class="fr-link fr-link--sm" href="https://identite.din.developpement-durable.gouv.fr/aide/" target="_blank" rel="noopener" title="Qu'est-ce que Cerbère&nbsp;? - nouvelle fenêtre">Qu'est-ce que Cerbère&nbsp;?</a>
         </div>
-        <p class="fr-text--sm fr-mt-3w fr-mb-0">Vous n'avez pas encore de mot de passe Cerbère&nbsp;? Connectez-vous avec votre adresse e-mail et votre mot de passe Mobilic, dans le formulaire ci-dessous.</p>
-        <p class="fr-hr-or fr-my-4w">ou</p>
+        <p class="fr-text--sm fr-mt-3w fr-mb-3w">Vous n'avez pas encore de mot de passe Cerbère&nbsp;? Connectez-vous avec votre adresse e-mail et votre mot de passe Mobilic, dans le formulaire <span id="cx-sens">ci-dessous</span>.</p>
+        </div>
+        <p class="fr-hr-or fr-my-4w" id="cx-ou">ou</p>
+        <div id="cx-bloc-salarie">
         <h2 class="fr-h6 fr-mb-1w">Vous êtes salarié</h2>
         <p class="fr-mb-3w">Connectez-vous avec votre adresse e-mail et votre mot de passe Mobilic.</p>
         <div class="fr-alert fr-alert--info fr-mb-3w" id="cx-salarie" hidden><p>Les salariés ne peuvent pas se connecter avec Cerbère. Utilisez le formulaire ci-dessous.</p></div>
@@ -98,6 +102,7 @@
             <li><button type="button" class="fr-btn fr-btn--lg" id="cx-submit" disabled onclick="cxSubmit()">Se connecter</button></li>
           </ul>
         </form>
+        </div>
         <hr class="fr-hr fr-mt-1w fr-pb-3w">
         <p class="fr-mb-0 center"><a class="fr-link" href="#" onclick="resetAll();return false">Je n'ai pas de compte</a></p>
       </div>
