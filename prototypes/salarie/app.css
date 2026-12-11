@@ -41,6 +41,8 @@ html, body { background-color: var(--background-default-grey); }
 
 /* Bandeau d'information (fr-notice) dans le contenu : sans marge de conteneur */
 .encart .fr-container { padding: 0; }
+/* Bandeau de délégation SAMU : le lien « Annuler » du bandeau DSFR passe à droite du titre */
+.bandeau-samu .fr-notice__body > p { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .encart { padding-left: 1rem; padding-right: 1rem; }
 
 /* ---------- Bandeau d'activité (composant « Sélecteur d'activité ») ---------- */

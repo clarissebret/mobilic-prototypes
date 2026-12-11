@@ -271,7 +271,7 @@ function eValider() {
 }
 
 /* Délégation SAMU annulée, pendant la mission ou à la validation, après confirmation : la mission redevient une mission classique */
-function annulerSamu() { mission().samu = false; closeModal('modal-samu'); rafraichir(); toast('Délégation SAMU annulée'); }
+function annulerSamu() { mission().samu = false; closeModal('modal-samu'); rafraichir(); toast('Mission passée en mission classique'); }
 
 /* Véhicule */
 function ouvrirVehicule() { $('mv-vehicule').value = mission().vehicule; $('mv-submit').disabled = !v('mv-vehicule'); openModal('modal-vehicule'); }
