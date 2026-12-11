@@ -71,9 +71,9 @@ Le salarié démarre la mission en choisissant ce qu'il fait.
 **ACT-03** « Conduite », ici comme pendant la mission, ouvre d'abord la fenêtre « Démarrer la conduite », sauf si le salarié saisit pour lui seul et que le véhicule de la mission est connu : il est alors forcément le conducteur, et la « Conduite » démarre directement. La fenêtre contient :
 - « Quel véhicule utilisez-vous ? », prérempli avec le véhicule de la mission ;
 - « Relevé kilométrique (en km) », qui n'apparaît qu'une fois un véhicule saisi ;
-- « Qui est le conducteur ? » : le salarié lui-même, ses coéquipiers, puis « Une autre personne ».
+- « Qui est le conducteur ? » : le salarié lui-même, ses coéquipiers, puis « Une autre personne ». La question n'est posée que si le salarié saisit pour son équipe : seul, il est forcément le conducteur.
 
-« Continuer » est actif quand un conducteur est choisi. Si le salarié conduit, l'activité est une « Conduite » ; sinon, c'est un « Accompagnement ». Le véhicule saisi devient celui de la mission, et le relevé kilométrique devient celui de la prise de service s'il n'y en avait pas.
+« Continuer » est actif quand un conducteur est choisi, ou d'emblée si le salarié est seul. Si le salarié conduit, l'activité est une « Conduite » ; sinon, c'est un « Accompagnement ». Le véhicule saisi devient celui de la mission, et le relevé kilométrique devient celui de la prise de service s'il n'y en avait pas.
 
 **ACT-04** Le bouton Retour ramène au choix des coéquipiers, ou à la question de l'équipe si le salarié saisit pour lui seul.
 

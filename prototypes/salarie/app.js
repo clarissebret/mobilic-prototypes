@@ -179,16 +179,19 @@ function ouvrirConduite() {
   const m = mission();
   $('mc-vehicule').value = m ? m.vehicule : v('d-vehicule'); $('mc-km').value = '';
   const equipe = m ? m.coequipiers.map(c => c.nom) : (state.equipe ? state.coequipiers : []);
+  /* Salarié seul : il est forcément le conducteur, la question n'est pas posée */
+  state.conduiteSeul = m ? !m.equipe : !state.equipe;
+  $('mc-conducteurs').hidden = state.conduiteSeul;
   $('mc-conducteurs').innerHTML = $('mc-conducteurs').querySelector('legend').outerHTML
     + [MOI, ...equipe, 'Une autre personne'].map((n, i) => `<div class="fr-fieldset__element"><div class="fr-radio-group"><input type="radio" id="mc-c${i}" name="conducteur" value="${i === 0 ? 'moi' : 'autre'}"><label class="fr-label" for="mc-c${i}">${esc(n)}</label></div></div>`).join('');
   mcValidate(); openModal('modal-conduite');
 }
 function mcValidate() {
   $('mc-km-group').hidden = !v('mc-vehicule');
-  $('mc-submit').disabled = !document.querySelector('input[name="conducteur"]:checked');
+  $('mc-submit').disabled = !state.conduiteSeul && !document.querySelector('input[name="conducteur"]:checked');
 }
 function mcSubmit() {
-  const moi = document.querySelector('input[name="conducteur"]:checked').value === 'moi';
+  const moi = state.conduiteSeul || document.querySelector('input[name="conducteur"]:checked').value === 'moi';
   closeModal('modal-conduite');
   if (!mission()) { $('d-vehicule').value = v('mc-vehicule'); if (!v('d-km')) $('d-km').value = v('mc-km'); }
   demarrer(moi ? 'conduite' : 'accompagnement');
