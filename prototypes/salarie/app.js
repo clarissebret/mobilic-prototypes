@@ -249,7 +249,7 @@ function carteActivite(a, i) {
   const temps = a.fin ? `<span class="carte-activite__duree carte-activite__duree--texte">${duree(a.fin - a.debut)}</span> ${heure(a.debut)} - ${heure(a.fin)}`
     : `<span class="carte-activite__duree carte-activite__duree--texte">En cours</span> depuis ${heure(a.debut)}`;
   return `<li class="carte-activite"><span class="carte-activite__rond bouton-activite--${a.type}"><span class="fr-icon-${t.icone}" aria-hidden="true"></span></span>
-    <div class="carte-activite__texte"><p class="fr-mb-0">${t.libelle}</p><p class="fr-text--sm fr-mb-0"><span class="fr-icon-time-line fr-icon--xs carte-activite__duree" aria-hidden="true"></span> ${temps}</p></div>
+    <div class="carte-activite__texte"><p class="fr-mb-0 carte-activite__titre">${t.libelle}</p><p class="fr-text--sm fr-mb-0"><span class="fr-icon-time-line fr-icon--xs carte-activite__duree" aria-hidden="true"></span> ${temps}</p></div>
     <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm" title="Modifier l'activité ${t.libelle}" onclick="ouvrirActivite(${i})">Modifier</button></li>`;
 }
 function rafraichir() { if (current === 'recap') renderRecap(); else renderMission(); }
