@@ -25,6 +25,8 @@ const TYPES = {
 const BOUTONS = ['conduite', 'autre', 'pause'];
 
 let state = {};
+/* Secteur de l'entreprise du salarié : en transport sanitaire (TRS), la mission peut être une délégation SAMU */
+let secteurTRS = false;
 const mission = () => state.mission;
 const enCours = () => mission() && mission().activites.find(a => !a.fin);
 const prenom = nom => nom.split(' ')[0];
@@ -104,13 +106,15 @@ document.addEventListener('input', e => { if (e.target.matches('.adresse .fr-inp
 function commencerMission() {
   state = {};
   ['d-nom', 'd-lieu', 'd-vehicule', 'd-km'].forEach(id => $(id).value = '');
-  document.querySelectorAll('input[name="pour-qui"]').forEach(r => r.checked = false);
+  document.querySelectorAll('input[name="pour-qui"], input[name="d-type-mission"]').forEach(r => r.checked = false);
+  $('d-type').hidden = !secteurTRS;
   dValidate(); qChange(); go('debut');
 }
 function dValidate() {
   /* Le relevé kilométrique n'est demandé qu'avec un véhicule */
   $('d-km-group').hidden = !v('d-vehicule');
-  $('d-submit').disabled = !(v('d-nom') && v('d-lieu'));
+  const typeOk = !secteurTRS || document.querySelector('input[name="d-type-mission"]:checked');
+  $('d-submit').disabled = !(v('d-nom') && v('d-lieu') && typeOk);
 }
 function dSubmit() { go('equipe'); }
 
@@ -167,7 +171,8 @@ function demarrer(type) {
     $('m-activites').innerHTML = '';
     state.mission = { nom: v('d-nom'), lieu: v('d-lieu'), vehicule: v('d-vehicule'), kmDebut: v('d-km'), debut: maintenant,
       equipe: !!state.equipe, coequipiers: (state.equipe ? state.coequipiers : []).map(nom => ({ nom, ajoute: maintenant })),
-      activites: [], frais: [], observations: [], lieuFin: '', kmFin: '' };
+      activites: [], frais: [], observations: [], lieuFin: '', kmFin: '',
+      trs: secteurTRS, samu: secteurTRS && (document.querySelector('input[name="d-type-mission"]:checked') || {}).value === 'samu' };
   }
   const enc = enCours(); if (enc) enc.fin = maintenant;
   mission().activites.push({ type, debut: maintenant, fin: null });
@@ -205,6 +210,7 @@ function mcSubmit() {
 function renderMission() {
   const m = mission(), enc = enCours(); if (!m || !enc) return;
   $('m-bandeau').className = 'bandeau-activite bandeau-activite--' + enc.type;
+  $('m-samu').hidden = !m.samu;
   majActivites(enc.type);
   $('m-details').innerHTML = details('mission');
   tic();
@@ -235,6 +241,7 @@ function details(mode) {
       <ul class="info-lignes fr-mt-2w">${m.coequipiers.map(c => ligne('user-line', `${esc(prenom(c.nom))} <span class="fr-text--xs mention">ajouté(e) à ${heure(c.ajoute)}</span>`)).join('')}</ul></section>`;
   }
   if (recap && m.frais.length) h += `<section class="section">${entete('Frais', btnSm('Modifier', 'reprendreMission();ouvrirFin()', 'Modifier les frais'))}<ul class="fr-tags-group fr-mt-2w">${m.frais.map(f => `<li><p class="fr-tag fr-tag--sm">${esc(f)}</p></li>`).join('')}</ul></section>`;
+  if (m.trs) h += `<section class="section">${entete('Type de mission', btnSm('Modifier', 'ouvrirType()', 'Modifier le type de mission'))}<p class="fr-mt-2w fr-mb-0">${m.samu ? 'Délégation SAMU' : 'Mission classique'}</p></section>`;
   if (m.vehicule) h += `<section class="section">${entete('Véhicule', btnSm('Modifier', 'ouvrirVehicule()', 'Modifier le véhicule'))}<ul class="info-lignes fr-mt-2w">${ligne('car-line', esc(m.vehicule))}</ul></section>`;
   h += `<section class="section">${entete('Prise de service')}<ul class="info-lignes fr-mt-2w">${ligne('map-pin-line', esc(m.lieu))}${km(m.kmDebut, 'debut')}</ul></section>`;
   if (recap) {
@@ -264,6 +271,10 @@ function eValider() {
   m.coequipiers = choix.map(nom => m.coequipiers.find(c => c.nom === nom) || { nom, ajoute: maintenant });
   if (state.retourEquipe === 'recap') { renderRecap(); go('recap'); } else { renderMission(); go('mission'); }
 }
+
+/* Type de mission (TRS) */
+function ouvrirType() { $(mission().samu ? 'mt-samu' : 'mt-classique').checked = true; openModal('modal-type'); }
+function mtEnregistrer() { mission().samu = $('mt-samu').checked; closeModal('modal-type'); rafraichir(); }
 
 /* Véhicule */
 function ouvrirVehicule() { $('mv-vehicule').value = mission().vehicule; $('mv-submit').disabled = !v('mv-vehicule'); openModal('modal-vehicule'); }
@@ -339,7 +350,7 @@ function reprendreMission() { const m = mission(); if (m && m.finAuto) { m.finAu
 function renderRecap() {
   const m = mission(), a = m.activites, debut = a[0].debut, fin = a[a.length - 1].fin;
   const travail = a.filter(x => x.type !== 'pause').reduce((s, x) => s + (x.fin - x.debut), 0);
-  $('r-nom').textContent = m.nom;
+  $('r-nom').textContent = m.nom; $('r-samu').hidden = !m.samu;
   $('r-amplitude').textContent = duree(fin - debut).replace(/^(\d+)min$/, '0h$1');
   $('r-plage').textContent = `De ${heure(debut)} à ${heure(fin)}`;
   $('r-travail').textContent = duree(travail).replace(/^(\d+)min$/, '0h$1');
@@ -379,11 +390,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
 window.addEventListener('message', e => {
   const m = e.data || {};
   if (m.type !== 'cmd') return;
-  if (m.name === 'flow-mission' || m.name === 'reset') resetAll();
-  if (m.name === 'flow-mission-en-cours') { resetAll(); demoMission(false); renderMission(); go('mission'); }
-  if (m.name === 'flow-mission-une-activite') { resetAll(); demoMission(true); renderMission(); go('mission'); }
+  if (m.name === 'reset') resetAll();
+  if (m.name === 'flow-mission') { secteurTRS = false; resetAll(); }
+  /* Entreprise de transport sanitaire : même parcours, avec le type de mission (classique ou délégation SAMU) */
+  if (m.name === 'flow-mission-trs') { secteurTRS = true; resetAll(); }
+  if (m.name === 'flow-mission-en-cours') { secteurTRS = false; resetAll(); demoMission(false); renderMission(); go('mission'); }
+  if (m.name === 'flow-mission-une-activite') { secteurTRS = false; resetAll(); demoMission(true); renderMission(); go('mission'); }
   if (m.name === 'flow-mission-recap') {
-    resetAll(); demoMission(false);
+    secteurTRS = false; resetAll(); demoMission(false);
     ouvrirFin(); $('f-lieu').value = '8 rue André Gill 75018 Paris'; $('f-km').value = '10300';
     $('f-frais-0').checked = true; $('f-frais-3').checked = true;
     $('f-obs').value = 'Léger dysfonctionnement sur le matériel au départ de la tournée, sans impact sur la tournée.';

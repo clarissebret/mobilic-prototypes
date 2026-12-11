@@ -1,6 +1,7 @@
 {
   "valeurs": {
     "d-nom": "Tournée Paris Nord",
+    "d-type-mission": "d-samu",
     "d-lieu": "12 rue de la Paix 75002 Paris",
     "d-vehicule": "AAA 1111 BB",
     "d-km": "10100",

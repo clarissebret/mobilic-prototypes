@@ -34,6 +34,15 @@ Le salarié nomme la mission et indique où il prend son service.
 | Véhicule utilisé | Non | « Nom ou immatriculation du véhicule » |
 | Relevé kilométrique (en km) | Non | — |
 
+**DEB-06** Dans une entreprise de transport sanitaire, un ambulancier peut travailler en délégation SAMU, souvent pour un après-midi. Mobilic doit le savoir, parce que les pauses y sont décomptées différemment. Une délégation SAMU est une mission à part entière : un ambulancier en délégation l'après-midi termine sa mission du matin et en commence une nouvelle. Le type de mission est une propriété de la mission, pas une activité : pendant la délégation, il conduit, accompagne, fait d'autres tâches et prend des pauses comme d'habitude.
+
+Selon l'activité :
+
+| Activité | Type de mission |
+|---|---|
+| Transport sanitaire (TRS) | Après « Nom de la mission », la question obligatoire « Type de mission », avec deux choix : « Mission classique » et « Délégation SAMU ». « Continuer » n'est actif qu'une fois le type choisi. |
+| Autres activités | Pas de question |
+
 **DEB-03** Le champ « Relevé kilométrique (en km) » n'apparaît qu'une fois un véhicule saisi : sans véhicule, il n'y a rien à relever.
 
 **DEB-04** Quand le champ « Lieu de prise de service » est vide et que le salarié le touche, une liste d'adresses s'ouvre sous le champ :
@@ -98,6 +107,8 @@ Dessous : « Mission [nom] démarrée depuis [durée] ».
 
 **MIS-03** Les trois boutons d'activité restent sous le bandeau. Celui de l'activité en cours est plus grand, de sa couleur ; un accompagnement est rattaché au bouton « Conduite ». Choisir une autre activité termine l'activité en cours et démarre la nouvelle à la même heure ; « Conduite » passe par « Démarrer la conduite » (ACT-03).
 
+**MIS-15** En transport sanitaire (DEB-06), une mission en délégation SAMU porte le badge « Délégation SAMU » en haut à gauche du bandeau, en face d'« Accès contrôleur ». La section « Type de mission » (MIS-05) donne « Mission classique » ou « Délégation SAMU » ; son bouton « Modifier » ouvre la fenêtre « Modifier le type de mission » (mêmes choix, boutons « Enregistrer » et « Annuler »).
+
 **MIS-04** Le bouton « Terminer la mission » ouvre la fin de mission (6).
 
 #### Détail de la mission
@@ -108,6 +119,7 @@ Dessous : « Mission [nom] démarrée depuis [durée] ».
 |---|---|---|
 | Activités | Les activités, de la plus ancienne à la plus récente | « Ajouter » |
 | Coéquipiers | Le prénom de chaque coéquipier et l'heure de son ajout : « ajouté(e) à [heure] » | « Modifier » |
+| Type de mission | « Mission classique » ou « Délégation SAMU » (transport sanitaire seulement, MIS-15) | « Modifier » |
 | Véhicule | Le véhicule | « Modifier » |
 | Prise de service | L'adresse, puis le relevé kilométrique avec son bouton « Modifier » | — |
 | Entreprise | Le nom de l'entreprise et son SIREN | — |
@@ -157,7 +169,7 @@ Le salarié indique où il termine son service et ce que la mission lui a coût�
 
 Le salarié relit sa mission avant de la valider.
 
-**REC-01** Sous l'en-tête, un bandeau bleu « Récapitulatif de la mission » et le nom de la mission, puis deux encadrés : « Amplitude » (du début de la première activité à la fin de la dernière, avec « De [heure] à [heure] ») et « Temps de travail » (toutes les activités sauf les pauses).
+**REC-01** Sous l'en-tête, un bandeau bleu « Récapitulatif de la mission » et le nom de la mission, le badge « Délégation SAMU » pour une mission en délégation (MIS-15), puis deux encadrés : « Amplitude » (du début de la première activité à la fin de la dernière, avec « De [heure] à [heure] ») et « Temps de travail » (toutes les activités sauf les pauses).
 
 **REC-02** Les sections reprennent celles de la mission en cours (MIS-05), sans le bandeau d'information des coéquipiers, avec en plus :
 - « Frais », après « Coéquipiers » : les frais cochés, en étiquettes ; « Modifier » ramène à la fin de la mission (6) ;
@@ -199,7 +211,7 @@ Le salarié relit sa mission avant de la valider.
 <details>
 <summary><h2 id="composants-utilisés">Composants utilisés</h2></summary>
 
-- DSFR : en-tête, bouton, lien, champ de saisie, zone de texte, liste déroulante, case à cocher, bouton radio riche, contrôle segmenté, bandeau d'information importante, tag, modale.
+- DSFR : en-tête, badge, bouton, lien, champ de saisie, zone de texte, liste déroulante, case à cocher, bouton radio riche, contrôle segmenté, bandeau d'information importante, tag, modale.
 - Mobilic : [Sélecteur d'activité](../../composants/selecteur-activite.md), [Carte d'activité](../../composants/carte-activite.md), [Liste d'adresses](../../composants/liste-adresses.md).
 
 </details>

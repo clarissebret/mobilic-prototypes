@@ -4,11 +4,15 @@
   "description": "Application mobile des travailleurs mobiles : saisie du temps de travail pendant la mission.",
   "parcours": [
     {
-      "libelle": "Saisie du temps de travail",
+      "libelle": "Saisie de temps",
       "cas": [
         {
           "libelle": "Début du parcours",
           "commande": "flow-mission"
+        },
+        {
+          "libelle": "Entreprise de transport sanitaire (TRS)",
+          "commande": "flow-mission-trs"
         },
         {
           "libelle": "Mission en cours en équipe, quatre activités",

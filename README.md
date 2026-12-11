@@ -12,7 +12,7 @@ Un prototype par interface de Mobilic : contrôleur, gestionnaire, salarié. Cha
 |---|---|---|---|
 | Contrôleur (mobile) | `prototypes/controleur` | Contrôle LIC papier / feuille de route | [SPECS.md](prototypes/controleur/SPECS.md) |
 | Gestionnaire (web) | `prototypes/gestionnaire` | Inscription (cas particuliers : reprise à l'étape 2, reprise à l'étape 3, aucun webinaire programmé) ; migration d'un compte Mobilic vers Cerbère ; salariés de l'entreprise (cas particulier : sans invitation ni salarié temporaire) | [SPECS.md](prototypes/gestionnaire/SPECS.md) |
-| Salarié (mobile) | `prototypes/salarie` | Saisie du temps de travail (cas particuliers : mission en cours en équipe, mission avec une seule activité, mission terminée pas encore validée) | [SPECS.md](prototypes/salarie/SPECS.md) |
+| Salarié (mobile) | `prototypes/salarie` | Saisie de temps (cas particuliers : entreprise de transport sanitaire avec délégation SAMU, mission en cours en équipe, mission avec une seule activité, mission terminée pas encore validée) | [SPECS.md](prototypes/salarie/SPECS.md) |
 
 Les prototypes publiés sont listés sur la page d'accueil GitHub Pages du dépôt.
 
