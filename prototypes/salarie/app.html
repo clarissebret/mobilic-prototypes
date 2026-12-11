@@ -27,17 +27,14 @@
 
 <!-- 1. COMMENCER UNE MISSION : INFORMATIONS -->
 <section class="screen" id="screen-debut">
+  <!-- Transport sanitaire : délégation SAMU, présente dès le début, annulable -->
+  {{FILE:bandeau-samu.html}}
   <div class="fr-container fr-pt-3w fr-pb-5w">
     <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="#" onclick="back();return false">Fermer</a>
     <h1 class="fr-h4 fr-mt-4w fr-mb-1w">Commencer une mission</h1>
     <p class="fr-hint-text fr-mb-4w"><span class="required">*</span> Informations obligatoires</p>
     <form id="d-form" oninput="dValidate()" onsubmit="return false">
       <div class="fr-input-group"><label class="fr-label" for="d-nom">Nom de la mission</label><input class="fr-input" id="d-nom" required autocomplete="off"></div>
-      <!-- Entreprise de transport sanitaire (TRS) seulement : les pauses d'une délégation SAMU sont décomptées différemment -->
-      <fieldset class="fr-fieldset" id="d-type" hidden>
-        <legend class="fr-fieldset__legend fr-fieldset__legend--regular">Type de mission <span class="required">*</span></legend>
-        <div class="fr-fieldset__element"><div class="fr-radio-group"><input type="radio" id="d-classique" name="d-type-mission" value="classique"><label class="fr-label" for="d-classique">Mission classique</label></div></div><div class="fr-fieldset__element"><div class="fr-radio-group"><input type="radio" id="d-samu" name="d-type-mission" value="samu"><label class="fr-label" for="d-samu">Délégation SAMU</label></div></div>
-      </fieldset>
       <div class="fr-input-group adresse" id="d-lieu-group">
         <label class="fr-label" for="d-lieu">Lieu de prise de service<span class="fr-hint-text">Exemple&nbsp;: 8 avenue Victor Hugo, 69003 Lyon</span></label>
         <input class="fr-input" id="d-lieu" required autocomplete="off" role="combobox" aria-expanded="false" aria-controls="d-lieu-liste" onfocus="ouvrirAdresses('d-lieu')" onclick="ouvrirAdresses('d-lieu')">
@@ -54,6 +51,7 @@
 
 <!-- 2. COMMENCER UNE MISSION : POUR QUI -->
 <section class="screen" id="screen-equipe">
+  {{FILE:bandeau-samu.html}}
   <div class="fr-container fr-pt-3w fr-pb-5w">
     <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="#" onclick="back();return false">Retour</a>
     <h1 class="fr-h4 fr-mt-4w fr-mb-1w">Commencer une mission</h1>
@@ -86,6 +84,7 @@
 
 <!-- 3. COMMENCER UNE MISSION : COÉQUIPIERS -->
 <section class="screen" id="screen-coequipiers">
+  {{FILE:bandeau-samu.html}}
   <div class="fr-container fr-pt-3w fr-pb-5w">
     <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="#" onclick="back();return false">Retour</a>
     <h1 class="fr-h4 fr-mt-4w fr-mb-1w">Commencer une mission</h1>
@@ -102,6 +101,7 @@
 <!-- 4. PREMIÈRE ACTIVITÉ -->
 <section class="screen" id="screen-premiere">
   {{FILE:header.html}}
+  {{FILE:bandeau-samu.html}}
   <div class="bandeau-activite bandeau-activite--mission">
     <h1 class="fr-h5 fr-mb-0">Commencez la mission en sélectionnant la première activité</h1>
   </div>
@@ -113,8 +113,9 @@
 <!-- 5. MISSION EN COURS -->
 <section class="screen" id="screen-mission">
   {{FILE:header.html}}
+  {{FILE:bandeau-samu.html}}
   <div class="bandeau-activite" id="m-bandeau">
-    <div class="bandeau-activite__haut"><p class="fr-badge fr-badge--sm fr-mb-0" id="m-samu" hidden>Délégation SAMU</p><button type="button" class="fr-btn fr-btn--sm fr-btn--secondary fr-icon-qr-code-line fr-btn--icon-right bandeau-activite__controle" onclick="openModal('modal-qr')">Accès contrôleur</button></div>
+    <div class="bandeau-activite__haut"><button type="button" class="fr-btn fr-btn--sm fr-btn--secondary fr-icon-qr-code-line fr-btn--icon-right bandeau-activite__controle" onclick="openModal('modal-qr')">Accès contrôleur</button></div>
     <p class="fr-h5 fr-mb-1w" id="m-depuis" aria-live="off"></p>
     <p class="fr-mb-0" id="m-mission"></p>
   </div>
@@ -128,6 +129,7 @@
 
 <!-- MODIFIER L'ÉQUIPE (depuis la mission) -->
 <section class="screen" id="screen-modif-equipe">
+  {{FILE:bandeau-samu.html}}
   <div class="fr-container fr-pt-3w fr-pb-5w">
     <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="#" onclick="back();return false">Fermer</a>
     <h1 class="fr-h4 fr-mt-4w fr-mb-4w">Modifier l'équipe</h1>
@@ -142,6 +144,7 @@
 
 <!-- 6. TERMINER LA MISSION -->
 <section class="screen" id="screen-fin">
+  {{FILE:bandeau-samu.html}}
   <div class="fr-container fr-pt-3w fr-pb-5w">
     <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="#" onclick="back();return false">Fermer</a>
     <h1 class="fr-h4 fr-mt-4w fr-mb-1w">Terminer la mission</h1>
@@ -167,9 +170,9 @@
 <!-- 7. RÉCAPITULATIF DE LA MISSION -->
 <section class="screen" id="screen-recap">
   {{FILE:header.html}}
+  {{FILE:bandeau-samu.html}}
   <div class="bandeau-activite bandeau-activite--mission">
     <h1 class="fr-h5 fr-mb-0">Récapitulatif de la mission<br><span id="r-nom"></span></h1>
-    <p class="fr-badge fr-badge--sm fr-mt-2w fr-mb-0" id="r-samu" hidden>Délégation SAMU</p>
     <div class="recap-chiffres fr-mt-3w">
       <div class="recap-chiffre"><p class="fr-text--sm fr-mb-0">Amplitude</p><p class="fr-h4 fr-mb-0" id="r-amplitude"></p><p class="fr-text--xs fr-mb-0 mention" id="r-plage"></p></div>
       <div class="recap-chiffre"><p class="fr-text--sm fr-mb-0">Temps de travail</p><p class="fr-h4 fr-mb-0" id="r-travail"></p></div>
@@ -193,7 +196,6 @@
 {{MODAL:modal-activite|Modification de l’activité|<p class="fr-hint-text fr-mb-3w"><span class="required">*</span> Informations obligatoires</p><div class="fr-notice fr-notice--warning encart fr-mb-3w"><div class="fr-container"><div class="fr-notice__body"><p><span class="fr-notice__desc">Vos modifications seront visibles par votre employeur et par les contrôleurs en cas de contrôle en bord de route ou en entreprise.</span></p></div></div></div><form id="ma-form" oninput="maValidate()" onchange="maValidate()" onsubmit="return false"><div class="fr-select-group fr-select-group--disabled"><label class="fr-label" for="ma-type">Activité <span class="required">*</span></label><select class="fr-select" id="ma-type" disabled></select></div><div class="horaires"><div class="fr-input-group"><label class="fr-label" for="ma-debut">Début</label><input class="fr-input" id="ma-debut" type="time" required></div><div class="fr-input-group" id="ma-fin-group"><label class="fr-label" for="ma-fin">Fin</label><input class="fr-input" id="ma-fin" type="time"></div></div><p class="fr-error-text fr-mt-0 fr-mb-3w" id="ma-erreur" hidden>La fin doit être après le début.</p><div class="fr-select-group"><label class="fr-label" for="ma-motif">Motif de la modification</label><select class="fr-select" id="ma-motif" required><option value="" selected disabled hidden>Sélectionner un motif</option><option>Problème de téléphone</option><option>Oubli de saisie</option><option>Erreur de saisie</option><option>Autre</option></select></div><div class="fr-notice fr-notice--info encart"><div class="fr-container"><div class="fr-notice__body"><p><span class="fr-notice__desc">Le motif «&nbsp;Problème de téléphone&nbsp;» peut être sélectionné en cas d'absence de réseau ou de batterie.</span></p></div></div></div></form>|<li><button type="button" class="fr-btn" id="ma-submit" disabled onclick="maModifier()">Modifier l'activité</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="maSupprimer()">Supprimer</button></li>}}
 {{MODAL:modal-annulation|Annulation de la mission|<p>En supprimant la seule activité d'une mission, vous annulerez la mission. Vos saisies seront perdues.</p>|<li><button type="button" class="fr-btn" onclick="abandonner()">Supprimer et annuler la mission</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="closeModal('modal-annulation')">Annuler</button></li>}}
 {{MODAL:modal-temps-reel|Saisissez vos activités en temps réel|<p>Faites valoir vos droits en <strong>saisissant vos activités en temps réel</strong> pour pouvoir vérifier que toutes vos heures sont bien rémunérées et que vos horaires respectent les seuils réglementaires.</p><p class="fr-mb-0"><a class="fr-link" href="https://mobilic.beta.gouv.fr" target="_blank" rel="noopener" title="Mieux connaître mes droits - nouvelle fenêtre">Mieux connaître mes droits</a></p>|<li><button type="button" class="fr-btn" onclick="closeModal('modal-temps-reel')">J'ai compris</button></li>}}
-{{MODAL:modal-type|Modifier le type de mission|<fieldset class="fr-fieldset fr-mb-0"><legend class="fr-fieldset__legend fr-fieldset__legend--regular">Type de mission</legend><div class="fr-fieldset__element"><div class="fr-radio-group"><input type="radio" id="mt-classique" name="mt-type-mission" value="classique"><label class="fr-label" for="mt-classique">Mission classique</label></div></div><div class="fr-fieldset__element"><div class="fr-radio-group"><input type="radio" id="mt-samu" name="mt-type-mission" value="samu"><label class="fr-label" for="mt-samu">Délégation SAMU</label></div></div></fieldset>|<li><button type="button" class="fr-btn" onclick="mtEnregistrer()">Enregistrer</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="closeModal('modal-type')">Annuler</button></li>}}
 {{MODAL:modal-validation|Validation de la mission|<p>Vous ne pourrez plus modifier la mission après validation.</p><div class="fr-checkbox-group fr-checkbox-group--sm"><input type="checkbox" id="mval-masquer"><label class="fr-label" for="mval-masquer">Ne plus afficher ce message</label></div>|<li><button type="button" class="fr-btn" onclick="validerMission()">Valider la mission</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="closeModal('modal-validation')">Annuler</button></li>}}
 {{MODAL:modal-obs|Nouvelle observation|<div class="fr-input-group"><label class="fr-label" for="mo-texte">Votre observation</label><textarea class="fr-input" id="mo-texte" rows="3" oninput="$('mo-submit').disabled = !v('mo-texte')"></textarea></div>|<li><button type="button" class="fr-btn" id="mo-submit" disabled onclick="moAjouter()">Ajouter</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="closeModal('modal-obs')">Annuler</button></li>}}
 {{MODAL:modal-obs-suppr|Suppression de l’observation|<p>L'observation sera définitivement supprimée.</p>|<li><button type="button" class="fr-btn" onclick="obsSupprimer()">Supprimer</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="closeModal('modal-obs-suppr')">Annuler</button></li>}}
