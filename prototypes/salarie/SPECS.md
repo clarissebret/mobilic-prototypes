@@ -107,7 +107,7 @@ Dessous : « Mission [nom] démarrée depuis [durée] ».
 
 **MIS-03** Les trois boutons d'activité restent sous le bandeau. Celui de l'activité en cours est plus grand, de sa couleur ; un accompagnement est rattaché au bouton « Conduite ». Choisir une autre activité termine l'activité en cours et démarre la nouvelle à la même heure ; « Conduite » passe par « Démarrer la conduite » (ACT-03).
 
-**MIS-15** Une mission en délégation SAMU (DEB-06) affiche, sous l'en-tête de l'écran de la mission, le bandeau d'information « Mission en délégation SAMU », qui ne se ferme pas. Ses détails commencent par la section « Type de mission » (MIS-05), qui reste visible au récapitulatif et dans l'historique. Son bouton « Annuler la délégation » ouvre la fenêtre « Annuler la délégation SAMU » : « La mission deviendra une mission classique : ses pauses seront décomptées comme pour toute mission. », avec « Annuler la délégation » et « Garder la délégation ». Une fois l'annulation confirmée, le bandeau et la section disparaissent, et le message « Délégation SAMU annulée » le confirme.
+**MIS-15** Une mission en délégation SAMU (DEB-06) affiche, sous l'en-tête de l'écran de la mission, le bandeau d'information « Mission en délégation SAMU », avec l'icône trousse de secours et, à droite, le bouton « Annuler ». Celui-ci ouvre la fenêtre « Annuler la délégation SAMU » : « La mission deviendra une mission classique : ses pauses seront décomptées comme pour toute mission. », avec « Annuler la délégation » et « Garder la délégation ». Une fois l'annulation confirmée, le bandeau disparaît et le message « Délégation SAMU annulée » le confirme.
 
 **MIS-04** Le bouton « Terminer la mission » ouvre la fin de mission (6).
 
@@ -117,7 +117,6 @@ Dessous : « Mission [nom] démarrée depuis [durée] ».
 
 | Section | Contenu | Action |
 |---|---|---|
-| Type de mission | « Délégation SAMU », en délégation seulement (MIS-15) | « Annuler la délégation » |
 | Activités | Les activités, de la plus ancienne à la plus récente | « Ajouter » |
 | Coéquipiers | Le prénom de chaque coéquipier et l'heure de son ajout : « ajouté(e) à [heure] » | « Modifier » |
 | Véhicule | Le véhicule | « Modifier » |
@@ -182,7 +181,7 @@ Le salarié relit sa mission avant de la valider.
 
 **REC-05** « Abandonner la mission » reste proposé au-dessus (MIS-14).
 
-**REC-06** Pour une mission en délégation SAMU, la section « Type de mission » permet encore d'annuler la délégation au moment de la validation, si le salarié s'est trompé au début (MIS-15).
+**REC-06** Pour une mission en délégation SAMU, le récapitulatif reprend le même bandeau sous l'en-tête : le salarié peut encore annuler la délégation au moment de la validation, s'il s'est trompé au début (MIS-15).
 
 ### Navigation
 
