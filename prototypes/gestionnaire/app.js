@@ -125,14 +125,16 @@ function cxValidate() { $('cx-submit').disabled = !(v('cx-email') && $('cx-mdp')
 /* Connexion avec un compte Mobilic : le compte n'est pas encore migré vers Cerbère, Mobilic propose la migration */
 /* Déconnexion : retour à la page « Se connecter ». Le compte migré reste connu, donc la tentative avec l'ancien mot de passe déclenche l'alerte (MIG-06). */
 function deconnecter() {
-  closeMenu(); $('cx-migre').hidden = true;
+  closeMenu(); $('cx-migre').hidden = true; $('cx-salarie').hidden = true;
   /* Page de connexion vierge après déconnexion */
   $('cx-email').value = ''; $('cx-mdp').value = ''; cxValidate();
   go('connexion');
 }
 function cxSubmit() {
   /* Mobilic ne sait qu'un compte est migré qu'à la tentative : seule une adresse migrée déclenche l'alerte */
-  if (estMigre(v('cx-email'))) { $('cx-migre').hidden = false; return; }
+  if (estMigre(v('cx-email'))) { $('cx-salarie').hidden = true; $('cx-migre').hidden = false; return; }
+  /* Compte salarié : connexion à l'espace salarié, hors du prototype gestionnaire */
+  if (SALARIES_MOBILIC.includes(normEmail(v('cx-email')))) { toast('Espace salarié\u00a0: hors scope'); return; }
   state.email = v('cx-email');
   state.migration = true;
   $('m-email').value = state.email;
@@ -173,7 +175,17 @@ function mMigrer() { state.migre = true; marquerMigre(state.email); $('migre-ema
    Annuler et Retour ramènent à la page de départ */
 function ouvrirCerbereLogin(depuis) { state.loginDepuis = depuis; go('cerbere-login'); }
 function clValidate() { $('cl-submit').disabled = !(v('cl-email') && $('cl-mdp').value); }
+/* Salariés fictifs : leur compte Mobilic a cette adresse. Un compte Cerbère à la même adresse est donc celui d'un salarié. */
+const SALARIES_MOBILIC = ['lucas.bernard@example.fr'];
+/* Retour de Cerbère sur un compte salarié : Mobilic ne le connecte pas, il revient sur « Se connecter »,
+   l'adresse préremplie dans le formulaire des salariés, avec un message (filet de sécurité) */
+function retourSalarieCerbere(email) {
+  $('cx-migre').hidden = true; $('cx-salarie').hidden = false;
+  $('cx-email').value = email; $('cx-mdp').value = ''; cxValidate();
+  go('connexion');
+}
 function clSubmit() {
+  if (SALARIES_MOBILIC.includes(normEmail(v('cl-email')))) return retourSalarieCerbere(v('cl-email'));
   /* Compte existant fictif : SIREN de test, sans téléphone */
   state.email = v('cl-email'); state.siren = '110014016'; state.telGestionnaire = ''; state.codePays = '';
   state.compteCree = false;
@@ -279,6 +291,7 @@ function webinaire() { $('w-btn').disabled = true; $('w-btn').textContent = 'Ins
 /* Compte Cerbère fictif pour les parcours de reprise */
 function demoCompte() { state.email = 'camille.martin@example.fr'; state.siren = '123456789'; state.telGestionnaire = '06 39 98 12 34'; state.codePays = ''; state.compteCree = false; }
 function resetAll() {
+  $('cx-migre').hidden = true; $('cx-salarie').hidden = true;
   document.querySelectorAll('input, select').forEach(el => { if (el.type === 'radio' || el.type === 'checkbox') el.checked = false; else el.value = ''; });
   document.querySelectorAll('.fr-input-group--error').forEach(g => fieldError(g.id, false));
   $('f-sources').innerHTML = ''; $('s-gtel-wrap').innerHTML = '';
@@ -305,6 +318,8 @@ window.addEventListener('message', e => {
   /* Migration : compte Mobilic existant, connecté avec e-mail et mot de passe, à migrer vers Cerbère */
   if (m.name === 'flow-migration') { resetAll(); demoCompte(); state.migration = true; $('m-email').value = state.email; go('migration'); }
   /* Compte déjà migré : retour sur « Se connecter », la tentative avec l'ancien mot de passe affiche l'alerte (MIG-06) */
+  /* Salarié passé par Cerbère : retour sur « Se connecter » avec le message pour les salariés */
+  if (m.name === 'flow-connexion-salarie-cerbere') { resetAll(); retourSalarieCerbere(SALARIES_MOBILIC[0]); }
   if (m.name === 'flow-migration-deja-migre') {
     resetAll(); demoCompte(); marquerMigre(state.email); deconnecter();
     /* Tentative déjà faite avec l'ancien mot de passe : l'alerte s'affiche d'emblée */

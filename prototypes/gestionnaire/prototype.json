@@ -30,6 +30,10 @@
         {
           "libelle": "Compte déjà migré vers Cerbère",
           "commande": "flow-migration-deja-migre"
+        },
+        {
+          "libelle": "Salarié qui se connecte avec Cerbère",
+          "commande": "flow-connexion-salarie-cerbere"
         }
       ]
     },

@@ -61,6 +61,7 @@ Cerbère est le service de connexion sécurisée du ministère de la Transition 
 | connecté un compte existant, sans avoir inscrit son entreprise | L'inscription de l'entreprise, sans alerte (ETA-16) |
 | connecté un compte existant, entreprise inscrite mais sans avoir cliqué sur « Terminer » | La finalisation (SRC-07) |
 | connecté un compte existant, inscription terminée | Son espace gestionnaire |
+| connecté un compte dont l'adresse est celle d'un compte salarié Mobilic | La page « Se connecter », avec le message pour les salariés (CNX-08) |
 | annulé la création du compte | La création de compte (1b) |
 | annulé la connexion | La page d'où il est parti : « Se connecter », ou la création de compte (1b) |
 
@@ -183,11 +184,13 @@ Dessous, le texte « Pas encore de compte ? » et le lien « Je m'inscris »
 
 ### 2. Se connecter
 
-**CNX-01** La page « Se connecter » de Mobilic s'ouvre depuis la tuile « Entreprise ou salarié » (CNX-07). Elle offre deux façons de se connecter, dans un encadré gris, séparées par « ou ».
+**CNX-01** La page « Se connecter » de Mobilic s'ouvre depuis la tuile « Entreprise ou salarié » (CNX-07). Gestionnaires et salariés y arrivent ensemble : elle offre deux façons de se connecter, une par profil, dans un encadré gris, séparées par « ou ». Chaque bloc porte le titre de son profil, pour que chacun cherche son profil plutôt que le premier bouton.
 
-**CNX-02** La première, sans titre, passe par Cerbère : le texte « Cerbère est le service de connexion sécurisée du ministère de la Transition écologique. Ce mode de connexion n’est actuellement pas ouvert aux salariés. », le bouton « Continuer avec Cerbère » qui mène à la connexion sur Cerbère (CER-11), puis le lien « Qu'est-ce que Cerbère ? » qui ouvre l'aide de Cerbère dans une nouvelle fenêtre.
+**CNX-02** Le premier bloc, « Vous êtes gestionnaire », passe par Cerbère : le texte « Cerbère est le service de connexion sécurisée du ministère de la Transition écologique. », le bouton « Continuer avec Cerbère » qui mène à la connexion sur Cerbère (CER-11), puis le lien « Qu'est-ce que Cerbère ? » qui ouvre l'aide de Cerbère dans une nouvelle fenêtre. Dessous, en petit, le texte « Vous n'avez pas encore de mot de passe Cerbère ? Connectez-vous avec votre adresse e-mail et votre mot de passe Mobilic, dans le formulaire ci-dessous. » oriente le gestionnaire pas encore migré vers le formulaire, qui le mène à la migration (MIG-01).
 
-**CNX-03** La seconde, sans titre non plus, se fait avec un e-mail et un mot de passe : les champs obligatoires « Adresse e-mail » (aide « Format attendu : nom@domaine.fr ») et « Mot de passe », le lien « Mot de passe oublié ? », et le bouton « Se connecter », actif quand les deux champs sont remplis.
+**CNX-03** Le second bloc, « Vous êtes salarié », se fait avec un e-mail et un mot de passe : le texte « Connectez-vous avec votre adresse e-mail et votre mot de passe Mobilic. », puis les champs obligatoires « Adresse e-mail » (aide « Format attendu : nom@domaine.fr ») et « Mot de passe », le lien « Mot de passe oublié ? », et le bouton « Se connecter », actif quand les deux champs sont remplis.
+
+**CNX-08** Filet de sécurité : un salarié qui passe quand même par « Continuer avec Cerbère » n'est pas connecté. Si l'adresse e-mail du compte Cerbère est celle d'un compte salarié Mobilic, Mobilic le ramène sur « Se connecter », son adresse préremplie dans le formulaire des salariés, avec l'alerte d'information « Les salariés ne peuvent pas se connecter avec Cerbère. Utilisez le formulaire ci-dessous. » au-dessus du formulaire.
 
 **CNX-04** Sous un trait de séparation, le lien « Je n'ai pas de compte » mène à l'inscription (choix du métier).
 
