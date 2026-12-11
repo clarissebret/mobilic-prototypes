@@ -270,8 +270,8 @@ function eValider() {
   if (state.retourEquipe === 'recap') { renderRecap(); go('recap'); } else { renderMission(); go('mission'); }
 }
 
-/* Délégation SAMU annulée, pendant la mission ou à la validation, après confirmation : la mission redevient une mission classique */
-function annulerSamu() { mission().samu = false; closeModal('modal-samu'); rafraichir(); toast('Mission passée en mission classique'); }
+/* Délégation SAMU annulée, pendant la mission ou à la validation, après confirmation : la mission n'est plus une délégation */
+function annulerSamu() { mission().samu = false; closeModal('modal-samu'); rafraichir(); toast('Délégation SAMU annulée'); }
 
 /* Véhicule */
 function ouvrirVehicule() { $('mv-vehicule').value = mission().vehicule; $('mv-submit').disabled = !v('mv-vehicule'); openModal('modal-vehicule'); }

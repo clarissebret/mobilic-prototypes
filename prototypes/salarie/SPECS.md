@@ -40,7 +40,7 @@ Selon l'activité :
 
 | Activité | Type de mission |
 |---|---|
-| Transport sanitaire (TRS) | Après « Nom de la mission », la case à cocher « Délégation SAMU », décochée par défaut. Cochée, la mission est une délégation SAMU ; sinon, c'est une mission classique. |
+| Transport sanitaire (TRS) | Après « Nom de la mission », la case à cocher « Délégation SAMU », décochée par défaut. Cochée, la mission est une délégation SAMU. |
 | Autres activités | Pas de case |
 
 **DEB-03** Le champ « Relevé kilométrique (en km) » n'apparaît qu'une fois un véhicule saisi : sans véhicule, il n'y a rien à relever.
@@ -107,7 +107,7 @@ Dessous : « Mission [nom] démarrée depuis [durée] ».
 
 **MIS-03** Les trois boutons d'activité restent sous le bandeau. Celui de l'activité en cours est plus grand, de sa couleur ; un accompagnement est rattaché au bouton « Conduite ». Choisir une autre activité termine l'activité en cours et démarre la nouvelle à la même heure ; « Conduite » passe par « Démarrer la conduite » (ACT-03).
 
-**MIS-15** Une mission en délégation SAMU (DEB-06) affiche, sous l'en-tête de l'écran de la mission, le bandeau d'information « Mission en délégation SAMU », avec à droite le lien « Annuler » du bandeau. Celui-ci ouvre la fenêtre « Passer en mission classique ? » : « Cette mission ne sera plus une délégation SAMU : ses pauses seront décomptées comme pour une mission classique. Vous ne pourrez pas revenir en délégation. », avec « Passer en mission classique » et « Rester en délégation SAMU ». Une fois l'annulation confirmée, le bandeau disparaît et le message « Mission passée en mission classique » le confirme.
+**MIS-15** Une mission en délégation SAMU (DEB-06) affiche, sous l'en-tête de l'écran de la mission, le bandeau d'information « Mission en délégation SAMU », avec à droite le lien « Annuler » du bandeau. Celui-ci ouvre la fenêtre « Annuler la délégation SAMU » : « La mission ne sera plus une délégation SAMU : ses pauses seront décomptées normalement. », avec « Annuler la délégation » et « Garder la délégation ». Une fois l'annulation confirmée, le bandeau disparaît et le message « Délégation SAMU annulée » le confirme.
 
 **MIS-04** Le bouton « Terminer la mission » ouvre la fin de mission (6).
 
