@@ -229,7 +229,9 @@ const btnSm = (libelle, action, titre) => `<button type="button" class="fr-btn f
 function details(mode) {
   const m = mission(), recap = mode === 'recap';
   const km = (val, quoi) => ligne('dashboard-3-line', val ? `${Number(val).toLocaleString('fr-FR')} km` : '<span class="mention">Non renseigné</span>', btnSm('Modifier', `ouvrirKm('${quoi}')`, 'Modifier le relevé kilométrique'));
-  let h = `<section class="section">${entete('Activités', btnSm('Ajouter', "toast('Ajouter une activité : hors scope')"))}
+  /* Délégation SAMU en tête des détails : visible pendant la mission, au récapitulatif et dans l'historique */
+  let h = m.samu ? `<section class="section">${entete('Type de mission', btnSm('Annuler la délégation', "openModal('modal-samu')"))}<ul class="info-lignes fr-mt-2w">${ligne('first-aid-kit-line', 'Délégation SAMU')}</ul></section>` : '';
+  h += `<section class="section">${entete('Activités', btnSm('Ajouter', "toast('Ajouter une activité : hors scope')"))}
     <fieldset class="fr-segmented fr-segmented--sm fr-segmented--no-legend fr-mt-2w"><legend class="fr-segmented__legend">Affichage des activités</legend><div class="fr-segmented__elements">
       ${['Liste', 'Frise', 'Global'].map((l, i) => `<div class="fr-segmented__element"><input type="radio" id="${mode}-vue-${i}" name="${mode}-vue"${i === 0 ? ' checked' : ''} onchange="if(${i})toast('Vue ${l} : hors scope')"><label class="fr-label" for="${mode}-vue-${i}">${l}</label></div>`).join('')}
     </div></fieldset>
@@ -270,8 +272,8 @@ function eValider() {
   if (state.retourEquipe === 'recap') { renderRecap(); go('recap'); } else { renderMission(); go('mission'); }
 }
 
-/* Délégation SAMU annulée au récapitulatif : la mission redevient une mission classique */
-function annulerSamu() { mission().samu = false; $('r-samu').hidden = true; toast('Délégation SAMU annulée'); }
+/* Délégation SAMU annulée, pendant la mission ou à la validation, après confirmation : la mission redevient une mission classique */
+function annulerSamu() { mission().samu = false; closeModal('modal-samu'); rafraichir(); toast('Délégation SAMU annulée'); }
 
 /* Véhicule */
 function ouvrirVehicule() { $('mv-vehicule').value = mission().vehicule; $('mv-submit').disabled = !v('mv-vehicule'); openModal('modal-vehicule'); }
@@ -347,7 +349,7 @@ function reprendreMission() { const m = mission(); if (m && m.finAuto) { m.finAu
 function renderRecap() {
   const m = mission(), a = m.activites, debut = a[0].debut, fin = a[a.length - 1].fin;
   const travail = a.filter(x => x.type !== 'pause').reduce((s, x) => s + (x.fin - x.debut), 0);
-  $('r-nom').textContent = m.nom; $('r-samu').hidden = !m.samu;
+  $('r-nom').textContent = m.nom;
   $('r-amplitude').textContent = duree(fin - debut).replace(/^(\d+)min$/, '0h$1');
   $('r-plage').textContent = `De ${heure(debut)} à ${heure(fin)}`;
   $('r-travail').textContent = duree(travail).replace(/^(\d+)min$/, '0h$1');

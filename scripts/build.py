@@ -49,7 +49,7 @@ ICONS = {
     'mail-line': 'mail-line', 'account-circle-fill': 'account-circle-fill',
     # Interface salarié : activités, mission, accueil
     'truck-fill': 'truck-fill', 'dropbox-fill': 'dropbox-fill', 'cup-fill': 'cup-fill', 'user-line': 'user-line', 'group-line': 'group-line',
-    'car-line': 'car-line', 'map-pin-line': 'map-pin-line', 'dashboard-3-line': 'dashboard-3-line', 'notification-3-line': 'notification-3-line',
+    'first-aid-kit-line': 'first-aid-kit-line', 'car-line': 'car-line', 'map-pin-line': 'map-pin-line', 'dashboard-3-line': 'dashboard-3-line', 'notification-3-line': 'notification-3-line',
 }
 rules = []
 for cls, remix in ICONS.items():
