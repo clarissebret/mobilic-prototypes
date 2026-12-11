@@ -41,10 +41,6 @@ html, body { background-color: var(--background-default-grey); }
 
 /* Bandeau d'information (fr-notice) dans le contenu : sans marge de conteneur */
 .encart .fr-container { padding: 0; }
-/* Bandeau de délégation SAMU : titre à gauche, bouton « Annuler » à droite, centrés verticalement */
-.bandeau-samu .fr-notice__body { align-items: center; }
-.bandeau-samu .fr-notice__body > p { flex: 1; }
-.bandeau-samu .fr-btn { margin-left: .5rem; }
 .encart { padding-left: 1rem; padding-right: 1rem; }
 
 /* ---------- Bandeau d'activité (composant « Sélecteur d'activité ») ---------- */

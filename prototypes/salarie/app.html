@@ -111,10 +111,9 @@
 <section class="screen" id="screen-mission">
   {{FILE:header.html}}
   <!-- Transport sanitaire : rappel de la délégation SAMU choisie au début (DEB-06) -->
-  <div class="fr-notice fr-notice--info bandeau-samu" id="m-samu" hidden>
+  <div class="fr-notice fr-notice--info" id="m-samu" hidden>
     <div class="fr-container"><div class="fr-notice__body">
-      <p><span class="fr-notice__title fr-icon-first-aid-kit-line">Mission en délégation SAMU</span></p>
-      <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm" title="Annuler la délégation SAMU" onclick="openModal('modal-samu')">Annuler</button>
+      <p><span class="fr-notice__title">Mission en délégation SAMU</span> <a class="fr-notice__link" href="#" role="button" title="Annuler la délégation SAMU" onclick="openModal('modal-samu');return false">Annuler</a></p>
     </div></div>
   </div>
   <div class="bandeau-activite" id="m-bandeau">
@@ -172,10 +171,9 @@
 <section class="screen" id="screen-recap">
   {{FILE:header.html}}
   <!-- À la validation, le salarié peut encore annuler la délégation s'il s'est trompé (REC-06) -->
-  <div class="fr-notice fr-notice--info bandeau-samu" id="r-samu" hidden>
+  <div class="fr-notice fr-notice--info" id="r-samu" hidden>
     <div class="fr-container"><div class="fr-notice__body">
-      <p><span class="fr-notice__title fr-icon-first-aid-kit-line">Mission en délégation SAMU</span></p>
-      <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm" title="Annuler la délégation SAMU" onclick="openModal('modal-samu')">Annuler</button>
+      <p><span class="fr-notice__title">Mission en délégation SAMU</span> <a class="fr-notice__link" href="#" role="button" title="Annuler la délégation SAMU" onclick="openModal('modal-samu');return false">Annuler</a></p>
     </div></div>
   </div>
   <div class="bandeau-activite bandeau-activite--mission">
