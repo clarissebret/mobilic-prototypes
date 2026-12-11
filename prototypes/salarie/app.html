@@ -1,0 +1,192 @@
+<!-- ===== APP (rendu dans l'iframe 360 px) ===== -->
+<div id="toast" class="toast fr-text--sm fr-mb-0" role="status" aria-live="polite"></div>
+
+<!-- ACCUEIL (salarié connecté, pas de mission en cours) -->
+<section class="screen" id="screen-accueil">
+  <div class="accueil">
+    {{FILE:header.html}}
+    <div class="accueil__corps">
+      <div class="accueil__marque">
+        <div class="accueil__logo">
+          <img src="{{IMG:accueil-pictogramme.svg}}" width="70" height="82" alt="">
+          <img src="{{IMG:accueil-texte.svg}}" width="103" height="23" alt="Mobilic">
+        </div>
+        <img class="accueil__illustration" src="{{IMG:accueil-illustration.svg}}" width="360" height="142" alt="">
+      </div>
+      <div class="accueil__actions">
+        <div class="accueil__boutons">
+          <button type="button" class="fr-btn fr-btn--lg accueil__principal" onclick="commencerMission()">Commencer une mission</button>
+          <button type="button" class="fr-btn fr-btn--tertiary-no-outline accueil__tertiaire" onclick="toast('Renseigner une indisponibilité : hors scope')">Renseigner une indisponibilité</button>
+        </div>
+        <a class="fr-link fr-icon-arrow-right-line fr-link--icon-right accueil__lien" href="#" onclick="toast('Historique : hors scope');return false">Voir mon historique</a>
+      </div>
+    </div>
+    <button type="button" class="accueil__infos fr-text--bold" aria-expanded="false" onclick="toast('Informations : hors scope')"><span class="fr-icon-notification-3-line fr-icon--sm" aria-hidden="true"></span>Informations<span class="fr-icon-arrow-up-s-line fr-icon--sm accueil__chevron" aria-hidden="true"></span></button>
+  </div>
+</section>
+
+<!-- 1. COMMENCER UNE MISSION : INFORMATIONS -->
+<section class="screen" id="screen-debut">
+  <div class="fr-container fr-pt-3w fr-pb-5w">
+    <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="#" onclick="back();return false">Fermer</a>
+    <h1 class="fr-h4 fr-mt-4w fr-mb-1w">Commencer une mission</h1>
+    <p class="fr-hint-text fr-mb-4w"><span class="required">*</span> Informations obligatoires</p>
+    <form id="d-form" oninput="dValidate()" onsubmit="return false">
+      <div class="fr-input-group"><label class="fr-label" for="d-nom">Nom de la mission</label><input class="fr-input" id="d-nom" required autocomplete="off"></div>
+      <div class="fr-input-group adresse" id="d-lieu-group">
+        <label class="fr-label" for="d-lieu">Lieu de prise de service<span class="fr-hint-text">Exemple&nbsp;: 8 avenue Victor Hugo, 69003 Lyon</span></label>
+        <input class="fr-input" id="d-lieu" required autocomplete="off" role="combobox" aria-expanded="false" aria-controls="d-lieu-liste" onfocus="ouvrirAdresses('d-lieu')" onclick="ouvrirAdresses('d-lieu')">
+        <div class="adresses" id="d-lieu-liste" hidden></div>
+      </div>
+      <div class="fr-input-group"><label class="fr-label" for="d-vehicule">Véhicule utilisé<span class="fr-hint-text">Nom ou immatriculation du véhicule</span></label><input class="fr-input" id="d-vehicule" autocomplete="off"></div>
+      <div class="fr-input-group" id="d-km-group" hidden><label class="fr-label" for="d-km">Relevé kilométrique (en km)</label><input class="fr-input" id="d-km" inputmode="numeric" autocomplete="off"></div>
+      <ul class="fr-btns-group fr-mt-5w">
+        <li><button type="button" class="fr-btn" id="d-submit" disabled onclick="dSubmit()">Continuer</button></li>
+      </ul>
+    </form>
+  </div>
+</section>
+
+<!-- 2. COMMENCER UNE MISSION : POUR QUI -->
+<section class="screen" id="screen-equipe">
+  <div class="fr-container fr-pt-3w fr-pb-5w">
+    <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="#" onclick="back();return false">Retour</a>
+    <h1 class="fr-h4 fr-mt-4w fr-mb-1w">Commencer une mission</h1>
+    <p class="fr-hint-text fr-mb-4w"><span class="required">*</span> Informations obligatoires</p>
+    <fieldset class="fr-fieldset" id="q-fieldset" onchange="qChange()">
+      <legend class="fr-fieldset__legend fr-fieldset__legend--regular">Pour qui enregistrez-vous le temps de travail&nbsp;? <span class="required">*</span></legend>
+      <div class="fr-fieldset__element">
+        <div class="fr-radio-group fr-radio-rich">
+          <input type="radio" id="q-moi" name="pour-qui" value="moi">
+          <label class="fr-label" for="q-moi">Moi<span class="fr-hint-text">Je saisis uniquement mon temps de travail</span></label>
+          <div class="fr-radio-rich__pictogram"><span class="fr-icon-user-line radio-icone" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <div class="fr-fieldset__element">
+        <div class="fr-radio-group fr-radio-rich">
+          <input type="radio" id="q-equipe" name="pour-qui" value="equipe">
+          <label class="fr-label" for="q-equipe">Moi et mon équipe<span class="fr-hint-text">Je saisis le temps de travail pour moi et mes coéquipiers</span></label>
+          <div class="fr-radio-rich__pictogram"><span class="fr-icon-group-line radio-icone" aria-hidden="true"></span></div>
+        </div>
+      </div>
+    </fieldset>
+    <div class="fr-notice fr-notice--warning encart" id="q-avertissement" hidden>
+      <div class="fr-container"><div class="fr-notice__body"><p><span class="fr-notice__desc">Je m'assure que mes coéquipiers ne saisissent pas leur temps de travail de leur côté. J'intègre dans mon équipe seulement mes coéquipiers qui le souhaitent.</span></p></div></div>
+    </div>
+    <ul class="fr-btns-group fr-mt-5w">
+      <li><button type="button" class="fr-btn" id="q-submit" disabled onclick="qSubmit()">Continuer</button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. COMMENCER UNE MISSION : COÉQUIPIERS -->
+<section class="screen" id="screen-coequipiers">
+  <div class="fr-container fr-pt-3w fr-pb-5w">
+    <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="#" onclick="back();return false">Retour</a>
+    <h1 class="fr-h4 fr-mt-4w fr-mb-1w">Commencer une mission</h1>
+    <p class="fr-hint-text fr-mb-4w"><span class="required">*</span> Informations obligatoires</p>
+    <fieldset class="fr-fieldset" id="c-liste" onchange="cValidate()">
+      <legend class="fr-fieldset__legend fr-fieldset__legend--regular">Qui sont vos coéquipiers&nbsp;? <span class="required">*</span></legend>
+    </fieldset>
+    <ul class="fr-btns-group">
+      <li><button type="button" class="fr-btn" id="c-submit" disabled onclick="cSubmit()">Continuer</button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. PREMIÈRE ACTIVITÉ -->
+<section class="screen" id="screen-premiere">
+  {{FILE:header.html}}
+  <div class="bandeau-activite bandeau-activite--mission">
+    <h1 class="fr-h5 fr-mb-0">Commencez la mission en sélectionnant la première activité</h1>
+  </div>
+  <div class="fr-container fr-pt-4w fr-pb-5w">
+    <div class="selecteur-activite" id="p-activites" role="group" aria-label="Première activité"></div>
+  </div>
+</section>
+
+<!-- 5. MISSION EN COURS -->
+<section class="screen" id="screen-mission">
+  {{FILE:header.html}}
+  <div class="bandeau-activite" id="m-bandeau">
+    <div class="bandeau-activite__haut"><button type="button" class="fr-btn fr-btn--sm fr-btn--secondary fr-icon-qr-code-line fr-btn--icon-right bandeau-activite__controle" onclick="openModal('modal-qr')">Accès contrôleur</button></div>
+    <p class="fr-h5 fr-mb-1w" id="m-depuis" aria-live="off"></p>
+    <p class="fr-mb-0" id="m-mission"></p>
+  </div>
+  <div class="fr-container fr-pt-4w fr-pb-5w">
+    <div class="selecteur-activite" id="m-activites" role="group" aria-label="Activité en cours"></div>
+    <div class="centre fr-mt-4w"><button type="button" class="fr-btn fr-btn--lg" onclick="ouvrirFin()">Terminer la mission</button></div>
+    <div id="m-details" class="fr-mt-6w"></div>
+    <div class="centre fr-mt-5w"><button type="button" class="fr-btn fr-btn--secondary" onclick="openModal('modal-abandon')">Abandonner la mission</button></div>
+  </div>
+</section>
+
+<!-- MODIFIER L'ÉQUIPE (depuis la mission) -->
+<section class="screen" id="screen-modif-equipe">
+  <div class="fr-container fr-pt-3w fr-pb-5w">
+    <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="#" onclick="back();return false">Fermer</a>
+    <h1 class="fr-h4 fr-mt-4w fr-mb-4w">Modifier l'équipe</h1>
+    <fieldset class="fr-fieldset" id="e-liste">
+      <legend class="fr-fieldset__legend fr-fieldset__legend--regular">Qui sont vos coéquipiers&nbsp;?</legend>
+    </fieldset>
+    <ul class="fr-btns-group">
+      <li><button type="button" class="fr-btn" onclick="eValider()">Valider</button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. TERMINER LA MISSION -->
+<section class="screen" id="screen-fin">
+  <div class="fr-container fr-pt-3w fr-pb-5w">
+    <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="#" onclick="back();return false">Fermer</a>
+    <h1 class="fr-h4 fr-mt-4w fr-mb-1w">Terminer la mission</h1>
+    <p class="fr-hint-text fr-mb-4w"><span class="required">*</span> Informations obligatoires</p>
+    <form id="f-form" oninput="fValidate()" onchange="fValidate()" onsubmit="return false">
+      <div class="fr-input-group adresse" id="f-lieu-group">
+        <label class="fr-label" for="f-lieu">Lieu de fin de service<span class="fr-hint-text">Exemple&nbsp;: 8 avenue Victor Hugo, 69003 Lyon</span></label>
+        <input class="fr-input" id="f-lieu" required autocomplete="off" role="combobox" aria-expanded="false" aria-controls="f-lieu-liste" onfocus="ouvrirAdresses('f-lieu')" onclick="ouvrirAdresses('f-lieu')">
+        <div class="adresses" id="f-lieu-liste" hidden></div>
+      </div>
+      <div class="fr-input-group"><label class="fr-label" for="f-km">Relevé kilométrique (en km)</label><input class="fr-input" id="f-km" inputmode="numeric" autocomplete="off"></div>
+      <fieldset class="fr-fieldset" id="f-frais">
+        <legend class="fr-fieldset__legend fr-fieldset__legend--regular">Frais de mission</legend>
+      </fieldset>
+      <div class="fr-input-group"><label class="fr-label" for="f-obs">Observation</label><textarea class="fr-input" id="f-obs" rows="3"></textarea></div>
+      <ul class="fr-btns-group fr-mt-5w">
+        <li><button type="button" class="fr-btn" id="f-submit" disabled onclick="fSubmit()">Suivant</button></li>
+      </ul>
+    </form>
+  </div>
+</section>
+
+<!-- 7. RÉCAPITULATIF DE LA MISSION -->
+<section class="screen" id="screen-recap">
+  {{FILE:header.html}}
+  <div class="bandeau-activite bandeau-activite--mission">
+    <h1 class="fr-h5 fr-mb-0">Récapitulatif de la mission<br><span id="r-nom"></span></h1>
+    <div class="recap-chiffres fr-mt-3w">
+      <div class="recap-chiffre"><p class="fr-text--sm fr-mb-0">Amplitude</p><p class="fr-h4 fr-mb-0" id="r-amplitude"></p><p class="fr-text--xs fr-mb-0 mention" id="r-plage"></p></div>
+      <div class="recap-chiffre"><p class="fr-text--sm fr-mb-0">Temps de travail</p><p class="fr-h4 fr-mb-0" id="r-travail"></p></div>
+    </div>
+  </div>
+  <div class="fr-container fr-pt-4w fr-pb-5w">
+    <div id="r-details"></div>
+    <div class="centre fr-mt-5w"><button type="button" class="fr-btn fr-btn--secondary" onclick="openModal('modal-abandon')">Abandonner la mission</button></div>
+  </div>
+  <div class="barre-validation">
+    <ul class="fr-btns-group"><li><button type="button" class="fr-btn" onclick="demanderValidation()">Valider la mission</button></li></ul>
+  </div>
+</section>
+
+<!-- ===== MODALES ===== -->
+{{MODAL:modal-conduite|Démarrer la conduite|<form id="mc-form" oninput="mcValidate()" onchange="mcValidate()" onsubmit="return false"><div class="fr-input-group"><label class="fr-label" for="mc-vehicule">Quel véhicule utilisez-vous&nbsp;?</label><input class="fr-input" id="mc-vehicule" autocomplete="off"></div><div class="fr-input-group" id="mc-km-group" hidden><label class="fr-label" for="mc-km">Relevé kilométrique (en km)</label><input class="fr-input" id="mc-km" inputmode="numeric" autocomplete="off"></div><fieldset class="fr-fieldset fr-mb-0" id="mc-conducteurs"><legend class="fr-fieldset__legend fr-fieldset__legend--regular">Qui est le conducteur&nbsp;?</legend></fieldset></form>|<li><button type="button" class="fr-btn" id="mc-submit" disabled onclick="mcSubmit()">Continuer</button></li>}}
+{{MODAL:modal-qr|Donner accès à votre historique|<p>En cas de contrôle par des personnes habilitées, vous pouvez leur montrer ce QR code qui leur permettra de consulter les données de votre historique.</p><div class="centre">{{FILE:qr.svg}}</div>|}}
+{{MODAL:modal-km|<span id="mk-titre">Relevé kilométrique de prise de service</span>|<div class="fr-input-group"><label class="fr-label" for="mk-km" id="mk-label">Kilométrage de départ</label><input class="fr-input" id="mk-km" inputmode="numeric" autocomplete="off"></div>|<li><button type="button" class="fr-btn" onclick="mkEnregistrer()">Enregistrer</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="closeModal('modal-km')">Annuler</button></li>}}
+{{MODAL:modal-vehicule|Modifier le véhicule|<p>Ce véhicule remplacera l'actuel sur toute la durée de la mission.</p><div class="fr-input-group"><label class="fr-label" for="mv-vehicule">Nom ou immatriculation du véhicule</label><input class="fr-input" id="mv-vehicule" autocomplete="off" oninput="$('mv-submit').disabled = !v('mv-vehicule')"></div>|<li><button type="button" class="fr-btn" id="mv-submit" onclick="mvRemplacer()">Remplacer le véhicule</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="closeModal('modal-vehicule')">Annuler</button></li>}}
+{{MODAL:modal-abandon|Abandon de la mission|<p>Vos saisies de temps seront perdues.</p>|<li><button type="button" class="fr-btn" onclick="abandonner()">Quitter sans enregistrer</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="closeModal('modal-abandon')">Revenir à la mission</button></li>}}
+{{MODAL:modal-activite|Modification de l’activité|<p class="fr-hint-text fr-mb-3w"><span class="required">*</span> Informations obligatoires</p><div class="fr-notice fr-notice--warning encart fr-mb-3w"><div class="fr-container"><div class="fr-notice__body"><p><span class="fr-notice__desc">Vos modifications seront visibles par votre employeur et par les contrôleurs en cas de contrôle en bord de route ou en entreprise.</span></p></div></div></div><form id="ma-form" oninput="maValidate()" onchange="maValidate()" onsubmit="return false"><div class="fr-select-group fr-select-group--disabled"><label class="fr-label" for="ma-type">Activité <span class="required">*</span></label><select class="fr-select" id="ma-type" disabled></select></div><div class="horaires"><div class="fr-input-group"><label class="fr-label" for="ma-debut">Début</label><input class="fr-input" id="ma-debut" type="time" required></div><div class="fr-input-group" id="ma-fin-group"><label class="fr-label" for="ma-fin">Fin</label><input class="fr-input" id="ma-fin" type="time"></div></div><p class="fr-error-text fr-mt-0 fr-mb-3w" id="ma-erreur" hidden>La fin doit être après le début.</p><div class="fr-select-group"><label class="fr-label" for="ma-motif">Motif de la modification</label><select class="fr-select" id="ma-motif" required><option value="" selected disabled hidden>Sélectionner un motif</option><option>Problème de téléphone</option><option>Oubli de saisie</option><option>Erreur de saisie</option><option>Autre</option></select></div><div class="fr-notice fr-notice--info encart"><div class="fr-container"><div class="fr-notice__body"><p><span class="fr-notice__desc">Le motif «&nbsp;Problème de téléphone&nbsp;» peut être sélectionné en cas d'absence de réseau ou de batterie.</span></p></div></div></div></form>|<li><button type="button" class="fr-btn" id="ma-submit" disabled onclick="maModifier()">Modifier l'activité</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="maSupprimer()">Supprimer</button></li>}}
+{{MODAL:modal-annulation|Annulation de la mission|<p>En supprimant la seule activité d'une mission, vous annulerez la mission. Vos saisies seront perdues.</p>|<li><button type="button" class="fr-btn" onclick="abandonner()">Supprimer et annuler la mission</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="closeModal('modal-annulation')">Annuler</button></li>}}
+{{MODAL:modal-temps-reel|Saisissez vos activités en temps réel|<p>Faites valoir vos droits en <strong>saisissant vos activités en temps réel</strong> pour pouvoir vérifier que toutes vos heures sont bien rémunérées et que vos horaires respectent les seuils réglementaires.</p><p class="fr-mb-0"><a class="fr-link" href="https://mobilic.beta.gouv.fr" target="_blank" rel="noopener" title="Mieux connaître mes droits - nouvelle fenêtre">Mieux connaître mes droits</a></p>|<li><button type="button" class="fr-btn" onclick="closeModal('modal-temps-reel')">J'ai compris</button></li>}}
+{{MODAL:modal-validation|Validation de la mission|<p>Vous ne pourrez plus modifier la mission après validation.</p><div class="fr-checkbox-group fr-checkbox-group--sm"><input type="checkbox" id="mval-masquer"><label class="fr-label" for="mval-masquer">Ne plus afficher ce message</label></div>|<li><button type="button" class="fr-btn" onclick="validerMission()">Valider la mission</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="closeModal('modal-validation')">Annuler</button></li>}}
+{{MODAL:modal-obs|Nouvelle observation|<div class="fr-input-group"><label class="fr-label" for="mo-texte">Votre observation</label><textarea class="fr-input" id="mo-texte" rows="3" oninput="$('mo-submit').disabled = !v('mo-texte')"></textarea></div>|<li><button type="button" class="fr-btn" id="mo-submit" disabled onclick="moAjouter()">Ajouter</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="closeModal('modal-obs')">Annuler</button></li>}}
+{{MODAL:modal-obs-suppr|Suppression de l’observation|<p>L'observation sera définitivement supprimée.</p>|<li><button type="button" class="fr-btn" onclick="obsSupprimer()">Supprimer</button></li><li><button type="button" class="fr-btn fr-btn--secondary" onclick="closeModal('modal-obs-suppr')">Annuler</button></li>}}

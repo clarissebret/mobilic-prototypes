@@ -1,0 +1,12 @@
+{
+  "valeurs": {
+    "d-nom": "Tournée Paris Nord",
+    "d-lieu": "12 rue de la Paix 75002 Paris",
+    "d-vehicule": "AAA 1111 BB",
+    "d-km": "10100",
+    "pour-qui": "q-equipe",
+    "f-lieu": "8 rue André Gill 75018 Paris",
+    "f-km": "10300",
+    "f-obs": "Léger dysfonctionnement sur le matériel au départ de la tournée, sans impact sur la tournée."
+  }
+}

@@ -1,0 +1,127 @@
+/* Styles propres à l'interface salarié, construits sur les tokens DSFR */
+html, body { background-color: var(--background-default-grey); }
+.screen { display: none; }
+.screen.active { display: block; }
+.mention { color: var(--text-mention-grey); }
+.required { color: var(--text-default-error); }
+.centre { display: flex; justify-content: center; text-align: center; }
+[hidden] { display: none !important; }
+.screen .fr-fieldset { margin-bottom: 1.5rem; }
+
+/* Toast */
+.toast { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 3000; padding: .75rem 1rem;
+  background-color: var(--background-action-high-grey); color: var(--text-inverted-grey); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: 1; }
+
+/* ---------- Accueil : page bleue pleine hauteur ---------- */
+.accueil { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background-color: var(--background-action-high-blue-cumulus); }
+.accueil .fr-header { position: relative; z-index: 1; }
+.accueil__corps { display: flex; flex: 1; flex-direction: column; }
+.accueil__marque { position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; min-height: 20rem; }
+.accueil__logo { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .75rem; }
+.accueil__illustration { display: block; width: 100%; height: auto; }
+.accueil__actions { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; padding: 0 1.5rem 2rem; }
+.accueil__boutons { display: flex; flex-direction: column; gap: .75rem; width: 100%; }
+.accueil__boutons .fr-btn { justify-content: center; width: 100%; max-width: none; }
+/* Boutons et lien en thème sombre, sur le fond bleu */
+.accueil .accueil__principal { background-color: var(--background-default-grey); color: var(--text-action-high-blue-france); }
+.accueil .accueil__principal:hover { background-color: var(--background-default-grey-hover); }
+.accueil .accueil__principal:active { background-color: var(--background-default-grey-active); }
+.accueil .accueil__tertiaire, .accueil .accueil__lien { color: var(--text-inverted-grey); }
+.accueil .accueil__tertiaire:hover { background-color: var(--background-action-high-blue-cumulus-hover); }
+.accueil .accueil__tertiaire:active { background-color: var(--background-action-high-blue-cumulus-active); }
+.accueil__infos { display: flex; align-items: center; gap: .5rem; width: 100%; padding: .75rem 1rem; border: 0; border-top: 1px solid var(--border-default-grey);
+  background-color: var(--background-default-grey); color: var(--text-action-high-blue-france); cursor: pointer; }
+.accueil__chevron { margin-left: auto; }
+
+/* ---------- Radios riches « Pour qui » : icône à la place du pictogramme ---------- */
+.radio-icone { color: var(--text-action-high-blue-france); }
+.radio-icone::before { --icon-size: 2rem; }
+.fr-radio-rich__pictogram { display: flex; align-items: center; justify-content: center; }
+
+/* Bandeau d'information (fr-notice) dans le contenu : sans marge de conteneur */
+.encart .fr-container { padding: 0; }
+.encart { padding-left: 1rem; padding-right: 1rem; }
+
+/* ---------- Bandeau d'activité (composant « Sélecteur d'activité ») ---------- */
+.bandeau-activite { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 13.5rem; padding: 1rem 1.5rem 2rem;
+  background-color: var(--activite); color: var(--text-inverted-grey); text-align: center; }
+.bandeau-activite .fr-h5 { color: inherit; }
+.bandeau-activite--mission { --activite: var(--background-action-high-blue-cumulus); }
+.bandeau-activite__haut { display: flex; justify-content: flex-end; align-self: stretch; margin-bottom: 1rem; margin-right: -.5rem; }
+.bandeau-activite .bandeau-activite__controle { color: var(--text-inverted-grey); box-shadow: inset 0 0 0 1px var(--text-inverted-grey); }
+.bandeau-activite .bandeau-activite__controle:hover { background-color: var(--activite-hover); }
+.bandeau-activite__secondes { opacity: .7; }
+
+/* Couleur de chaque activité */
+.bouton-activite--conduite { --activite: var(--background-action-high-green-archipel); --activite-hover: var(--background-action-high-green-archipel-hover); }
+.bouton-activite--accompagnement { --activite: var(--background-action-high-green-emeraude); --activite-hover: var(--background-action-high-green-emeraude-hover); }
+.bouton-activite--autre { --activite: var(--background-action-high-pink-tuile); --activite-hover: var(--background-action-high-pink-tuile-hover); }
+.bouton-activite--pause { --activite: var(--purple-glycine-main-494); --activite-hover: var(--background-action-high-purple-glycine); }
+.bandeau-activite--conduite { --activite: var(--background-action-high-green-archipel); --activite-hover: var(--background-action-high-green-archipel-hover); }
+.bandeau-activite--accompagnement { --activite: var(--background-action-high-green-emeraude); --activite-hover: var(--background-action-high-green-emeraude-hover); }
+.bandeau-activite--autre { --activite: var(--background-action-high-pink-tuile); --activite-hover: var(--background-action-high-pink-tuile-hover); }
+.bandeau-activite--pause { --activite: var(--purple-glycine-main-494); --activite-hover: var(--background-action-high-purple-glycine); }
+
+/* Boutons d'activité : rond de couleur au départ, rond clair et icône bleue quand une autre activité est en cours, grand rond pour l'activité en cours */
+.selecteur-activite { display: flex; justify-content: space-around; align-items: flex-start; gap: .5rem; }
+.bouton-activite { display: flex; flex: 1; flex-direction: column; align-items: center; gap: .5rem; padding: 0; border: 0; background: none;
+  color: var(--text-action-high-blue-france); font-size: .875rem; line-height: 1.5rem; cursor: pointer; }
+.bouton-activite__rond { display: flex; align-items: center; justify-content: center; width: 4.5rem; height: 4.5rem; margin: .75rem 0; border-radius: 50%;
+  background-color: var(--background-contrast-blue-france); color: var(--text-action-high-blue-france); transition: transform .15s ease-out; }
+.bouton-activite__rond [class*="fr-icon-"]::before { --icon-size: 2.5rem; }
+.bouton-activite:hover .bouton-activite__rond { background-color: var(--background-contrast-blue-france-hover); }
+.bouton-activite:active .bouton-activite__rond { transform: scale(.96); }
+.bouton-activite--depart .bouton-activite__rond, .bouton-activite[aria-pressed="true"] .bouton-activite__rond { background-color: var(--activite); color: var(--text-inverted-grey); }
+.bouton-activite--depart:hover .bouton-activite__rond { background-color: var(--activite-hover); }
+.bouton-activite[aria-pressed="true"] { font-size: 1rem; font-weight: 700; cursor: default; }
+.bouton-activite[aria-pressed="true"] .bouton-activite__rond { width: 6rem; height: 6rem; margin: 0; }
+.bouton-activite[aria-pressed="true"] .bouton-activite__rond [class*="fr-icon-"]::before { --icon-size: 3.5rem; }
+@media (prefers-reduced-motion: reduce) { .bouton-activite__rond { transition: none; } }
+
+/* ---------- Sections de la mission et du récapitulatif ---------- */
+#m-details, #r-details { display: flex; flex-direction: column; gap: 2.5rem; }
+.section-entete { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.info-lignes, .cartes-activite, .adresses__liste { margin: 0; padding: 0; list-style: none; }
+.info-lignes { display: flex; flex-direction: column; gap: .5rem; }
+.info-ligne { display: flex; align-items: center; gap: .75rem; padding: 0; }
+.info-ligne > :first-child { align-self: flex-start; margin-top: .25rem; }
+
+/* Carte d'activité (composant « Carte d'activité ») */
+.cartes-activite { display: flex; flex-direction: column; gap: .5rem; }
+.carte-activite { display: flex; align-items: center; gap: .75rem; padding: 1rem; background-color: var(--background-alt-blue-france); }
+.carte-activite__rond { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background-color: var(--activite); color: var(--text-inverted-grey); }
+.carte-activite__texte { flex: 1; min-width: 0; }
+.carte-activite__duree { color: var(--text-action-high-blue-france); }
+
+/* Observation */
+.observation { padding: .75rem 1rem; background-color: var(--background-alt-grey); }
+.observation__haut { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.observation__auteur { color: var(--text-action-high-blue-france); }
+
+/* Récapitulatif : amplitude et temps de travail */
+.recap-chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-self: stretch; }
+.recap-chiffre { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem .5rem;
+  background-color: var(--background-default-grey); color: var(--text-default-grey); }
+.recap-chiffre .fr-h4 { color: var(--text-title-grey); }
+.bandeau-activite .recap-chiffre .fr-h4 { color: var(--text-title-grey); }
+#screen-recap .bandeau-activite { min-height: 0; padding-top: 2rem; }
+#screen-recap > .fr-container { padding-bottom: 7rem; }
+.barre-validation { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 1rem 1rem 0; background-color: var(--background-default-grey);
+  box-shadow: var(--overlap-shadow); }
+
+/* ---------- Liste d'adresses (composant « Liste d'adresses ») ---------- */
+.adresse { position: relative; }
+.adresses { position: absolute; left: 0; right: 0; z-index: 20; margin-top: .25rem; padding: 1rem; background-color: var(--background-overlap-grey);
+  box-shadow: var(--overlap-shadow); }
+.adresses__liste { display: flex; flex-direction: column; }
+.adresses__choix { display: flex; flex-direction: column; width: 100%; padding: .5rem 0; border: 0; background: none; color: var(--text-default-grey); text-align: left; cursor: pointer; }
+.adresses__choix:hover { background-color: var(--background-default-grey-hover); }
+
+/* Modales : horaires côte à côte, pied vide masqué */
+.horaires { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fr-modal__footer:has(.fr-btns-group:empty) { display: none; }
+.qr { color: var(--text-default-grey); }
+/* Groupe de tags DSFR : sa marge basse interne (sous chaque tag) ne s'ajoute pas à l'écart entre sections */
+.section .fr-tags-group { margin-bottom: -.5rem; }

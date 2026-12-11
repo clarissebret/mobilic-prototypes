@@ -31,6 +31,9 @@ Composants propres à Mobilic, qui n'existent pas dans le DSFR ou qui en sont un
 | [Section repliable](section-repliable.md) | Bouton + badge | Gestionnaire : onglet Salariés |
 | [Barre de progression](barre-progression.md) | — | Gestionnaire : onglet Salariés |
 | [Carte webinaire](carte-webinaire.md) | Carte (variante) + lien | Gestionnaire : menu latéral de l'espace |
+| [Sélecteur d'activité](selecteur-activite.md) | Bouton + bouton secondaire | Salarié : première activité, mission en cours |
+| [Carte d'activité](carte-activite.md) | Bouton tertiaire | Salarié : mission en cours, récapitulatif |
+| [Liste d'adresses](liste-adresses.md) | Bouton secondaire + message d'information | Salarié : prise et fin de service |
 | [Outil de prototypage](outil-prototypage.md) | Boutons, contrôle segmenté, onglets, info-bulles | Autour de tous les prototypes (hors application) |
 
 ## Ajustements des composants DSFR

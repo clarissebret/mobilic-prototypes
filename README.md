@@ -12,6 +12,7 @@ Un prototype par interface de Mobilic : contrôleur, gestionnaire, salarié. Cha
 |---|---|---|---|
 | Contrôleur (mobile) | `prototypes/controleur` | Contrôle LIC papier / feuille de route | [SPECS.md](prototypes/controleur/SPECS.md) |
 | Gestionnaire (web) | `prototypes/gestionnaire` | Inscription (cas particuliers : reprise à l'étape 2, reprise à l'étape 3, aucun webinaire programmé) ; migration d'un compte Mobilic vers Cerbère ; salariés de l'entreprise (cas particulier : sans invitation ni salarié temporaire) | [SPECS.md](prototypes/gestionnaire/SPECS.md) |
+| Salarié (mobile) | `prototypes/salarie` | Saisie du temps de travail (cas particuliers : mission en cours en équipe, mission avec une seule activité, mission terminée pas encore validée) | [SPECS.md](prototypes/salarie/SPECS.md) |
 
 Les prototypes publiés sont listés sur la page d'accueil GitHub Pages du dépôt.
 
@@ -20,7 +21,7 @@ Les prototypes publiés sont listés sur la page d'accueil GitHub Pages du dép�
 - La barre sous le cadre permet de choisir un parcours, de passer du format Mobile (360 px) au format Desktop (1440 px) (M), de remplir le formulaire affiché (F), de recommencer le prototype (R), d'ouvrir l'inspecteur (I) et de masquer les outils (@). Choisir le parcours en cours le recommence. Le parcours reste dans l'adresse : recharger la page le relance.
 - Le format et sa taille s'affichent au-dessus du cadre. Le cadre prend toute la hauteur disponible ; la poignée du bord droit règle sa largeur à la main. Le cadre est réduit si la fenêtre est trop étroite.
 - L'inspecteur, à droite, donne les propriétés, le code (React ou CSS), les tokens DSFR et les images et icônes à exporter de l'élément cliqué. Alt mesure les distances entre l'élément sélectionné et l'élément survolé. Voir [composants/outil-prototypage.md](composants/outil-prototypage.md).
-- SIREN de test : `110014016`. Dans l'inscription gestionnaire, il a deux établissements, dont celui de Lyon déjà inscrit ; `220000002` est une entreprise déjà inscrite ; tout autre SIREN de 9 chiffres (ex. `123456789`) a un seul établissement. Sur la connexion Cerbère, l'adresse `lucas.bernard@example.fr` est celle d'un salarié : Mobilic le renvoie vers la connexion des salariés.
+- SIREN de test : `110014016`. Dans l'inscription gestionnaire, il a deux établissements, dont celui de Lyon déjà inscrit ; `220000002` est une entreprise déjà inscrite ; tout autre SIREN de 9 chiffres (ex. `123456789`) a un seul établissement. Sur la connexion Cerbère, l'adresse `lucas.bernard@example.fr` est celle d'un salarié : Mobilic le renvoie vers la connexion des salariés ; avec le formulaire des salariés, cette adresse ouvre l'accueil de l'interface salarié.
 
 ## Structure
 

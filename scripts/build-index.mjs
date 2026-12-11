@@ -10,6 +10,10 @@ const PROTOTYPES = {
     titre: 'Interface gestionnaire',
     description: "Application web des gestionnaires d'entreprise. Flux disponible : inscription (choix du métier, compte professionnel Cerbère, détails de l'entreprise, comment avez-vous connu Mobilic, confirmation et webinaire).",
   },
+  salarie: {
+    titre: 'Interface salarié',
+    description: "Application mobile des travailleurs mobiles. Flux disponible : saisie du temps de travail (commencer une mission, activités, coéquipiers, terminer et valider la mission).",
+  },
 };
 
 const items = readdirSync('dist', { withFileTypes: true })

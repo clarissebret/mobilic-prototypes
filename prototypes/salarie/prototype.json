@@ -1,0 +1,32 @@
+{
+  "titre": "Interface salarié",
+  "nom": "Salarié",
+  "description": "Application mobile des travailleurs mobiles : saisie du temps de travail pendant la mission.",
+  "parcours": [
+    {
+      "libelle": "Saisie du temps de travail",
+      "cas": [
+        {
+          "libelle": "Début du parcours",
+          "commande": "flow-mission"
+        },
+        {
+          "libelle": "Mission en cours en équipe, quatre activités",
+          "commande": "flow-mission-en-cours"
+        },
+        {
+          "libelle": "Mission avec une seule activité",
+          "commande": "flow-mission-une-activite"
+        },
+        {
+          "libelle": "Mission terminée, pas encore validée",
+          "commande": "flow-mission-recap"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    "app.js"
+  ],
+  "init": "go('accueil');"
+}

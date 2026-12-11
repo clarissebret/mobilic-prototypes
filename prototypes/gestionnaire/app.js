@@ -146,8 +146,8 @@ function deconnecter() {
 function cxSubmit() {
   /* Mobilic ne sait qu'un compte est migré qu'à la tentative : seule une adresse migrée déclenche l'alerte */
   if (estMigre(v('cx-email'))) { $('cx-salarie').hidden = true; $('cx-migre').hidden = false; return; }
-  /* Compte salarié : connexion à l'espace salarié, hors du prototype gestionnaire */
-  if (SALARIES_MOBILIC.includes(normEmail(v('cx-email')))) { toast('Espace salarié\u00a0: hors scope'); return; }
+  /* Compte salarié : connexion à l'espace salarié, c'est-à-dire l'accueil de l'interface salarié (prototype voisin) */
+  if (SALARIES_MOBILIC.includes(normEmail(v('cx-email')))) { parent.location.href = new URL('../salarie/#parcours=flow-mission', parent.location.href).href; return; }
   state.email = v('cx-email');
   state.migration = true;
   $('m-email').value = state.email;
