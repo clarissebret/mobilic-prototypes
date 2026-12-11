@@ -18,7 +18,7 @@ const FRAIS = ['Repas Midi', 'Repas Soir', 'Découché', 'Casse-Croûte'];
 /* Types d'activité (composant « Sélecteur d'activité ») */
 const TYPES = {
   conduite: { libelle: 'Conduite', icone: 'truck-fill', depuis: 'Vous conduisez depuis' },
-  accompagnement: { libelle: 'Accompagnement', icone: 'truck-fill', depuis: 'Accompagnement commencé depuis' },
+  accompagnement: { libelle: 'Accompagnement', icone: 'truck-fill', depuis: 'Vous accompagnez depuis' },
   autre: { libelle: 'Autre tâche', icone: 'dropbox-fill', depuis: 'Autre tâche commencée depuis' },
   pause: { libelle: 'Pause', icone: 'cup-fill', depuis: 'Vous êtes en pause depuis' },
 };
@@ -212,7 +212,7 @@ function renderMission() {
 function tic() {
   const m = mission(), enc = enCours(); if (!enc) return;
   const now = Date.now();
-  $('m-depuis').innerHTML = `${TYPES[enc.type].depuis}<br>${chrono(now - enc.debut)}`;
+  $('m-depuis').innerHTML = `${TYPES[enc.type].depuis.replace(/ (\S+)$/, '\u00a0$1')}<br>${chrono(now - enc.debut)}`;
   $('m-mission').textContent = `Mission ${m.nom} démarrée depuis ${duree(now - m.debut).replace('min', '')}`.replace(/depuis (\d+)$/, 'depuis $1 min');
 }
 setInterval(tic, 1000);

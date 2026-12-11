@@ -46,7 +46,7 @@ html, body { background-color: var(--background-default-grey); }
 /* ---------- Bandeau d'activité (composant « Sélecteur d'activité ») ---------- */
 .bandeau-activite { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 13.5rem; padding: 1rem 1.5rem 2rem;
   background-color: var(--activite); color: var(--text-inverted-grey); text-align: center; }
-.bandeau-activite .fr-h5 { color: inherit; }
+.bandeau-activite .fr-h5 { color: inherit; text-wrap: balance; }
 .bandeau-activite--mission { --activite: var(--mobilic-500); }
 .bandeau-activite__haut { display: flex; justify-content: flex-end; align-self: stretch; margin-bottom: 1rem; margin-right: -.5rem; }
 .bandeau-activite .bandeau-activite__controle { color: var(--text-inverted-grey); box-shadow: inset 0 0 0 1px var(--text-inverted-grey); }

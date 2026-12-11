@@ -88,7 +88,7 @@ Le salarié suit sa mission et change d'activité au fil de la journée.
 | Activité en cours | Texte du bandeau |
 |---|---|
 | Conduite | « Vous conduisez depuis [durée] » |
-| Accompagnement | « Accompagnement commencé depuis [durée] » |
+| Accompagnement | « Vous accompagnez depuis [durée] » |
 | Autre tâche | « Autre tâche commencée depuis [durée] » |
 | Pause | « Vous êtes en pause depuis [durée] » |
 
