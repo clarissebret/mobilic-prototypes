@@ -114,7 +114,7 @@ html, body { background-color: var(--background-default-grey); }
 .bandeau-activite .recap-chiffre .fr-h4 { color: var(--text-title-grey); }
 #screen-recap .bandeau-activite { min-height: 0; padding-top: 2rem; }
 #screen-recap > .fr-container { padding-bottom: 7rem; }
-.barre-validation { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 1rem 1rem 0; background-color: var(--background-default-grey);
+.barre-validation { position: sticky; bottom: 0; z-index: 10; padding: 1rem 1rem 0; background-color: var(--background-default-grey);
   box-shadow: var(--overlap-shadow); }
 
 /* ---------- Liste d'adresses (composant « Liste d'adresses ») ---------- */
