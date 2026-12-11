@@ -134,10 +134,21 @@ function cValidate() { $('c-submit').disabled = cochees('c-liste').length === 0;
 function cSubmit() { state.coequipiers = cochees('c-liste'); ouvrirPremiere(); }
 
 /* ---------- 4. Première activité ---------- */
-function ouvrirPremiere() { $('p-activites').innerHTML = boutonsActivite(null, true); go('premiere'); }
-function boutonsActivite(type, depart) {
-  const actif = type === 'accompagnement' ? 'conduite' : type;
-  return BOUTONS.map(t => `<button type="button" class="bouton-activite bouton-activite--${t === actif ? type : t}${depart ? ' bouton-activite--depart' : ''}"${depart ? '' : ` aria-pressed="${t === actif}"`} onclick="choisirActivite('${t}')"><span class="bouton-activite__rond"><span class="fr-icon-${TYPES[t].icone}" aria-hidden="true"></span></span><span class="bouton-activite__libelle">${TYPES[t].libelle}</span></button>`).join('');
+function ouvrirPremiere() { $('p-activites').innerHTML = boutonsActivite('p', true); go('premiere'); }
+/* Seul le rond est un bouton ; le libellé dessous le nomme (aria-labelledby) */
+const boutonsActivite = (prefixe, depart) => BOUTONS.map(t => `<div class="bouton-activite bouton-activite--${t}${depart ? ' bouton-activite--depart' : ''}" data-type="${t}"><button type="button" class="bouton-activite__rond" aria-labelledby="${prefixe}-${t}"${depart ? '' : ' aria-pressed="false"'} onclick="choisirActivite('${t}')"><span class="fr-icon-${TYPES[t].icone}" aria-hidden="true"></span></button><span class="bouton-activite__libelle" id="${prefixe}-${t}">${TYPES[t].libelle}</span></div>`).join('');
+/* Activité en cours : mise à jour sur place, pour que le rond s'agrandisse avec une transition.
+   Boutons tout juste créés : l'état est appliqué deux images plus tard, une fois l'écran affiché, pour animer aussi le premier agrandissement. */
+function majActivites(type) {
+  const c = $('m-activites'), actif = type === 'accompagnement' ? 'conduite' : type;
+  const appliquer = () => c.querySelectorAll('.bouton-activite').forEach(b => {
+    const on = b.dataset.type === actif;
+    b.className = `bouton-activite bouton-activite--${on ? type : b.dataset.type}${on ? ' bouton-activite--actif' : ''}`;
+    b.querySelector('button').setAttribute('aria-pressed', on);
+  });
+  if (c.children.length) return appliquer();
+  c.innerHTML = boutonsActivite('m', false);
+  requestAnimationFrame(() => requestAnimationFrame(appliquer));
 }
 /* Choix d'une activité : la conduite demande d'abord le véhicule et le conducteur */
 function choisirActivite(type) {
@@ -149,6 +160,7 @@ function choisirActivite(type) {
 function demarrer(type) {
   const maintenant = new Date();
   if (!mission()) {
+    $('m-activites').innerHTML = '';
     state.mission = { nom: v('d-nom'), lieu: v('d-lieu'), vehicule: v('d-vehicule'), kmDebut: v('d-km'), debut: maintenant,
       equipe: !!state.equipe, coequipiers: (state.equipe ? state.coequipiers : []).map(nom => ({ nom, ajoute: maintenant })),
       activites: [], frais: [], observations: [], lieuFin: '', kmFin: '' };
@@ -186,7 +198,7 @@ function mcSubmit() {
 function renderMission() {
   const m = mission(), enc = enCours(); if (!m || !enc) return;
   $('m-bandeau').className = 'bandeau-activite bandeau-activite--' + enc.type;
-  $('m-activites').innerHTML = boutonsActivite(enc.type, false);
+  majActivites(enc.type);
   $('m-details').innerHTML = details('mission');
   tic();
 }
@@ -229,7 +241,7 @@ function carteActivite(a, i) {
   const t = TYPES[a.type];
   const temps = a.fin ? `<span class="fr-text--bold carte-activite__duree">${duree(a.fin - a.debut)}</span> ${heure(a.debut)} - ${heure(a.fin)}`
     : `<span class="fr-text--bold carte-activite__duree">En cours</span> depuis ${heure(a.debut)}`;
-  return `<li class="carte-activite"><span class="carte-activite__rond bouton-activite--${a.type}"><span class="fr-icon-${t.icone} fr-icon--sm" aria-hidden="true"></span></span>
+  return `<li class="carte-activite"><span class="carte-activite__rond bouton-activite--${a.type}"><span class="fr-icon-${t.icone}" aria-hidden="true"></span></span>
     <div class="carte-activite__texte"><p class="fr-mb-0">${t.libelle}</p><p class="fr-text--sm fr-mb-0"><span class="fr-icon-time-line fr-icon--xs carte-activite__duree" aria-hidden="true"></span> ${temps}</p></div>
     <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm" title="Modifier l'activité ${t.libelle}" onclick="ouvrirActivite(${i})">Modifier</button></li>`;
 }
@@ -352,6 +364,7 @@ function demoMission(uneSeule) {
 function resetAll() {
   document.querySelectorAll('.fr-modal--opened').forEach(m => closeModal(m.id));
   document.querySelectorAll('input, select, textarea').forEach(el => { if (el.type === 'radio' || el.type === 'checkbox') el.checked = false; else el.value = ''; });
+  $('m-activites').innerHTML = '';
   state = {}; current = 'accueil'; go('accueil');
 }
 

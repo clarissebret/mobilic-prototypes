@@ -40,7 +40,7 @@
 
 ## Conventions UI
 
-- DSFR 1.15.4 d'abord : composants et classes DSFR. Le CSS propre à Mobilic n'utilise que les tokens DSFR (`var(--…)`), jamais de couleur en dur. Styles communs à toutes les interfaces (ex. tableau Mobilic) : `shared/mobilic.css` ; styles propres à une interface : son `app.css`.
+- DSFR 1.15.4 d'abord : composants et classes DSFR. Le CSS propre à Mobilic n'utilise que les tokens DSFR (`var(--…)`), jamais de couleur en dur. Seule exception : le bleu de marque Mobilic (`#3965ea`, maquette « mobilic/500 »), absent du DSFR, déclaré une fois dans `shared/mobilic.css` (`--mobilic-500` et ses teintes de survol et d'appui) et utilisé par ces variables. Styles communs à toutes les interfaces (ex. tableau Mobilic) : `shared/mobilic.css` ; styles propres à une interface : son `app.css`.
 - Tableaux : toujours la variante `mobilic-table` (voir `composants/tableau.md`).
 - Typographie : uniquement les classes DSFR (`fr-h1` à `fr-h6`, `fr-text--lead|lg|sm|xs`, `fr-text--bold`). Pas de `font-size`, `letter-spacing` ni `text-transform` personnalisés, pas de capitales.
 - Espacements : dans une mise en page flex ou grid, l'espace entre enfants passe par `gap` sur le parent (multiple de 4 px), pas par des marges sur les enfants. Ailleurs, les marges entre éléments passent par les classes utilitaires DSFR (`fr-m*-*` : `1v` = 4 px, `1w` = 8 px), y compris dans le HTML généré en JS. Le CSS personnalisé sert à la mise en page (flex, grid, gap, position) et au padding interne d'un composant Mobilic, toujours sur la grille de 4 px et documenté dans sa fiche `composants/`. Seule exception : neutraliser une marge interne du DSFR qui casse un espacement.

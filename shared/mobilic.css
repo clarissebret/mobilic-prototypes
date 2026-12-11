@@ -1,6 +1,14 @@
 /* Styles Mobilic communs à toutes les interfaces (variantes de composants DSFR).
    Documentés dans composants/. Uniquement des tokens DSFR. */
 
+/* Couleur de marque Mobilic (absente du DSFR) : seule couleur déclarée en dur, ici et nulle part ailleurs.
+   Survol et appui : assombrie avec le gris le plus foncé du DSFR, comme les teintes -hover / -active du DSFR. */
+:root {
+  --mobilic-500: #3965ea;
+  --mobilic-500-hover: color-mix(in srgb, var(--mobilic-500) 88%, var(--grey-50-1000));
+  --mobilic-500-active: color-mix(in srgb, var(--mobilic-500) 80%, var(--grey-50-1000));
+}
+
 /* Tableau Mobilic : en-tête plus foncé, ligne d'en-tête foncée et épaisse, séparateur de lignes clair */
 .fr-table.mobilic-table .fr-table__content table thead th {
   background-image: linear-gradient(0deg, var(--border-plain-grey), var(--border-plain-grey));
