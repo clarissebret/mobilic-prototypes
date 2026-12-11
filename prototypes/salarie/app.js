@@ -154,7 +154,11 @@ function majActivites(type) {
 function choisirActivite(type) {
   const enc = enCours();
   if (enc && (enc.type === type || (type === 'conduite' && enc.type === 'accompagnement'))) return;
-  if (type === 'conduite') return ouvrirConduite();
+  if (type === 'conduite') {
+    /* Salarié seul dont le véhicule est connu : il est forcément le conducteur, la conduite démarre sans question */
+    const m = mission(), seul = m ? !m.equipe : !state.equipe, vehicule = m ? m.vehicule : v('d-vehicule');
+    return seul && vehicule ? demarrer('conduite') : ouvrirConduite();
+  }
   demarrer(type);
 }
 function demarrer(type) {

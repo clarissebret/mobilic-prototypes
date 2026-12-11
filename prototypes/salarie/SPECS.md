@@ -68,7 +68,7 @@ Le salarié démarre la mission en choisissant ce qu'il fait.
 
 **ACT-02** « Autre tâche » et « Pause » démarrent la mission et l'activité à l'heure du choix, et ouvrent la mission en cours (5).
 
-**ACT-03** « Conduite », ici comme pendant la mission, ouvre d'abord la fenêtre « Démarrer la conduite » :
+**ACT-03** « Conduite », ici comme pendant la mission, ouvre d'abord la fenêtre « Démarrer la conduite », sauf si le salarié saisit pour lui seul et que le véhicule de la mission est connu : il est alors forcément le conducteur, et la « Conduite » démarre directement. La fenêtre contient :
 - « Quel véhicule utilisez-vous ? », prérempli avec le véhicule de la mission ;
 - « Relevé kilométrique (en km) », qui n'apparaît qu'une fois un véhicule saisi ;
 - « Qui est le conducteur ? » : le salarié lui-même, ses coéquipiers, puis « Une autre personne ».
