@@ -106,15 +106,14 @@ document.addEventListener('input', e => { if (e.target.matches('.adresse .fr-inp
 function commencerMission() {
   state = {};
   ['d-nom', 'd-lieu', 'd-vehicule', 'd-km'].forEach(id => $(id).value = '');
-  document.querySelectorAll('input[name="pour-qui"], input[name="d-type-mission"]').forEach(r => r.checked = false);
+  document.querySelectorAll('input[name="pour-qui"], #d-samu').forEach(r => r.checked = false);
   $('d-type').hidden = !secteurTRS;
   dValidate(); qChange(); go('debut');
 }
 function dValidate() {
   /* Le relevé kilométrique n'est demandé qu'avec un véhicule */
   $('d-km-group').hidden = !v('d-vehicule');
-  const typeOk = !secteurTRS || document.querySelector('input[name="d-type-mission"]:checked');
-  $('d-submit').disabled = !(v('d-nom') && v('d-lieu') && typeOk);
+  $('d-submit').disabled = !(v('d-nom') && v('d-lieu'));
 }
 function dSubmit() { go('equipe'); }
 
@@ -172,7 +171,7 @@ function demarrer(type) {
     state.mission = { nom: v('d-nom'), lieu: v('d-lieu'), vehicule: v('d-vehicule'), kmDebut: v('d-km'), debut: maintenant,
       equipe: !!state.equipe, coequipiers: (state.equipe ? state.coequipiers : []).map(nom => ({ nom, ajoute: maintenant })),
       activites: [], frais: [], observations: [], lieuFin: '', kmFin: '',
-      samu: secteurTRS && (document.querySelector('input[name="d-type-mission"]:checked') || {}).value === 'samu' };
+      samu: secteurTRS && $('d-samu').checked };
   }
   const enc = enCours(); if (enc) enc.fin = maintenant;
   mission().activites.push({ type, debut: maintenant, fin: null });
@@ -390,7 +389,7 @@ window.addEventListener('message', e => {
   if (m.type !== 'cmd') return;
   if (m.name === 'reset') resetAll();
   if (m.name === 'flow-mission') { secteurTRS = false; resetAll(); }
-  /* Entreprise de transport sanitaire : même parcours, avec le type de mission (classique ou délégation SAMU) */
+  /* Entreprise de transport sanitaire : même parcours, avec la case « Délégation SAMU » */
   if (m.name === 'flow-mission-trs') { secteurTRS = true; resetAll(); }
   if (m.name === 'flow-mission-en-cours') { secteurTRS = false; resetAll(); demoMission(false); renderMission(); go('mission'); }
   if (m.name === 'flow-mission-une-activite') { secteurTRS = false; resetAll(); demoMission(true); renderMission(); go('mission'); }

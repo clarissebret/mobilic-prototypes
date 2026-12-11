@@ -34,10 +34,7 @@
     <form id="d-form" oninput="dValidate()" onsubmit="return false">
       <div class="fr-input-group"><label class="fr-label" for="d-nom">Nom de la mission</label><input class="fr-input" id="d-nom" required autocomplete="off"></div>
       <!-- Entreprise de transport sanitaire (TRS) seulement : les pauses d'une délégation SAMU sont décomptées différemment -->
-      <fieldset class="fr-fieldset" id="d-type" hidden>
-        <legend class="fr-fieldset__legend fr-fieldset__legend--regular">Type de mission <span class="required">*</span></legend>
-        <div class="fr-fieldset__element"><div class="fr-radio-group"><input type="radio" id="d-classique" name="d-type-mission" value="classique"><label class="fr-label" for="d-classique">Mission classique</label></div></div><div class="fr-fieldset__element"><div class="fr-radio-group"><input type="radio" id="d-samu" name="d-type-mission" value="samu"><label class="fr-label" for="d-samu">Délégation SAMU</label></div></div>
-      </fieldset>
+      <div class="fr-checkbox-group fr-mb-3w" id="d-type" hidden><input type="checkbox" id="d-samu"><label class="fr-label" for="d-samu">Délégation SAMU</label></div>
       <div class="fr-input-group adresse" id="d-lieu-group">
         <label class="fr-label" for="d-lieu">Lieu de prise de service<span class="fr-hint-text">Exemple&nbsp;: 8 avenue Victor Hugo, 69003 Lyon</span></label>
         <input class="fr-input" id="d-lieu" required autocomplete="off" role="combobox" aria-expanded="false" aria-controls="d-lieu-liste" onfocus="ouvrirAdresses('d-lieu')" onclick="ouvrirAdresses('d-lieu')">

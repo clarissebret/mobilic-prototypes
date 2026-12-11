@@ -40,8 +40,8 @@ Selon l'activité :
 
 | Activité | Type de mission |
 |---|---|
-| Transport sanitaire (TRS) | Après « Nom de la mission », la question obligatoire « Type de mission », avec deux choix : « Mission classique » et « Délégation SAMU ». « Continuer » n'est actif qu'une fois le type choisi. |
-| Autres activités | Pas de question |
+| Transport sanitaire (TRS) | Après « Nom de la mission », la case à cocher « Délégation SAMU », décochée par défaut. Cochée, la mission est une délégation SAMU ; sinon, c'est une mission classique. |
+| Autres activités | Pas de case |
 
 **DEB-03** Le champ « Relevé kilométrique (en km) » n'apparaît qu'une fois un véhicule saisi : sans véhicule, il n'y a rien à relever.
 
