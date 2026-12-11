@@ -38,10 +38,10 @@ Le salarié nomme la mission et indique où il prend son service.
 
 Selon l'activité :
 
-| Activité | Délégation SAMU |
+| Activité | Type de mission |
 |---|---|
-| Transport sanitaire (TRS) | Dès « Commencer une mission », un bandeau d'information « Mission en délégation SAMU » s'affiche en haut de chaque écran du parcours, jusqu'au récapitulatif. Sa croix « Annuler la délégation SAMU » le retire : la mission devient une mission classique. Le salarié peut l'annuler avant comme pendant la mission ; l'annulation est définitive pour cette mission. |
-| Autres activités | Pas de bandeau |
+| Transport sanitaire (TRS) | Après « Nom de la mission », la question obligatoire « Type de mission », avec deux choix : « Mission classique » et « Délégation SAMU ». « Continuer » n'est actif qu'une fois le type choisi. |
+| Autres activités | Pas de question |
 
 **DEB-03** Le champ « Relevé kilométrique (en km) » n'apparaît qu'une fois un véhicule saisi : sans véhicule, il n'y a rien à relever.
 
@@ -106,6 +106,8 @@ Dessous : « Mission [nom] démarrée depuis [durée] ».
 **MIS-02** En haut du bandeau, le bouton « Accès contrôleur » ouvre la fenêtre « Donner accès à votre historique » : « En cas de contrôle par des personnes habilitées, vous pouvez leur montrer ce QR code qui leur permettra de consulter les données de votre historique. », puis le QR code.
 
 **MIS-03** Les trois boutons d'activité restent sous le bandeau. Celui de l'activité en cours est plus grand, de sa couleur ; un accompagnement est rattaché au bouton « Conduite ». Choisir une autre activité termine l'activité en cours et démarre la nouvelle à la même heure ; « Conduite » passe par « Démarrer la conduite » (ACT-03).
+
+**MIS-15** Une mission en délégation SAMU (DEB-06) affiche, sous l'en-tête de l'écran de la mission, le bandeau d'information « Mission en délégation SAMU ». Il ne se ferme pas : la délégation ne s'annule qu'à la validation (REC-06).
 
 **MIS-04** Le bouton « Terminer la mission » ouvre la fin de mission (6).
 
@@ -178,6 +180,8 @@ Le salarié relit sa mission avant de la valider.
 **REC-04** Le bouton « Valider la mission » reste en bas de l'écran. Il ouvre la fenêtre « Validation de la mission » : « Vous ne pourrez plus modifier la mission après validation. », la case « Ne plus afficher ce message », puis « Valider la mission » et « Annuler ». La validation ramène à l'accueil. Si la case est cochée, les validations suivantes se font sans la fenêtre.
 
 **REC-05** « Abandonner la mission » reste proposé au-dessus (MIS-14).
+
+**REC-06** Pour une mission en délégation SAMU, le récapitulatif reprend sous l'en-tête le bandeau « Mission en délégation SAMU », avec une croix « Annuler la délégation SAMU ». Si le salarié s'est trompé au début, elle retire le bandeau : la mission devient une mission classique, et un message « Délégation SAMU annulée » le confirme.
 
 ### Navigation
 

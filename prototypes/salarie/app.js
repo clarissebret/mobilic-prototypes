@@ -48,16 +48,11 @@ let current = 'accueil';
 const FORMULAIRES = ['debut', 'equipe', 'coequipiers', 'modif-equipe', 'fin'];
 function go(name) {
   fermerAdresses();
-  current = name; majSamu();
+  current = name;
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
   window.scrollTo(0, 0);
   parent.postMessage({ type: 'screen', name, form: FORMULAIRES.includes(name) }, '*');
 }
-/* Délégation SAMU (transport sanitaire) : bandeau affiché dès le début du parcours, que le salarié peut annuler.
-   Avant le démarrage, le choix est gardé dans state ; ensuite, il appartient à la mission. */
-const samuActif = () => mission() ? !!mission().samu : secteurTRS && state.samu !== false;
-function majSamu() { document.querySelectorAll('.bandeau-samu').forEach(b => b.hidden = !samuActif()); }
-function annulerSamu() { if (mission()) mission().samu = false; else state.samu = false; majSamu(); }
 /* Le logo ramène à l'accueil, ou à la mission en cours */
 function allerAccueil() { if (enCours()) { renderMission(); go('mission'); } else go('accueil'); }
 /* Retour Android / Échap */
@@ -111,13 +106,15 @@ document.addEventListener('input', e => { if (e.target.matches('.adresse .fr-inp
 function commencerMission() {
   state = {};
   ['d-nom', 'd-lieu', 'd-vehicule', 'd-km'].forEach(id => $(id).value = '');
-  document.querySelectorAll('input[name="pour-qui"]').forEach(r => r.checked = false);
+  document.querySelectorAll('input[name="pour-qui"], input[name="d-type-mission"]').forEach(r => r.checked = false);
+  $('d-type').hidden = !secteurTRS;
   dValidate(); qChange(); go('debut');
 }
 function dValidate() {
   /* Le relevé kilométrique n'est demandé qu'avec un véhicule */
   $('d-km-group').hidden = !v('d-vehicule');
-  $('d-submit').disabled = !(v('d-nom') && v('d-lieu'));
+  const typeOk = !secteurTRS || document.querySelector('input[name="d-type-mission"]:checked');
+  $('d-submit').disabled = !(v('d-nom') && v('d-lieu') && typeOk);
 }
 function dSubmit() { go('equipe'); }
 
@@ -175,7 +172,7 @@ function demarrer(type) {
     state.mission = { nom: v('d-nom'), lieu: v('d-lieu'), vehicule: v('d-vehicule'), kmDebut: v('d-km'), debut: maintenant,
       equipe: !!state.equipe, coequipiers: (state.equipe ? state.coequipiers : []).map(nom => ({ nom, ajoute: maintenant })),
       activites: [], frais: [], observations: [], lieuFin: '', kmFin: '',
-      samu: samuActif() };
+      samu: secteurTRS && (document.querySelector('input[name="d-type-mission"]:checked') || {}).value === 'samu' };
   }
   const enc = enCours(); if (enc) enc.fin = maintenant;
   mission().activites.push({ type, debut: maintenant, fin: null });
@@ -213,6 +210,7 @@ function mcSubmit() {
 function renderMission() {
   const m = mission(), enc = enCours(); if (!m || !enc) return;
   $('m-bandeau').className = 'bandeau-activite bandeau-activite--' + enc.type;
+  $('m-samu').hidden = !m.samu;
   majActivites(enc.type);
   $('m-details').innerHTML = details('mission');
   tic();
@@ -272,6 +270,9 @@ function eValider() {
   m.coequipiers = choix.map(nom => m.coequipiers.find(c => c.nom === nom) || { nom, ajoute: maintenant });
   if (state.retourEquipe === 'recap') { renderRecap(); go('recap'); } else { renderMission(); go('mission'); }
 }
+
+/* Délégation SAMU annulée au récapitulatif : la mission redevient une mission classique */
+function annulerSamu() { mission().samu = false; $('r-samu').hidden = true; toast('Délégation SAMU annulée'); }
 
 /* Véhicule */
 function ouvrirVehicule() { $('mv-vehicule').value = mission().vehicule; $('mv-submit').disabled = !v('mv-vehicule'); openModal('modal-vehicule'); }
@@ -347,7 +348,7 @@ function reprendreMission() { const m = mission(); if (m && m.finAuto) { m.finAu
 function renderRecap() {
   const m = mission(), a = m.activites, debut = a[0].debut, fin = a[a.length - 1].fin;
   const travail = a.filter(x => x.type !== 'pause').reduce((s, x) => s + (x.fin - x.debut), 0);
-  $('r-nom').textContent = m.nom;
+  $('r-nom').textContent = m.nom; $('r-samu').hidden = !m.samu;
   $('r-amplitude').textContent = duree(fin - debut).replace(/^(\d+)min$/, '0h$1');
   $('r-plage').textContent = `De ${heure(debut)} à ${heure(fin)}`;
   $('r-travail').textContent = duree(travail).replace(/^(\d+)min$/, '0h$1');
@@ -389,7 +390,7 @@ window.addEventListener('message', e => {
   if (m.type !== 'cmd') return;
   if (m.name === 'reset') resetAll();
   if (m.name === 'flow-mission') { secteurTRS = false; resetAll(); }
-  /* Entreprise de transport sanitaire : même parcours, avec le bandeau de délégation SAMU */
+  /* Entreprise de transport sanitaire : même parcours, avec le type de mission (classique ou délégation SAMU) */
   if (m.name === 'flow-mission-trs') { secteurTRS = true; resetAll(); }
   if (m.name === 'flow-mission-en-cours') { secteurTRS = false; resetAll(); demoMission(false); renderMission(); go('mission'); }
   if (m.name === 'flow-mission-une-activite') { secteurTRS = false; resetAll(); demoMission(true); renderMission(); go('mission'); }
