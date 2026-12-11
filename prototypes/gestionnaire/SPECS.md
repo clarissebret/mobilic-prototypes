@@ -29,17 +29,17 @@ Avant de l'envoyer sur Cerbère, Mobilic explique au gestionnaire ce qui va se p
 
 **CPT-01** La page s'appelle « S'inscrire comme gestionnaire ». L'encadré gris indique qu'on est à l'étape 1 sur 3, « Création de compte », et que la suivante est « Inscription de l'entreprise ».
 
-**CPT-02** Le texte prévient le gestionnaire qu'il va changer de site, puis revenir : « Pour créer votre compte, vous allez être redirigé vers Cerbère, le service de connexion sécurisée des ministères chargés des transports. Vous reviendrez ensuite sur Mobilic pour inscrire votre entreprise. »
+**CPT-02** Le texte prévient le gestionnaire qu'il va changer de site, puis revenir : « Pour créer votre compte, vous allez être redirigé(e) vers Cerbère, le service de connexion sécurisée du ministère de la Transition écologique. Vous reviendrez ensuite sur Mobilic pour inscrire votre entreprise. »
 
 **CPT-03** Le bouton « Continuer » l'envoie créer son compte professionnel sur Cerbère (CER-11).
 
 **CPT-04** Sous le bouton, le lien « Qu'est-ce que Cerbère ? » ouvre l'aide de Cerbère (https://identite.din.developpement-durable.gouv.fr/aide/) dans une nouvelle fenêtre.
 
-**CPT-05** En bas de l'encadré, sous un trait de séparation et centré, le lien « J'ai déjà un compte Cerbère » est pour le gestionnaire qui a déjà un compte Cerbère (pour un autre service des ministères) mais pas encore de compte Mobilic. Il l'envoie se connecter sur Cerbère (CER-11), puis il revient sur l'inscription de l'entreprise, sans alerte de création de compte (CER-12). Le lien nomme Cerbère pour qu'on ne le prenne pas pour un compte Mobilic : le gestionnaire qui a encore un compte Mobilic passe par « Se connecter » dans l'en-tête.
+**CPT-05** En bas de l'encadré, sous un trait de séparation et centré, le lien « J'ai déjà un compte Cerbère » est pour le gestionnaire qui a déjà un compte Cerbère (pour un autre service du ministère) mais pas encore de compte Mobilic. Il l'envoie se connecter sur Cerbère (CER-11), puis il revient sur l'inscription de l'entreprise, sans alerte de création de compte (CER-12). Le lien nomme Cerbère pour qu'on ne le prenne pas pour un compte Mobilic : le gestionnaire qui a encore un compte Mobilic passe par « Se connecter » dans l'en-tête.
 
 ### 2. Passage par Cerbère
 
-Cerbère est le service de connexion sécurisée des ministères chargés des transports. C'est un service tiers : Mobilic ne maîtrise ni ses pages, ni ses champs, ni ses messages, qui ne sont donc pas décrits ici. Cette section décrit seulement la jonction entre les deux : quand Mobilic envoie le gestionnaire sur Cerbère, ce que Cerbère transmet à Mobilic, et où le gestionnaire arrive à son retour.
+Cerbère est le service de connexion sécurisée du ministère de la Transition écologique. C'est un service tiers : Mobilic ne maîtrise ni ses pages, ni ses champs, ni ses messages, qui ne sont donc pas décrits ici. Cette section décrit seulement la jonction entre les deux : quand Mobilic envoie le gestionnaire sur Cerbère, ce que Cerbère transmet à Mobilic, et où le gestionnaire arrive à son retour.
 
 #### Aller sur Cerbère
 
@@ -185,7 +185,7 @@ Dessous, le texte « Pas encore de compte ? » et le lien « Je m'inscris »
 
 **CNX-01** La page « Se connecter » de Mobilic s'ouvre depuis la tuile « Entreprise ou salarié » (CNX-07). Elle offre deux façons de se connecter, dans un encadré gris, séparées par « ou ».
 
-**CNX-02** La première, sans titre, passe par Cerbère : le texte « Cerbère est le service de connexion sécurisée des ministères chargés des transports. », le bouton « Continuer avec Cerbère » qui mène à la connexion sur Cerbère (CER-11), puis le lien « Qu'est-ce que Cerbère ? » qui ouvre l'aide de Cerbère dans une nouvelle fenêtre.
+**CNX-02** La première, sans titre, passe par Cerbère : le texte « Cerbère est le service de connexion sécurisée du ministère de la Transition écologique. Ce mode de connexion n’est actuellement pas ouvert aux salariés. », le bouton « Continuer avec Cerbère » qui mène à la connexion sur Cerbère (CER-11), puis le lien « Qu'est-ce que Cerbère ? » qui ouvre l'aide de Cerbère dans une nouvelle fenêtre.
 
 **CNX-03** La seconde, sans titre non plus, se fait avec un e-mail et un mot de passe : les champs obligatoires « Adresse e-mail » (aide « Format attendu : nom@domaine.fr ») et « Mot de passe », le lien « Mot de passe oublié ? », et le bouton « Se connecter », actif quand les deux champs sont remplis.
 
@@ -204,7 +204,7 @@ Le gestionnaire a déjà un compte Mobilic avec une adresse e-mail et un mot de 
 
 **MIG-01** Après une connexion réussie avec e-mail et mot de passe Mobilic (CNX-03) à un compte pas encore migré, Mobilic n'ouvre pas l'espace gestionnaire tout de suite. Il affiche l'écran « Passez à Cerbère ».
 
-**MIG-02** L'écran explique le changement : « Mobilic se connecte désormais avec Cerbère, le service de connexion sécurisée des ministères chargés des transports. Pour accéder à votre compte, créez votre mot de passe Cerbère. Vos données et vos établissements sont conservés. »
+**MIG-02** L'écran explique le changement : « La connexion à Mobilic s’effectue désormais via Cerbère, le service de connexion sécurisée du ministère de la Transition écologique. Pour accéder à votre compte, créez votre mot de passe Cerbère. Vos données et vos établissements sont conservés. »
 
 **MIG-03** Le bouton « Créer mon mot de passe Cerbère » envoie le gestionnaire sur Cerbère (CER-14). Le lien « Qu'est-ce que Cerbère ? » ouvre l'aide de Cerbère dans une nouvelle fenêtre, comme CNX-02.
 
